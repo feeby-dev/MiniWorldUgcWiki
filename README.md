@@ -23,9 +23,9 @@
 
 补全和悬停的功能需要先安装[Lua 扩展](https://marketplace.visualstudio.com/items?itemName=sumneko.lua)（`sumneko.lua`）来实现，本插件负责提供API定义。
 
-**直接安装：**从[Releases](https://github.com/feeby-dev/MiniWorldUgcWiki/releases/latest)下载`.vsix`，然后执行`code --install-extension <文件名>.vsix`。
+直接安装：从[Releases](https://github.com/feeby-dev/MiniWorldUgcWiki/releases/latest)下载`.vsix`，然后执行`code --install-extension <文件名>.vsix`。
 
-**自行构建并安装：**
+自行构建并安装：
 
 ```
 python tools/gen_extension.py
