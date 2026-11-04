@@ -1,0 +1,20 @@
+# 抓取缓存
+.cache/
+
+# 插件生成物，由 tools/gen_extension.py 生成
+extension/library/
+extension/library-strict/
+extension/data/
+extension/docs/
+extension/dist/
+*.vsix
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/

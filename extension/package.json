@@ -1,0 +1,125 @@
+{
+  "name": "miniworld-ugc-wiki",
+  "displayName": "迷你世界 UGC3.0 API 助手",
+  "description": "迷你世界 UGC3.0 脚本 API 的自动补全、悬停说明、参数提示与离线文档，内容来自官方 Wiki",
+  "version": "2026.11.4",
+  "publisher": "feeby-dev",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "迷你世界",
+    "miniworld",
+    "lua",
+    "ugc"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:lua",
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "miniworldUgc.searchApi",
+        "title": "搜索 API 并查看文档",
+        "category": "迷你世界"
+      },
+      {
+        "command": "miniworldUgc.insertApi",
+        "title": "搜索 API 并插入调用",
+        "category": "迷你世界"
+      },
+      {
+        "command": "miniworldUgc.lookupWord",
+        "title": "查看光标处 API 的文档",
+        "category": "迷你世界"
+      },
+      {
+        "command": "miniworldUgc.openApiIndex",
+        "title": "打开 API 索引",
+        "category": "迷你世界"
+      },
+      {
+        "command": "miniworldUgc.openEventIndex",
+        "title": "打开事件索引",
+        "category": "迷你世界"
+      },
+      {
+        "command": "miniworldUgc.openDocsHome",
+        "title": "打开 Wiki 目录",
+        "category": "迷你世界"
+      },
+      {
+        "command": "miniworldUgc.configureLuaLs",
+        "title": "重新把 API 定义挂到 Lua 语言服务器",
+        "category": "迷你世界"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "miniworldUgc.lookupWord",
+        "key": "ctrl+alt+d",
+        "mac": "cmd+alt+d",
+        "when": "editorTextFocus && editorLangId == lua"
+      },
+      {
+        "command": "miniworldUgc.insertApi",
+        "key": "ctrl+alt+i",
+        "mac": "cmd+alt+i",
+        "when": "editorTextFocus && editorLangId == lua"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "miniworldUgc.lookupWord",
+          "when": "editorLangId == lua",
+          "group": "navigation@90"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "迷你世界 UGC3.0 API 助手",
+      "properties": {
+        "miniworldUgc.configureLuaLs": {
+          "type": "boolean",
+          "default": true,
+          "description": "启动时自动把本插件的 API 定义加入 Lua 语言服务器（sumneko.lua）的 Lua.workspace.library。补全、悬停、参数提示都依赖这一项。"
+        },
+        "miniworldUgc.typeCheck": {
+          "type": "string",
+          "enum": [
+            "loose",
+            "strict"
+          ],
+          "enumDescriptions": [
+            "参数一律可选，number 与 string 互通。Wiki 标注的类型有不少错误，照搬会让正常代码满屏告警",
+            "类型与必填参数完全照搬 Wiki，适合核对用法时临时打开"
+          ],
+          "default": "loose",
+          "description": "API 定义的类型检查严格程度"
+        },
+        "miniworldUgc.docOpenMode": {
+          "type": "string",
+          "enum": [
+            "preview",
+            "source"
+          ],
+          "enumDescriptions": [
+            "在侧边打开渲染后的文档预览，并定位到该函数",
+            "只打开 Markdown 源文件并定位到该函数"
+          ],
+          "default": "preview",
+          "description": "查看文档时的打开方式"
+        }
+      }
+    }
+  }
+}
