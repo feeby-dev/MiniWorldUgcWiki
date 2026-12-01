@@ -445,7 +445,7 @@ with zipfile.ZipFile(vsix, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("extension.vsixmanifest", manifest)
     z.writestr("[Content_Types].xml", content_types)
     # MIT 要求分发时附带许可证。许可证放在仓库根目录，打进包里时按 VS Code 插件的惯例命名
-    z.write(ROOT / "LICENSE", "extension/LICENSE.txt")
+    z.write(ROOT / "LICENSE.txt", "extension/LICENSE.txt")
     for item in INCLUDE:
         p = EXT / item
         if p.is_dir():

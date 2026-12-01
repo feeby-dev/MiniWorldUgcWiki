@@ -53,6 +53,6 @@ python tools/compare_usage.py <Lua代码目录>
 
 ## License
 
-本项目的代码（`tools/`和`extension/`的源文件）采用[MIT许可证](LICENSE)。
+本项目的代码（`tools/`和`extension/`的源文件）采用[MIT许可证](LICENSE.txt)。
 
 以下内容来自迷你世界官方，版权归官方所有，不在此许可范围内：`wiki/`、插件里由官方文档生成的类型定义和离线文档、提取自官方脚本的`tools/event_values.json`。
