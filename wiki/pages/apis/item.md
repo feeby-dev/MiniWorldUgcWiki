@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/item.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/item.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="道具模块管理接口-item"></a>
 # 道具模块管理接口 `Item`
 
 **具体函数名及描述如下:**
@@ -14,31 +16,33 @@
 | 6 | [GetCustomGunAttr(...)](#getcustomgunattr) | 获取自定义枪械属性 |
 | 7 | [GetCraftIDNum(...)](#getcraftidnum) | 获取道具配方数量 |
 | 8 | [GetCraftMaterialAndNum(...)](#getcraftmaterialandnum) | 获取道具配方材料与数量 |
-| 9 | [GetFacade(...)](#getfacade) | 获取道具类型外观 |
-| 10 | [CreateItemInstInWorld(...)](#createiteminstinworld) | 在位置上创建道具掉落物 |
-| 11 | [CreateGunInWorld(...)](#createguninworld) | 在位置上创建枪械掉落物 |
-| 12 | [GetEquipItemGridID(...)](#getequipitemgridid) | 获取装备道具装备栏网格id |
-| 13 | [ModifyGunAttribute(...)](#modifygunattribute) | 修改枪械道具实例的属性 |
-| 14 | [GetGunAttribute(...)](#getgunattribute) | 获取枪械道具实例的属性 |
-| 15 | [GetGunPrefabAttribute(...)](#getgunprefabattribute) | 获取枪预制的属性 |
-| 16 | [GetItemIdByInstanceId(...)](#getitemidbyinstanceid) | 根据道具实例ID获取道具ID |
-| 17 | [AddSubModelPart(...)](#addsubmodelpart) | 给道具实例添加一个模型子部件 |
-| 18 | [DeleteSubModelPart(...)](#deletesubmodelpart) | 删除一个道具实例的模型子部件 |
-| 19 | [ReplaceSubModelPart(...)](#replacesubmodelpart) | 修改一个道具实例的模型子部件 |
-| 20 | [SetStringCustomData(...)](#setstringcustomdata) | 设置道具实例的自定义数据string |
-| 21 | [SetBoolCustomData(...)](#setboolcustomdata) | 设置道具实例的自定义数据bool |
-| 22 | [SetNumberCustomData(...)](#setnumbercustomdata) | 设置道具实例的自定义数据number |
-| 23 | [SetObjCustomData(...)](#setobjcustomdata) | 设置道具实例的自定义数据Object |
-| 24 | [SetArrayCustomData(...)](#setarraycustomdata) | 设置道具实例的自定义数据Array |
-| 25 | [GetStringCustomData(...)](#getstringcustomdata) | 获取道具实例的自定义数据string |
-| 26 | [GetBoolCustomData(...)](#getboolcustomdata) | 获取道具实例的自定义数据bool |
-| 27 | [GetNumberCustomData(...)](#getnumbercustomdata) | 获取道具实例的自定义数据number |
-| 28 | [GetObjCustomData(...)](#getobjcustomdata) | 获取道具实例的自定义数据Object |
-| 29 | [GetArrayCustomData(...)](#getarraycustomdata) | 获取道具实例的自定义数据Array |
-| 30 | [GetItemInstFacade(...)](#getiteminstfacade) | 获取具有道具实例ID的道具外观 |
-| 31 | [GetGridAttr(...)](#getgridattr) | 获取掉落物或者投掷物的格子属性 |
-| 32 | [GetTags(...)](#gettags) | 获取道具定义中的标签组 |
+| 9 | [GetCraftDef(...)](#getcraftdef) | 根据ID获取配方 |
+| 10 | [GetFacade(...)](#getfacade) | 获取道具类型外观 |
+| 11 | [CreateItemInstInWorld(...)](#createiteminstinworld) | 在位置上创建道具掉落物 |
+| 12 | [CreateGunInWorld(...)](#createguninworld) | 在位置上创建枪械掉落物 |
+| 13 | [GetEquipItemGridID(...)](#getequipitemgridid) | 获取装备道具装备栏网格id |
+| 14 | [ModifyGunAttribute(...)](#modifygunattribute) | 修改枪械道具实例的属性 |
+| 15 | [GetGunAttribute(...)](#getgunattribute) | 获取枪械道具实例的属性 |
+| 16 | [GetGunPrefabAttribute(...)](#getgunprefabattribute) | 获取枪预制的属性 |
+| 17 | [GetItemIdByInstanceId(...)](#getitemidbyinstanceid) | 根据道具实例ID获取道具ID |
+| 18 | [AddSubModelPart(...)](#addsubmodelpart) | 给道具实例添加一个模型子部件 |
+| 19 | [DeleteSubModelPart(...)](#deletesubmodelpart) | 删除一个道具实例的模型子部件 |
+| 20 | [ReplaceSubModelPart(...)](#replacesubmodelpart) | 修改一个道具实例的模型子部件 |
+| 21 | [SetStringCustomData(...)](#setstringcustomdata) | 设置道具实例的自定义数据string |
+| 22 | [SetBoolCustomData(...)](#setboolcustomdata) | 设置道具实例的自定义数据bool |
+| 23 | [SetNumberCustomData(...)](#setnumbercustomdata) | 设置道具实例的自定义数据number |
+| 24 | [SetObjCustomData(...)](#setobjcustomdata) | 设置道具实例的自定义数据Object |
+| 25 | [SetArrayCustomData(...)](#setarraycustomdata) | 设置道具实例的自定义数据Array |
+| 26 | [GetStringCustomData(...)](#getstringcustomdata) | 获取道具实例的自定义数据string |
+| 27 | [GetBoolCustomData(...)](#getboolcustomdata) | 获取道具实例的自定义数据bool |
+| 28 | [GetNumberCustomData(...)](#getnumbercustomdata) | 获取道具实例的自定义数据number |
+| 29 | [GetObjCustomData(...)](#getobjcustomdata) | 获取道具实例的自定义数据Object |
+| 30 | [GetArrayCustomData(...)](#getarraycustomdata) | 获取道具实例的自定义数据Array |
+| 31 | [GetItemInstFacade(...)](#getiteminstfacade) | 获取具有道具实例ID的道具外观 |
+| 32 | [GetGridAttr(...)](#getgridattr) | 获取掉落物或者投掷物的格子属性 |
+| 33 | [GetTags(...)](#gettags) | 获取道具定义中的标签组 |
 
+<a id="getitemname"></a>
 ## GetItemName
 
 - 参数及类型：
@@ -58,6 +62,7 @@
     end
 ```
 
+<a id="randomitemid"></a>
 ## RandomItemID
 
 - 参数及类型： 无
@@ -76,6 +81,7 @@
     end
 ```
 
+<a id="randomprojectileid"></a>
 ## RandomProjectileID
 
 - 参数及类型： 无
@@ -94,6 +100,7 @@
     end
 ```
 
+<a id="getattr"></a>
 ## GetAttr
 
 - 参数及类型：
@@ -116,6 +123,7 @@
     end
 ```
 
+<a id="getitemdesc"></a>
 ## GetItemDesc
 
 - 参数及类型：
@@ -135,6 +143,7 @@
     end
 ```
 
+<a id="getcustomgunattr"></a>
 ## GetCustomGunAttr
 
 - 参数及类型：
@@ -151,6 +160,7 @@
         local result = Item:GetCustomGunAttr(gunid, GunAttr.BaseDamage)
 ```
 
+<a id="getcraftidnum"></a>
 ## GetCraftIDNum
 
 - 参数及类型：
@@ -161,9 +171,11 @@
 - 具体使用案例如下：
 
 ```lua
-    --能够合成木板的数量
+    -- 能合自定义道具的配方数量
 
-    local craftIDNum = Item:GetCraftIDNum(206)
+    local itemid =  "r2_7485931052202679286_22924"
+
+    local craftIDNum = Item:GetCraftIDNum(itemid)
 
     if craftIDNum then
 
@@ -172,10 +184,10 @@
     end
 ```
 
+<a id="getcraftmaterialandnum"></a>
 ## GetCraftMaterialAndNum
 
-- 参数及类型：
-  - itemid:[**`number`**](global.md#lua_type) / [**`string`**](global.md#lua_type) 道具ID
+- 参数及类型： itemid:number|string:道具ID,index:number:索引ID(从1开始)
 - 返回值及类型：
   - obj:[**`table`**](global.md#lua_type) 原料信息{{itemid
   - num}}
@@ -183,31 +195,45 @@
 - 具体使用案例如下：
 
 ```lua
-    local resultid = 206
+    local resultid = "r2_7485931052202679286_22924"
 
     --获取制作物品的材料和数量
 
     local num = Item:GetCraftIDNum(resultid)
 
-    local hasMaterial = false
+    local materialsByRecipe = {}
 
-    if num then
+    local allMaterialsValid = type(num) == "number" and num > 0 and num % 1 == 0
+
+    if allMaterialsValid then
 
         for i = 1, num do
 
             local tab = Item:GetCraftMaterialAndNum(resultid, i)
 
-            if tab then
+            materialsByRecipe[i] = tab
 
-                hasMaterial = true
+            if type(tab) == "table" and #tab > 0 then
 
                 print("获取制作物品的材料和数量", tab)
 
                 for k, v in pairs(tab) do
 
-                    print("材料索引", k, "材料ID", v[1], "数量", v[2])
+                    if type(v) == "table"  and type(v[2]) == "number" and v[2] > 0 and v[2] % 1 == 0 then
+
+                        print("材料索引", k, "材料ID", v[1], "数量", v[2])
+
+                    else
+
+                        allMaterialsValid = false
+
+                    end
 
                 end
+
+            else
+
+                allMaterialsValid = false
 
             end
 
@@ -216,6 +242,29 @@
     end
 ```
 
+<a id="getcraftdef"></a>
+## GetCraftDef
+
+- 参数及类型：
+  - idCraft:[**`number`**](global.md#lua_type) / [**`string`**](global.md#lua_type) 配方ID
+- 返回值及类型：
+  - obj:[**`table`**](global.md#lua_type) 部分配方信息（合成物ID、合成物数量、原料、工匠台ID、类型）
+- 该方法的其他说明： 获取道具的配方
+- 具体使用案例如下：
+
+```lua
+    local craftId = "r3_7382424694868234990_9594" --自定义配方
+
+    local craftDef = Item:GetCraftDef(craftId)
+
+    if type(craftDef) == "table" then
+
+        print("获取配方=", craftDef.id, "合成物ID=", craftDef.rid, "合成数量=", craftDef.rc,"合成台=" ,craftDef.craftingItemId)
+
+    end
+```
+
+<a id="getfacade"></a>
 ## GetFacade
 
 - 参数及类型：
@@ -247,6 +296,7 @@
     end
 ```
 
+<a id="createiteminstinworld"></a>
 ## CreateItemInstInWorld
 
 - 参数及类型：
@@ -262,6 +312,7 @@
         local result = Item:CreateItemInstInWorld(12005, {x = x + 3, y = y + 1, z = z + 3}, worldId)
 ```
 
+<a id="createguninworld"></a>
 ## CreateGunInWorld
 
 - 参数及类型：
@@ -279,6 +330,7 @@
         local result = Item:CreateGunInWorld(gunid, {x = x + 3, y = y + 1, z = z + 3}, worldId)
 ```
 
+<a id="getequipitemgridid"></a>
 ## GetEquipItemGridID
 
 - 参数及类型：
@@ -300,6 +352,7 @@
     end
 ```
 
+<a id="modifygunattribute"></a>
 ## ModifyGunAttribute
 
 - 参数及类型：
@@ -315,6 +368,7 @@
         local result = Item:ModifyGunAttribute(instId, GunAttr.BaseDamage, 30)
 ```
 
+<a id="getgunattribute"></a>
 ## GetGunAttribute
 
 - 参数及类型：
@@ -329,6 +383,7 @@
         local result = Item:GetGunAttribute(instId, GunAttr.BaseDamage)
 ```
 
+<a id="getgunprefabattribute"></a>
 ## GetGunPrefabAttribute
 
 - 参数及类型：
@@ -343,6 +398,7 @@
         local result = Item:GetGunPrefabAttribute(instId, GunAttr.BaseDamage)
 ```
 
+<a id="getitemidbyinstanceid"></a>
 ## GetItemIdByInstanceId
 
 - 参数及类型：
@@ -356,6 +412,7 @@
         local result = Item:GetItemIdByInstanceId(instId)
 ```
 
+<a id="addsubmodelpart"></a>
 ## AddSubModelPart
 
 - 参数及类型：
@@ -381,6 +438,7 @@
     end
 ```
 
+<a id="deletesubmodelpart"></a>
 ## DeleteSubModelPart
 
 - 参数及类型：
@@ -395,6 +453,7 @@
         local result = Item:DeleteSubModelPart(instId, partName)
 ```
 
+<a id="replacesubmodelpart"></a>
 ## ReplaceSubModelPart
 
 - 参数及类型：
@@ -414,6 +473,7 @@
         local result = Item:ReplaceSubModelPart(instId, partName, "muzzle", "newModel_11000005", {x = 0, y = 0, z = 0}, {x = 0, y = 0, z = 0}, {x = 2, y = 2, z = 2})
 ```
 
+<a id="setstringcustomdata"></a>
 ## SetStringCustomData
 
 - 参数及类型：
@@ -429,6 +489,7 @@
         local result = Item:SetStringCustomData(instId, "autotest", expected)
 ```
 
+<a id="setboolcustomdata"></a>
 ## SetBoolCustomData
 
 - 参数及类型：
@@ -444,6 +505,7 @@
         local result = Item:SetBoolCustomData(instId, "autotest", expected)
 ```
 
+<a id="setnumbercustomdata"></a>
 ## SetNumberCustomData
 
 - 参数及类型：
@@ -459,6 +521,7 @@
         local result = Item:SetNumberCustomData(instId, "autotest", expected)
 ```
 
+<a id="setobjcustomdata"></a>
 ## SetObjCustomData
 
 - 参数及类型：
@@ -474,6 +537,7 @@
         local result = Item:SetObjCustomData(instId, "autotest", expected)
 ```
 
+<a id="setarraycustomdata"></a>
 ## SetArrayCustomData
 
 - 参数及类型：
@@ -489,6 +553,7 @@
         local result = Item:SetArrayCustomData(instId, "autotest", expected)
 ```
 
+<a id="getstringcustomdata"></a>
 ## GetStringCustomData
 
 - 参数及类型：
@@ -503,6 +568,7 @@
         local result = Item:GetStringCustomData(instId, "autotest")
 ```
 
+<a id="getboolcustomdata"></a>
 ## GetBoolCustomData
 
 - 参数及类型：
@@ -517,6 +583,7 @@
         local result = Item:GetBoolCustomData(instId, "autotest")
 ```
 
+<a id="getnumbercustomdata"></a>
 ## GetNumberCustomData
 
 - 参数及类型：
@@ -531,6 +598,7 @@
         local result = Item:GetNumberCustomData(instId, "autotest")
 ```
 
+<a id="getobjcustomdata"></a>
 ## GetObjCustomData
 
 - 参数及类型：
@@ -545,6 +613,7 @@
         local result = Item:GetObjCustomData(instId, "autotest")
 ```
 
+<a id="getarraycustomdata"></a>
 ## GetArrayCustomData
 
 - 参数及类型：
@@ -559,6 +628,7 @@
         local result = Item:GetArrayCustomData(instId, "autotest")
 ```
 
+<a id="getiteminstfacade"></a>
 ## GetItemInstFacade
 
 - 参数及类型：
@@ -578,6 +648,7 @@
     end
 ```
 
+<a id="getgridattr"></a>
 ## GetGridAttr
 
 - 参数及类型：
@@ -594,6 +665,7 @@
     print("获取格子属性", num)
 ```
 
+<a id="gettags"></a>
 ## GetTags
 
 - 参数及类型：

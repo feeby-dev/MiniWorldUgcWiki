@@ -1,7 +1,10 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/quickin/iteminst.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/quickin/iteminst.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="道具实例介绍"></a>
 # 道具实例介绍
 
+<a id="什么是道具实例"></a>
 ## 什么是道具实例
 
 道具实例是存在于格子上的道具数据，它是从道具模板创建的。每个道具实例都有自己的属性，这些属性可以在游戏中被修改或更新。
@@ -10,6 +13,7 @@
 
 使用道具实例功能，可以制作出枪械修改等玩法。
 
+<a id="创建道具实例"></a>
 ## 创建道具实例
 
 | 序号 | 函数名 | 函数描述 |
@@ -19,6 +23,7 @@
 | 3 | [CreateItemInstInWorld(...)](../apis/item.md#createiteminstinworld) | 在位置上创建道具实例的掉落物 |
 | 4 | [CreateGunInWorld(...)](../apis/item.md#createguninworld) | 在位置上创建枪械道具实例的掉落物 |
 
+<a id="获取道具实例或id"></a>
 ## 获取道具实例或ID
 
 | 序号 | 函数名 | 函数描述 |
@@ -32,6 +37,7 @@
 | 7 | [GetAllStorageItemInstanceIds(...)](../apis/worldcontainer.md#getallstorageiteminstanceids) | 获取储物箱里所有的道具实例（只取通过接口创建的道具实例） |
 | 8 | [GetStorageItemInstanceId(...)](../apis/worldcontainer.md#getstorageiteminstanceid) | 获取储物箱内指定格子的道具实例ID |
 
+<a id="获取和修改道具实例属性"></a>
 ## 获取和修改道具实例属性
 
 | 序号 | 函数名 | 函数描述 |
@@ -53,6 +59,7 @@
 | 15 | [GetObjCustomData(...)](../apis/item.md#getobjcustomdata) | 获取道具实例的自定义数据Object |
 | 16 | [GetArrayCustomData(...)](../apis/item.md#getarraycustomdata) | 获取道具实例的自定义数据Array |
 
+<a id="在界面模型装载器上显示道具实例的模型"></a>
 ## 在界面模型装载器上显示道具实例的模型
 
 SetLoaderModel
@@ -71,6 +78,7 @@ SetLoaderModel
     local isSuccess = CustomUI:SetLoaderModel(Player:GetHostUin(),"7482986899365911542-22886","7482986899365911542-22886_5", "ItemInstance_15864891562")
 ```
 
+<a id="注意"></a>
 ## 注意
 
 格子数据同步问题：道具实例的数据是存在于背包格子上的，修改了格子数据后，会按照一定的时间间隔同步。如果修改格子数据后立刻通知客机刷新界面，则会出现客机还没收到同步数据就刷新的情况，会导致客机显示模型没变化。解决办法是修改格子数据后等待一小会，例如0.5秒，再通知客机刷新界面。

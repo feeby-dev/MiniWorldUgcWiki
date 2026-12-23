@@ -1,7 +1,10 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/introduction/scriptinteraction.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/introduction/scriptinteraction.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="触发器脚本交互"></a>
 # 触发器脚本交互
 
+<a id="脚本发送广播消息"></a>
 ## 脚本发送广播消息
 
 - 步骤如下：1.触发器组件中新建广播消息，并添加广播事件对应的执行逻辑。2.脚本中发送广播消息，广播消息名选择广播ID即可。
@@ -29,6 +32,7 @@ end
 return Script
 ```
 
+<a id="脚本监听广播消息"></a>
 ## 脚本监听广播消息
 
 - 步骤如下：1.触发器组件中新建广播消息，并添加发送广播消息的事件。2.脚本OnStart中添加监听广播消息，并实现广播消息对应的处理逻辑。
@@ -57,6 +61,7 @@ end
 return Script
 ```
 
+<a id="脚本调用触发器自定义函数"></a>
 ## 脚本调用触发器自定义函数
 
 - 步骤如下：1.触发器组件中新建自定义函数，并实现函数功能。2.脚本中获取触发器组件，然后选择自定义函数，传入参数。3.转玩法执行触发事件查看效果。
@@ -89,7 +94,7 @@ function Script:OnPlayerClickBlock(event)
    --获取obj对象的触发器组件·
    local cmp = obj:GetComponent("具体组件ID") --需要选择具体组件替换
    if cmp then
-      -- 调用触发器组件的自定义函数 传入参数2和3 
+      -- 调用触发器组件的自定义函数 传入参数2和3
       local ret = cmp:具体自定义函数名(2,3) --需要选择自定函数替换
       -- 发送系统消息 将ret转换为字符串并发送
       Chat:SendSystemMsg(tostring(ret))
@@ -98,6 +103,7 @@ end
 return Script
 ```
 
+<a id="触发器调用脚本开放函数"></a>
 ## 触发器调用脚本开放函数
 
 - 步骤如下：1.脚本中新建自定义函数，并实现函数功能。2.在脚本openFnArgs配置中声明需要开放外部调用的函数3.触发器组件中选择脚本，然后选择自定义函数，传入参数。

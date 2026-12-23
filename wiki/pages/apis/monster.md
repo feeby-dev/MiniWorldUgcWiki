@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/monster.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/monster.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="生物模块管理接口-monster"></a>
 # 生物模块管理接口 `Monster`
 
 **具体函数名及描述如下:**
@@ -21,6 +23,7 @@
 | 13 | [GetFacade(...)](#getfacade) | 获取生物外观 |
 | 14 | [GetTags(...)](#gettags) | 获取生物标签组 |
 
+<a id="getactorid"></a>
 ## GetActorID
 
 - 参数及类型：
@@ -34,6 +37,7 @@
         local result = Monster:GetActorID(objId)
 ```
 
+<a id="getactorname"></a>
 ## GetActorName
 
 - 参数及类型：
@@ -47,6 +51,7 @@
     local actorName = objId and Monster:GetActorName(objId)
 ```
 
+<a id="replaceactor"></a>
 ## ReplaceActor
 
 - 参数及类型：
@@ -62,6 +67,7 @@
     local newObjId = objId and Monster:ReplaceActor(objId, 3812)
 ```
 
+<a id="getmonsterdefname"></a>
 ## GetMonsterDefName
 
 - 参数及类型：
@@ -75,6 +81,7 @@
         local result = Monster:GetMonsterDefName(3400)
 ```
 
+<a id="getmonsterdeflevelexp"></a>
 ## GetMonsterDefLevelExp
 
 - 参数及类型：
@@ -88,6 +95,7 @@
     local levelExp = Monster:GetMonsterDefLevelExp(3400)
 ```
 
+<a id="setmonsterdeflevelexp"></a>
 ## SetMonsterDefLevelExp
 
 - 参数及类型：
@@ -102,6 +110,7 @@
     local result = Monster:SetMonsterDefLevelExp(3400, 100)
 ```
 
+<a id="changeai"></a>
 ## ChangeAI
 
 - 参数及类型：
@@ -118,6 +127,7 @@
         local result = Monster:ChangeAI(objId, treeId)
 ```
 
+<a id="cansee"></a>
 ## CanSee
 
 - 参数及类型：
@@ -132,6 +142,7 @@
     local isSuccess = objId and Monster:CanSee(objId, Player:GetHostUin())
 ```
 
+<a id="getdropiteminfo"></a>
 ## GetDropItemInfo
 
 - 参数及类型：
@@ -155,6 +166,7 @@
     end
 ```
 
+<a id="settametarget"></a>
 ## SetTameTarget
 
 - 参数及类型：
@@ -171,6 +183,7 @@
     local result = objId and Monster:SetTameTarget(objId, Player:GetHostUin())
 ```
 
+<a id="randomactorid"></a>
 ## RandomActorID
 
 - 参数及类型： 无
@@ -183,6 +196,7 @@
     local actorTypeId = Monster:RandomActorID()
 ```
 
+<a id="gettamedownerid"></a>
 ## GetTamedOwnerID
 
 - 参数及类型：
@@ -196,6 +210,7 @@
     local ownerID = objId and Monster:GetTamedOwnerID(objId)
 ```
 
+<a id="getfacade"></a>
 ## GetFacade
 
 - 参数及类型：
@@ -227,6 +242,7 @@
     end
 ```
 
+<a id="gettags"></a>
 ## GetTags
 
 - 参数及类型：

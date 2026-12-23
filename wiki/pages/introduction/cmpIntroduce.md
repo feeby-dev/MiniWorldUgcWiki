@@ -1,7 +1,10 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/introduction/cmpIntroduce.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/introduction/cmpIntroduce.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="组件说明"></a>
 # 组件说明
 
+<a id="组件"></a>
 ## 组件
 
 ![](https://minioss.mini1.cn/images/aca338113b9a826cf69e0fc2d42f907d.png)
@@ -45,7 +48,7 @@ end
 
 function Script:OnObjectDie(event)
     -- 定义此生物死亡时的动作
-    GameObject:CreatePrefab(ObjType.DropItem, self.varItem, event.x,event.y+1,event.z, self.varNum)  
+    GameObject:CreatePrefab(ObjType.DropItem, self.varItem, event.x,event.y+1,event.z, self.varNum)
     -- 预制体类型：ObjType.DropItem 为掉落物，可以在wiki中查看其他类型
     -- 掉落物类型:self.varItem从属性面板读取创建的道具类型
     -- 事件中的位置： event.x,event.y+1,event.z, event.y+1让创建的高度必死亡的高一格
@@ -62,6 +65,7 @@ return Script
 > **概述**
 > 组件依附在对象的逻辑片段，不可直接运行，需要挂载到对象上才能生效，一种组件在同一个对象上只能挂载一个。2.0的脚本功能就等同挂载在世界或者ui对象上的组件。
 
+<a id="组件的属性"></a>
 ## 组件的属性
 
 > **示例**
@@ -103,6 +107,7 @@ return Script
 >     return Script
 > ```
 
+<a id="组件的数据存储"></a>
 ## 组件的数据存储
 
 ```lua
@@ -135,6 +140,7 @@ return Script
 
 :::
 
+<a id="组件的生命周期函数"></a>
 ## 组件的生命周期函数
 
 > **示例**
@@ -156,7 +162,7 @@ return Script
 >         print("玩家点击方块")
 >     end
 >
->     --定义了OnTick 则会有驱动。不需要时候尽量不定义tick,提高效率， 
+>     --定义了OnTick 则会有驱动。不需要时候尽量不定义tick,提高效率，
 >     --定时逻辑可使用定时器代替
 >     function Script:OnTick(dt)
 >
@@ -171,6 +177,7 @@ return Script
 >     return Script
 > ```
 
+<a id="组件函数访问权限配置"></a>
 ## 组件函数访问权限配置
 
 > **示例**
@@ -228,6 +235,7 @@ return Script
 >     return Script -- 返回组件定义的表
 > ```
 
+<a id="组件的相互操作"></a>
 ## 组件的相互操作
 
 > **示例**
@@ -300,17 +308,18 @@ return Script
 >             -- 调用组件A的函数
 >             local result = cmpA:Add(1, 2)
 >             print("result", result)
->         
+>
 >             --获取cmpA组件的age属性
 >             local age = cmpA.age
-> 			--设置cmpA的age属性值为123 ，官方和开发者的操作都是一样的	
+> 			--设置cmpA的age属性值为123 ，官方和开发者的操作都是一样的
 >             cmpA.age = 123
 >         end
->     end 
+>     end
 >
 >     return Script -- 返回组件定义的表
 > ```
 
+<a id="组件使用简单示例"></a>
 ## 组件使用简单示例
 
 ![组件简单示例](http://ws-mdownload.mini1.cn/party/20261022182323.gif)

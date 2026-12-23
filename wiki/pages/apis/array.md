@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/array.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/array.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="数组变量数据管理接口-array"></a>
 # 数组变量数据管理接口 `Array`
 
 **具体函数名及描述如下:**
@@ -27,6 +29,7 @@
 | 19 | [GetCountByValue(...)](#getcountbyvalue) | 获取值出现次数 |
 | 20 | [IncreasesValue(...)](#increasesvalue) | 增加数组值 |
 
+<a id="setvalue"></a>
 ## SetValue
 
 - 参数及类型：
@@ -45,6 +48,7 @@
     Data.Array:SetValue(ARRAY_ID, nil, 44, 1)
 ```
 
+<a id="insertvalue"></a>
 ## InsertValue
 
 - 参数及类型：
@@ -67,6 +71,7 @@
     Data.Array:InsertValue(ARRAY_ID, nil, 4, 1)
 ```
 
+<a id="replacevalue"></a>
 ## ReplaceValue
 
 - 参数及类型：
@@ -85,6 +90,7 @@
     Data.Array:ReplaceValue(ARRAY_ID, nil, 55, 5)
 ```
 
+<a id="getvalue"></a>
 ## GetValue
 
 - 参数及类型：
@@ -100,6 +106,7 @@
     local value = Data.Array:GetValue(ARRAY_ID, nil, 1)
 ```
 
+<a id="getindexbyvalue"></a>
 ## GetIndexByValue
 
 - 参数及类型：
@@ -115,6 +122,7 @@
     local indexByValue = Data.Array:GetIndexByValue(ARRAY_ID, nil, 5)
 ```
 
+<a id="removebyvalue"></a>
 ## RemoveByValue
 
 - 参数及类型：
@@ -130,6 +138,7 @@
     Data.Array:RemoveByValue(ARRAY_ID, nil, 55)
 ```
 
+<a id="remove"></a>
 ## Remove
 
 - 参数及类型：
@@ -145,6 +154,7 @@
     local isSuccess = Data.Array:Remove(ARRAY_ID, nil, 1)
 ```
 
+<a id="clear"></a>
 ## Clear
 
 - 参数及类型：
@@ -159,6 +169,7 @@
     Data.Array:Clear(ARRAY_ID)
 ```
 
+<a id="sort"></a>
 ## Sort
 
 - 参数及类型：
@@ -176,6 +187,7 @@
     local isSuccess = Data.Array:Sort(ARRAY_ID, nil, SortType.Up)
 ```
 
+<a id="getsize"></a>
 ## GetSize
 
 - 参数及类型：
@@ -190,6 +202,7 @@
     local size = Data.Array:GetSize(ARRAY_ID)
 ```
 
+<a id="getallvalue"></a>
 ## GetAllValue
 
 - 参数及类型：
@@ -206,6 +219,7 @@
     local allValues2 = Data.Array:GetAllValue(ARRAY_PLAYER_ID, playerId)
 ```
 
+<a id="getmax"></a>
 ## GetMax
 
 - 参数及类型：
@@ -220,6 +234,7 @@
     local max = Data.Array:GetMax(ARRAY_ID)
 ```
 
+<a id="getmin"></a>
 ## GetMin
 
 - 参数及类型：
@@ -234,6 +249,7 @@
     local min = Data.Array:GetMin(ARRAY_ID)
 ```
 
+<a id="randomvalue"></a>
 ## RandomValue
 
 - 参数及类型：
@@ -248,6 +264,7 @@
     local randomValue = Data.Array:RandomValue(ARRAY_ID)
 ```
 
+<a id="hasvalue"></a>
 ## HasValue
 
 - 参数及类型：
@@ -263,6 +280,7 @@
     local hasValue = Data.Array:HasValue(ARRAY_ID, nil, 5)
 ```
 
+<a id="hasvaluebyno"></a>
 ## HasValueByNo
 
 - 参数及类型：
@@ -278,6 +296,7 @@
     local hasValueByNo = Data.Array:HasValueByNo(ARRAY_ID, nil, 1)
 ```
 
+<a id="insertvalues"></a>
 ## InsertValues
 
 - 参数及类型：
@@ -297,6 +316,7 @@
     Data.Array:InsertValues(ARRAY_ID, nil, nil, ARRAY_PLAYER_ID, playerId)
 ```
 
+<a id="removebyvalues"></a>
 ## RemoveByValues
 
 - 参数及类型：
@@ -315,6 +335,7 @@
     Data.Array:RemoveByValues(ARRAY_ID, nil, ARRAY_PLAYER_ID, playerId)
 ```
 
+<a id="getcountbyvalue"></a>
 ## GetCountByValue
 
 - 参数及类型：
@@ -330,6 +351,7 @@
     local countByValue = Data.Array:GetCountByValue(ARRAY_ID, nil, 5)
 ```
 
+<a id="increasesvalue"></a>
 ## IncreasesValue
 
 - 参数及类型：

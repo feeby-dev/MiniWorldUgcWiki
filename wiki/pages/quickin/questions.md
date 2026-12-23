@@ -1,9 +1,12 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/quickin/questions.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/quickin/questions.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="开发者常见问题"></a>
 # 开发者常见问题
 
 在查阅开发者学院中的脚本API时，若有任何问题或建议，欢迎通过问卷进行反馈！[【点我填写问卷】](https://mini1.feishu.cn/share/base/form/shrcnIDLRuNzrnbRyhb4kPv4Lhl)
 
+<a id="_1-常用快捷键"></a>
 ## 1. 常用快捷键：
 
 - 撤销-Undo（Ctrl+Z)
@@ -15,14 +18,17 @@
 - 全选-SelectAll（Ctrl+A）
 - 批量注释/取消注释-Notes (Ctrl+/)
 
+<a id="_2-如何等待1秒后继续执行"></a>
 ## 2. 如何等待1秒后继续执行？
 
 ```Lua
 threadpool:wait(1)
 ```
 
+<a id="_3-如何打印错误日志到调试面板"></a>
 ## 3. 如何打印错误日志到调试面板
 
+<a id="print"></a>
 ### **print**
 
 - 参数及类型：
@@ -35,6 +41,7 @@ threadpool:wait(1)
    print("hello ",1,true)
 ```
 
+<a id="printerror"></a>
 ### **printError**
 
 - 参数及类型：
@@ -47,14 +54,17 @@ threadpool:wait(1)
    printError("hello ",1,true)
 ```
 
+<a id="_4-block中的data在什么地方使用"></a>
 ## 4. Block中的data在什么地方使用
 
 data使用有具体需求,此处不建议开发者使用。开发者尽可能使用已封装过的没有data的新接口。
 
+<a id="_5-event-需要更详细的用法及参数解释"></a>
 ## 5.Event 需要更详细的用法及参数解释
 
 Event即为开发者事件，是指玩家在游戏内进行了某些操作后触发的对应事件。比如玩家点击了某个方块， 这时就会触发玩家的点击方块事件，即名为"Player.ClickBlock"的事件，开发者只要注册监听该事件就能进行点击方块后的对应操作。 注册监听事件的方法如下：ScriptSupportEvent:registerEvent([=[Player.ClickBlock]=], function(event_args) ... end)。 而开发者事件在进行回调时会传回来一些对应的参数，每个开发者事件对应的参数可参考wiki中的[事件系统](../apis/triggerevent.md)部分。
 
+<a id="_6-appendspeed-接口中的x-y-z参数信息"></a>
 ## 6.appendSpeed 接口中的x,y,z参数信息
 
 该接口的参数x,y,z表示设定一个移动距离，需要传入整数。
@@ -63,10 +73,12 @@ Event即为开发者事件，是指玩家在游戏内进行了某些操作后触
 
 写法：appendSpeed(objid,0,0,5)
 
+<a id="_7-world-类中可否提供一个获取有所有-actor-的方法-或者历遍其的方法-非-world-getactorsbybox"></a>
 ## 7.World 类中可否提供一个获取有所有 Actor 的方法，或者历遍其的方法 (非 World:getActorsByBox)
 
 由于游戏机制及效率考虑的原因，此功能不给予提供。但我们会提供触发器生物库的ActorId表
 
+<a id="_8-播放ui动效时-如何指定不同的动效-https-dev-wiki-mini1-cn-ugc-wiki-apis-customui-html-playelementanim"></a>
 ## 8. 播放UI动效时，如何指定不同的动效 [https://dev-wiki.mini1.cn/ugc-wiki/apis/customui.html#playelementanim](../apis/customui.md#playelementanim)
 
 | -- 显示动效 |
@@ -94,8 +106,10 @@ Event即为开发者事件，是指玩家在游戏内进行了某些操作后触
 | -- 文字动效 |
 | 40001 打字机 |
 
+<a id="_9-界面中的克隆元件接口如何使用"></a>
 ## 9.界面中的克隆元件接口如何使用
 
+<a id="克隆体id获取方法"></a>
 ### 克隆体id获取方法：
 
 1、克隆体的id为母体id#clone1、2、3。 例如“7517482985765730755-134493_3#clone2”
@@ -108,6 +122,7 @@ b. 用克隆体父元件id.老子元件id，例如"7517482985765730755-134493_1#
 
 ---
 
+<a id="详细示例"></a>
 ### 详细示例：
 
 1. 首先如图我们制作一个层级关系的示例：
@@ -147,16 +162,16 @@ b. 用克隆体父元件id.老子元件id，例如"7517482985765730755-134493_1#
 
   function Script:OnUIButtonTouchEnd(event) --点击任意按钮时，输出点击按钮的id
       local id = event.uielement
-      print("任意按钮被点击开始")    
+      print("任意按钮被点击开始")
       print('点击了'..id)
       print("任意按钮被点击结束")
   end
 
-  function Script:OnUIHideButtonClick(event) 
+  function Script:OnUIHideButtonClick(event)
       --第一种获取克隆体的子元件的方法，直接在原元件id+#clone1、#clone2，每克隆一次+1，例如"7517482985765730755-134493_3#clone2"
       --local isSuccess = CustomUI:HideElement(Player:GetHostUin(),"7517482985765730755-134493", "7517482985765730755-134493_3#clone1")
-      
-      --第二种获取克隆体的子元件的方法，用克隆体父元件id.老子元件id，例如"7517482985765730755-134493_1#clone1.7517482985765730755-134493_3"   
+
+      --第二种获取克隆体的子元件的方法，用克隆体父元件id.老子元件id，例如"7517482985765730755-134493_1#clone1.7517482985765730755-134493_3"
       local isSuccess = CustomUI:HideElement(Player:GetHostUin(),"7517482985765730755-134493", "7517482985765730755-134493_1#clone1.7517482985765730755-134493_3")
       if isSuccess == true then
           print("隐藏成功")
@@ -177,6 +192,7 @@ b. 用克隆体父元件id.老子元件id，例如"7517482985765730755-134493_1#
   ```
   1. 示例视频
 
+<a id="_10-【计时器组】变量如何使用"></a>
 ## 10.【计时器组】变量如何使用
 
 1. 在触发器中新建【计时器】变量

@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/table.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/table.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="二维表变量数据管理接口-table"></a>
 # 二维表变量数据管理接口 `Table`
 
 **具体函数名及描述如下:**
@@ -22,6 +24,7 @@
 | 14 | [GetRowIndexs(...)](#getrowindexs) | 查找全部行号 |
 | 15 | [GetTableColKeys(...)](#gettablecolkeys) | 获取列名列表 |
 
+<a id="updateallvalue"></a>
 ## UpdateAllValue
 
 - 参数及类型：
@@ -37,6 +40,7 @@
         local result = Data.Table:UpdateAllValue(varId, nil, newValue)
 ```
 
+<a id="clear"></a>
 ## Clear
 
 - 参数及类型：
@@ -65,6 +69,7 @@
     end
 ```
 
+<a id="insertvalue"></a>
 ## InsertValue
 
 - 参数及类型：
@@ -98,6 +103,7 @@
     end
 ```
 
+<a id="insertvaluebyrow"></a>
 ## InsertValueByRow
 
 - 参数及类型：
@@ -156,6 +162,7 @@
     end
 ```
 
+<a id="getvalue"></a>
 ## GetValue
 
 - 参数及类型：
@@ -186,6 +193,7 @@
     end
 ```
 
+<a id="getallvalue"></a>
 ## GetAllValue
 
 - 参数及类型：
@@ -226,6 +234,7 @@
     end
 ```
 
+<a id="setvalue"></a>
 ## SetValue
 
 - 参数及类型：
@@ -243,6 +252,7 @@
         local result = Data.Table:SetValue(varId, nil, 1, 1, 11)
 ```
 
+<a id="removerow"></a>
 ## RemoveRow
 
 - 参数及类型：
@@ -272,6 +282,7 @@
     end
 ```
 
+<a id="getvaluesbycol"></a>
 ## GetValuesByCol
 
 - 参数及类型：
@@ -301,6 +312,7 @@
     end
 ```
 
+<a id="getrows"></a>
 ## GetRows
 
 - 参数及类型：
@@ -329,6 +341,7 @@
     end
 ```
 
+<a id="getcols"></a>
 ## GetCols
 
 - 参数及类型：
@@ -357,6 +370,7 @@
     end
 ```
 
+<a id="getcolindex"></a>
 ## GetColIndex
 
 - 参数及类型：
@@ -386,6 +400,7 @@
     end
 ```
 
+<a id="getrowindex"></a>
 ## GetRowIndex
 
 - 参数及类型：
@@ -417,6 +432,7 @@
     end
 ```
 
+<a id="getrowindexs"></a>
 ## GetRowIndexs
 
 - 参数及类型：
@@ -456,6 +472,7 @@
     end
 ```
 
+<a id="gettablecolkeys"></a>
 ## GetTableColKeys
 
 - 参数及类型：

@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/worldcontainer.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/worldcontainer.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="容器模块管理接口-worldcontainer"></a>
 # 容器模块管理接口 `WorldContainer`
 
 **具体函数名及描述如下:**
@@ -23,6 +25,7 @@
 | 15 | [SwapContainerItem(...)](#swapcontaineritem) | 交换容器与背包道具 |
 | 16 | [GetGridAttr(...)](#getgridattr) | 获取格子属性 |
 
+<a id="checkstorage"></a>
 ## CheckStorage
 
 - 参数及类型：
@@ -38,6 +41,7 @@
     local isStorage = WorldContainer:CheckStorage(x, y, z, worldId)
 ```
 
+<a id="clearstoragebox"></a>
 ## ClearStorageBox
 
 - 参数及类型：
@@ -54,6 +58,7 @@
         apiSuccess = WorldContainer:ClearStorageBox(x, y, z, worldId)
 ```
 
+<a id="checkstorageemptygrid"></a>
 ## CheckStorageEmptyGrid
 
 - 参数及类型：
@@ -71,6 +76,7 @@
     local isEmpty = WorldContainer:CheckStorageEmptyGrid(x, y, z, 100, worldId)
 ```
 
+<a id="setstorageitem"></a>
 ## SetStorageItem
 
 - 参数及类型：
@@ -90,6 +96,7 @@
         apiSuccess = WorldContainer:SetStorageItem(x, y, z, 3, 12500, 10, worldId)
 ```
 
+<a id="getstorageitem"></a>
 ## GetStorageItem
 
 - 参数及类型：
@@ -106,6 +113,7 @@
     local itemId, num = WorldContainer:GetStorageItem(x, y, z, 1, worldId)
 ```
 
+<a id="addstorageitem"></a>
 ## AddStorageItem
 
 - 参数及类型：
@@ -124,6 +132,7 @@
         addNum = WorldContainer:AddStorageItem(x, y, z, 12507, 10, worldId)
 ```
 
+<a id="removestorageitembyid"></a>
 ## RemoveStorageItemByID
 
 - 参数及类型：
@@ -142,6 +151,7 @@
     local isSuccess = WorldContainer:RemoveStorageItemByID(x, y, z, 12507, 3, worldId)
 ```
 
+<a id="removestorageitembyindex"></a>
 ## RemoveStorageItemByIndex
 
 - 参数及类型：
@@ -160,6 +170,7 @@
     local isSuccess = WorldContainer:RemoveStorageItemByIndex(x, y, z, 1, 5, worldId)
 ```
 
+<a id="additemtocontainer"></a>
 ## AddItemToContainer
 
 - 参数及类型：
@@ -178,6 +189,7 @@
         addNum = WorldContainer:AddItemToContainer(x, y, z, 12500, 10, worldId)
 ```
 
+<a id="removecontaineritembyid"></a>
 ## RemoveContainerItemByID
 
 - 参数及类型：
@@ -196,6 +208,7 @@
         isSuccess = WorldContainer:RemoveContainerItemByID(x, y, z, 12500, 5, worldId)
 ```
 
+<a id="clearcontainer"></a>
 ## ClearContainer
 
 - 参数及类型：
@@ -212,6 +225,7 @@
         apiSuccess = WorldContainer:ClearContainer(x, y, z, worldId)
 ```
 
+<a id="addworldstorageitems"></a>
 ## AddWorldStorageItems
 
 - 参数及类型：
@@ -229,6 +243,7 @@
         addNum = WorldContainer:AddWorldStorageItems(x, y, z, {{itemId = 12541, itemNum = 10}}, worldId)
 ```
 
+<a id="getstorageiteminstanceid"></a>
 ## GetStorageItemInstanceId
 
 - 参数及类型：
@@ -246,6 +261,7 @@
     local result = WorldContainer:GetStorageItemInstanceId(x, y, z, 1, worldId)
 ```
 
+<a id="getallstorageiteminstanceids"></a>
 ## GetAllStorageItemInstanceIds
 
 - 参数及类型：
@@ -262,6 +278,7 @@
     local result = WorldContainer:GetAllStorageItemInstanceIds(x, y, z, worldId)
 ```
 
+<a id="swapcontaineritem"></a>
 ## SwapContainerItem
 
 - 参数及类型：
@@ -280,6 +297,7 @@
     local ret = WorldContainer:SwapContainerItem(x, y, z, 1, uin, BackpackBeginIndex.Shortcut)
 ```
 
+<a id="getgridattr"></a>
 ## GetGridAttr
 
 - 参数及类型：

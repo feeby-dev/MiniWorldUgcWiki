@@ -1,9 +1,12 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/quickin/luawh.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/quickin/luawh.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="什么是lua编程"></a>
 # 什么是Lua编程
 
 以下部分内容引用自： [https://www.runoob.com/lua/](https://www.runoob.com/lua/)
 
+<a id="lua语言简介"></a>
 # lua语言简介
 
 > **概述**
@@ -30,6 +33,7 @@
 > **注意：**
 > 以下的案例，为了方便演示，都使用Chat:sendSystemMsg接口，把需要查看的信息都输出在游戏的聊天框内！ 复制代码到游戏中，可以在聊天框看到反馈。
 
+<a id="lua基本语法"></a>
 ## Lua基本语法
 
 > **注释**
@@ -102,6 +106,7 @@ Chat:sendSystemMsg(b , 0)
 --这样变量b就好像从没被使用过一样。换句话说, 当且仅当一个变量不等于nil时，这个变量即存在。
 ```
 
+<a id="lua数据类型"></a>
 ## Lua数据类型
 
 | 数据名称 | 用法描述 |
@@ -115,6 +120,7 @@ Chat:sendSystemMsg(b , 0)
 | userdata | 表示任意存储在变量中的C数据结构 |
 | thread | 表示执行的独立线路，用于执行协同程序 |
 
+<a id="lua的变量"></a>
 ## Lua的变量
 
 > **变量概述**
@@ -140,7 +146,7 @@ joke()
 Chat:sendSystemMsg(c,0)          --> 5
 Chat:sendSystemMsg(d,0)          --> nil
 
-do 
+do
     local a = 6     -- 局部变量
     b = 6           -- 对局部变量重新赋值
     Chat:sendSystemMsg(a,0);     --> 6
@@ -163,7 +169,7 @@ a, b = 10, 2*x
 
 ```lua
 --遇到赋值语句Lua会先计算右边所有的值然后再执行赋值操作，所以我们可以这样进行交换变量的值：
-x, y = y, x                    
+x, y = y, x
 a[i], a[j] = a[j], a[i]
 ```
 
@@ -178,9 +184,9 @@ a, b, c = 0, 1
 Chat:sendSystemMsg(a,0)     --> 0
 Chat:sendSystemMsg(b,0)     --> 1
 Chat:sendSystemMsg(c,0)     --> nil
- 
-a, b, c = 0, 1 
-a, b = a+1, b+1, b+2  
+
+a, b, c = 0, 1
+a, b = a+1, b+1, b+2
 Chat:sendSystemMsg(a,0)     --> 1
 Chat:sendSystemMsg(b,0)     --> 2
 
@@ -218,6 +224,7 @@ gettable_event(t,i) -- 采用索引访问本质上是一个类似这样的函数
  Chat:sendSystemMsg(site.key , 0)
 ```
 
+<a id="lua的循环语句"></a>
 ## Lua的循环语句
 
 | 序号 | 控制语句 | 描述 |
@@ -232,6 +239,7 @@ gettable_event(t,i) -- 采用索引访问本质上是一个类似这样的函数
 | 1 | [break语句](#5) | 退出当前循环或语句，并开始脚本执行紧接着的语句。 |
 | 2 | [goto语句](#6) | 将程序的控制点转移到一个标签处。 |
 
+<a id="1"></a>
 ### while循环
 
 ```lua
@@ -244,13 +252,14 @@ do
    a = a+1  --每次循环a都会自身+1
 end
 --输出结果为：
--- 0 
+-- 0
 -- 1
 -- 2
 -- 3
 -- 4
 ```
 
+<a id="2"></a>
 ### for循环
 
 > **数值for循环：**
@@ -261,9 +270,9 @@ end
 ```lua
 --案例：
 --简单的for循环，可以在聊天框输出i的值：
-for i = 1 , 5 , 1  do 
+for i = 1 , 5 , 1  do
 	Chat:sendSystemMsg( i, 0)
-end 
+end
 --输出结果为：
 -- 1
 -- 2
@@ -277,16 +286,17 @@ end
 
 ```lua
 --实例：
---聊天框打印数组a的所有值  
+--聊天框打印数组a的所有值
 
 a = {"one", "two", "three"}
 for i, v in ipairs(a) do
 	Chat:sendSystemMsg( v, 0)
-end 
+end
 
 --i是数组索引值，v是对应索引的数组元素值。ipairs是Lua提供的一个迭代器函数，用来迭代数组。
 ```
 
+<a id="3"></a>
 ### repeat...until循环
 
 > **概述：**
@@ -310,6 +320,7 @@ until( a > 5 )  --循环直到a>5
 -- 5
 ```
 
+<a id="4"></a>
 ### 循环嵌套
 
 > **概述**
@@ -324,7 +335,7 @@ for i = 1 , 2 , 1 do
 
 		Chat:sendSystemMsg( i, 0)
 		Chat:sendSystemMsg( j, 0)
-      end
+
    end
 end
 --输出结果为：
@@ -338,6 +349,7 @@ end
 -- 2
 ```
 
+<a id="5"></a>
 ### break语句
 
 > **break语句**
@@ -365,10 +377,11 @@ end
 -- 11
 -- 12
 -- 13
--- 14 
+-- 14
 -- 15
 ```
 
+<a id="6"></a>
 ### goto 语句
 
 > **goto语句**
@@ -387,6 +400,7 @@ end
 -- goto的位置
 ```
 
+<a id="流程控制语句-条件语句"></a>
 ## 流程控制语句（条件语句）
 
 > **概述**
@@ -408,6 +422,7 @@ end
 | 2 | [if...else语句](#12) | if 语句 可以与 else 语句搭配使用, 在 if 条件表达式为 false 时执行 else 语句代码。 |
 | 3 | [if 嵌套语句](#13) | 你可以在if 或 else if中使用一个或多个 if 或 else if 语句 。。 |
 
+<a id="11"></a>
 ### if语句
 
 > **if语句**
@@ -432,6 +447,7 @@ Chat:sendSystemMsg( "a的值为："..a.."", 0);
 --a的值为：10
 ```
 
+<a id="12"></a>
 ### if...else语句
 
 > **if...else语句**
@@ -470,7 +486,7 @@ then
    --[ 如果条件为 true 打印以下信息 --]
    Chat:sendSystemMsg("a 的值为 10" ,0)
 elseif( a == 20 )
-then   
+then
    --[ if else if 条件为 true 时打印以下信息 --]
    Chat:sendSystemMsg("a 的值为 20" ,0)
 elseif( a == 30 )
@@ -484,6 +500,7 @@ end
 Chat:sendSystemMsg("a 的值为 :".. a .."", 0)
 ```
 
+<a id="13"></a>
 ### if嵌套语句
 
 > **if嵌套语句**
@@ -509,6 +526,7 @@ Chat:sendSystemMsg("a 的值为 :" .. a.."", 0);
 Chat:sendSystemMsg("b 的值为 :".. b .."", 0 );
 ```
 
+<a id="lua函数"></a>
 ## Lua函数
 
 > **什么是函数**
@@ -551,7 +569,7 @@ function max(num1, num2)
       result = num2;
    end
 
-   return result; 
+   return result;
 end
 -- 调用函数
 Chat:sendSystemMsg("两值比较最大值为:"..max(10,4).."",0)
@@ -663,6 +681,7 @@ end
 Chat:sendSystemMsg("平均值为"..average(10,5,3,4,5,6).." ",0)
 ```
 
+<a id="lua运算符"></a>
 ## Lua运算符
 
 > **运算符释义：**
@@ -673,6 +692,7 @@ Chat:sendSystemMsg("平均值为"..average(10,5,3,4,5,6).." ",0)
 - [逻辑运算符](#22)
 - [其他运算符](#23)
 
+<a id="20"></a>
 ### 算数运算符
 
 下表列出了Lua语言中的常用算数运算符，设定 A 的值为10，B 的值为 20：
@@ -717,6 +737,7 @@ print("Line 7 - c 的值为 ", c )
 --Line 7 - c 的值为     -21
 ```
 
+<a id="21"></a>
 ### 关系运算符
 
 下表列出了 Lua 语言中的常用关系运算符，设定 A 的值为10，B 的值为 20：
@@ -753,7 +774,7 @@ else
    print("Line 3 - a 大于等于 b" )
 end
 
-if ( a > b ) 
+if ( a > b )
 then
    print("Line 4 - a 大于 b" )
 else
@@ -763,12 +784,12 @@ end
 -- 修改 a 和 b 的值
 a = 5
 b = 20
-if ( a <= b ) 
+if ( a <= b )
 then
    print("Line 5 - a 小于等于  b" )
 end
 
-if ( b >= a ) 
+if ( b >= a )
 then
    print("Line 6 - b 大于等于 a" )
 end
@@ -781,6 +802,7 @@ end
 --Line 6 - b 大于等于 a
 ```
 
+<a id="22"></a>
 ### 逻辑运算符
 
 | 操作符 | 描述 | 实例 |
@@ -832,6 +854,7 @@ end
 --not( a and b) - 条件为 true
 ```
 
+<a id="23"></a>
 ### 其他运算符
 
 下表列出了 Lua 语言中的连接运算符与计算表或字符串长度的运算符：
@@ -914,6 +937,7 @@ print("a + (b * c) / d 运算值为   :",e )
 --a + (b * c) / d 运算值为   :    50.0
 ```
 
+<a id="lua字符串"></a>
 ## Lua字符串
 
 > **概述：**
@@ -1186,6 +1210,7 @@ hello..up.down.    4
 
 将阿拉伯数字转换为语文汉字数字： ``` lua local function NumToCN(num) local size = #tostring(num) local CN = "" local StrCN = {"一","二","三","四","五","六","七","八","九"} for i = 1 , size do CN = CN .. StrCN[tonumber(string.sub(tostring(num), i , i))] end return CN end print(NumToCN(56665)) ```
 
+<a id="lua数组"></a>
 ## Lua数组
 
 > **概述：**
@@ -1291,6 +1316,7 @@ end
 --9
 ```
 
+<a id="lua-table-表"></a>
 ## Lua table(表)
 
 > **概述：**

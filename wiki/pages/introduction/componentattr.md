@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/introduction/componentattr.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/introduction/componentattr.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="组件属性"></a>
 # 组件属性
 
 | 序号 | 属性名 | 属性描述 |
@@ -20,6 +22,7 @@
 
 以下是类型特殊详细说明：
 
+<a id="mini-number"></a>
 ## Mini.Number
 
 - 参数及类型：
@@ -48,6 +51,7 @@
   | ComponentUIStyle.NumberButton | 按钮 | ![按钮](http://ws-mdownload.mini1.cn/party/20261022190805.png) |
   | ComponentUIStyle.NumberOnlyInput | 输入框 | ![输入框](http://ws-mdownload.mini1.cn/party/20261022190833.png) |
 
+<a id="mini-string"></a>
 ## Mini.String
 
 - 参数及类型：
@@ -66,6 +70,7 @@
 },
 ```
 
+<a id="mini-bool"></a>
 ## Mini.Bool
 
 - 参数及类型：
@@ -82,6 +87,7 @@
 },
 ```
 
+<a id="mini-color"></a>
 ## Mini.Color
 
 - 参数及类型：
@@ -98,6 +104,7 @@
 },
 ```
 
+<a id="mini-vec3"></a>
 ## Mini.Vec3
 
 - 参数及类型：
@@ -118,6 +125,7 @@
 },
 ```
 
+<a id="mini-mobtype"></a>
 ## Mini.MobType
 
 - 参数及类型：
@@ -134,6 +142,7 @@
 },
 ```
 
+<a id="mini-block"></a>
 ## Mini.Block
 
 - 参数及类型：
@@ -150,6 +159,7 @@
 },
 ```
 
+<a id="mini-item"></a>
 ## Mini.Item
 
 - 参数及类型：
@@ -166,6 +176,7 @@
 },
 ```
 
+<a id="mini-effect"></a>
 ## Mini.Effect
 
 - 参数及类型：
@@ -182,6 +193,7 @@
 },
 ```
 
+<a id="mini-picture"></a>
 ## Mini.Picture
 
 - 参数及类型：
@@ -198,6 +210,7 @@
 },
 ```
 
+<a id="mini-buff"></a>
 ## Mini.Buff
 
 - 参数及类型：
@@ -214,6 +227,7 @@
 },
 ```
 
+<a id="mini-sound"></a>
 ## Mini.Sound
 
 - 参数及类型：
@@ -230,6 +244,7 @@
 },
 ```
 
+<a id="mini-model"></a>
 ## Mini.Model
 
 - 参数及类型：

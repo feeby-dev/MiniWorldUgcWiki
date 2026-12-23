@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/componentevent.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/componentevent.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="组件事件管理"></a>
 ## 组件事件管理
 
 **添加监听函数调用方式参考：[**`组件函数`**](../introduction/componentapi.md#addevent)**
@@ -29,6 +31,7 @@
 > - CurEventParam.Itemnum 事件中的道具数量
 > - CurEventParam.eventworldid 事件中的星球
 
+<a id="事件参数添加参数过滤"></a>
 ## 事件参数添加参数过滤
 
 > **注意：部分高频率事件可以添加过滤参数用以提高执行效率，特别是云服房间。添加过滤之后将提高帧率。如果第三个参数传 nil 或者 ""，则不会进行过滤。**
@@ -69,6 +72,7 @@ end
 return Script
 ```
 
+<a id="玩家"></a>
 ## 玩家
 
 | 序号 | 事件名 | 事件名描述 |
@@ -112,6 +116,7 @@ return Script
 | 36 | [ObjectEvent.PlayerInvateFriend](#objectevent-playerinvatefriend) | 此玩家邀请好友 |
 | 37 | [ObjectEvent.PlayerSelectShortcut](#objectevent-playerselectshortcut) | 此玩家选中快捷栏 |
 
+<a id="objectevent-playerentergame"></a>
 ### objectevent-playerentergame
 
 - 事件描述： 当 此玩家 进入游戏
@@ -123,8 +128,9 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerleavegame"></a>
 ### objectevent-playerleavegame
 
 - 事件描述： 当 此玩家 离开游戏
@@ -133,11 +139,12 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | eventworldid | 事件中的星球 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playervictory"></a>
 ### objectevent-playervictory
 
 - 事件描述： 当 此玩家 游戏胜利
@@ -149,8 +156,9 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerdefeat"></a>
 ### objectevent-playerdefeat
 
 - 事件描述： 当 此玩家 游戏失败
@@ -162,8 +170,9 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerclickblock"></a>
 ### objectevent-playerclickblock
 
 - 事件描述： 当 此玩家 点击任意方块
@@ -178,6 +187,7 @@ return Script
   | y | 事件中位置Y |
   | z | 事件中位置Z |
 
+<a id="objectevent-playerclickplayer"></a>
 ### objectevent-playerclickplayer
 
 - 事件描述： 当 此玩家 点击任意玩家
@@ -186,13 +196,14 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | targetactorid | 事件中的目标生物类型 |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerclickmob"></a>
 ### objectevent-playerclickmob
 
 - 事件描述： 当 此玩家 点击任意生物
@@ -201,13 +212,14 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | targetactorid | 事件中的目标生物类型 |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerclickprojectile"></a>
 ### objectevent-playerclickprojectile
 
 - 事件描述： 当 此玩家 点击任意投掷物
@@ -216,13 +228,14 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | targetactorid | 事件中的目标生物类型 |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerclickdropitem"></a>
 ### objectevent-playerclickdropitem
 
 - 事件描述： 当 此玩家 点击任意掉落物
@@ -231,13 +244,14 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | targetactorid | 事件中的目标生物类型 |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerclickentity"></a>
 ### objectevent-playerclickentity
 
 - 事件描述： 当 此玩家 点击任意实体
@@ -246,13 +260,14 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | targetactorid | 事件中的目标生物类型 |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerinputkeyclick"></a>
 ### objectevent-playerinputkeyclick
 
 - 事件描述： 当 此玩家 点击 按键
@@ -260,13 +275,14 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
+  | vkey | 事件中的按键 |
   | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | vkey | 事件中的按键 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerinputkeydown"></a>
 ### objectevent-playerinputkeydown
 
 - 事件描述： 当 此玩家 按下 按键
@@ -274,13 +290,14 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
+  | vkey | 事件中的按键 |
   | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | vkey | 事件中的按键 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerinputkeyup"></a>
 ### objectevent-playerinputkeyup
 
 - 事件描述： 当 此玩家 抬起 按键
@@ -288,13 +305,14 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
+  | vkey | 事件中的按键 |
   | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | vkey | 事件中的按键 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerinputkeyonpress"></a>
 ### objectevent-playerinputkeyonpress
 
 - 事件描述： 当 此玩家 长按 按键
@@ -302,13 +320,14 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
+  | vkey | 事件中的按键 |
   | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | vkey | 事件中的按键 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playernewinputcontent"></a>
 ### objectevent-playernewinputcontent
 
 - 事件描述： 此玩家发送聊天信息
@@ -321,8 +340,9 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectmotionstatechange"></a>
 ### objectevent-objectmotionstatechange
 
 - 事件描述： 当 此玩家进入运动状态
@@ -330,13 +350,14 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
+  | playermotion | 玩家行为动作 |
   | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | playermotion | 玩家行为动作 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectmotionstatechangeend"></a>
 ### objectevent-objectmotionstatechangeend
 
 - 事件描述： 当 此玩家离开运动状态
@@ -344,13 +365,14 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
+  | playermotion | 玩家行为动作 |
   | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | playermotion | 玩家行为动作 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playeradditem"></a>
 ### objectevent-playeradditem
 
 - 事件描述： 当 此玩家获得道具
@@ -359,14 +381,14 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | itemid | 事件中的道具类型 |
+  | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | itemid | 事件中的道具类型 |
-  | itemix | 事件中的格子ID |
-  | itemnum | 事件中的道具数量 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playeruseitem"></a>
 ### objectevent-playeruseitem
 
 - 事件描述： 当 此玩家开始使用道具
@@ -375,14 +397,14 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | itemid | 事件中的道具类型 |
+  | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | itemid | 事件中的道具类型 |
-  | itemix | 事件中的格子ID |
-  | itemnum | 事件中的道具数量 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerchargeitembegin"></a>
 ### objectevent-playerchargeitembegin
 
 - 事件描述： 当 此玩家开始蓄力道具
@@ -392,14 +414,14 @@ return Script
   |---|---|
   | defaultvalue | 自定义数值数据 |
   | eventobjid | 触发事件的对象 |
+  | itemid | 事件中的道具类型 |
+  | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | itemid | 事件中的道具类型 |
-  | itemix | 事件中的格子ID |
-  | itemnum | 事件中的道具数量 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerconsumeitem"></a>
 ### objectevent-playerconsumeitem
 
 - 事件描述： 当 此玩家消耗道具
@@ -408,14 +430,14 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | itemid | 事件中的道具类型 |
+  | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | itemid | 事件中的道具类型 |
-  | itemix | 事件中的格子ID |
-  | itemnum | 事件中的道具数量 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerpickupitem"></a>
 ### objectevent-playerpickupitem
 
 - 事件描述： 当 此玩家拾取道具
@@ -424,15 +446,15 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | itemid | 事件中的道具类型 |
+  | itemnum | 事件中的道具数量 |
+  | toobjid | 事件中的目标对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | itemid | 事件中的道具类型 |
-  | itemix | 事件中的格子ID |
-  | itemnum | 事件中的道具数量 |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerchargeitemend"></a>
 ### objectevent-playerchargeitemend
 
 - 事件描述： 当 此玩家结束蓄力道具
@@ -442,14 +464,14 @@ return Script
   |---|---|
   | defaultvalue | 自定义数值数据 |
   | eventobjid | 触发事件的对象 |
+  | itemid | 事件中的道具类型 |
+  | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | itemid | 事件中的道具类型 |
-  | itemix | 事件中的格子ID |
-  | itemnum | 事件中的道具数量 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playershortcutchange"></a>
 ### objectevent-playershortcutchange
 
 - 事件描述： 当 此玩家 快捷栏的 发生改变
@@ -457,16 +479,16 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | ShortCutIdx | 事件中的快捷栏 |
   | eventobjid | 触发事件的对象 |
-  | x | 事件中位置X |
-  | y | 事件中位置Y |
-  | z | 事件中位置Z |
   | itemid | 事件中的道具类型 |
   | itemix | 事件中的格子ID |
   | itemnum | 事件中的道具数量 |
-  | eventworldid | 事件中星球 |
+  | x | 事件中位置X |
+  | y | 事件中位置Y |
+  | z | 事件中位置Z |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playershortcutadditem"></a>
 ### objectevent-playershortcutadditem
 
 - 事件描述： 当 此玩家 快捷栏的 放入道具
@@ -475,11 +497,16 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | itemid | 事件中的道具类型 |
+  | itemix | 事件中的格子ID |
+  | itemnum | 事件中的道具数量 |
+  | vkey | 事件中的按键 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playershortcutremitem"></a>
 ### objectevent-playershortcutremitem
 
 - 事件描述： 当 此玩家 快捷栏的 取出道具
@@ -488,11 +515,16 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | itemid | 事件中的道具类型 |
+  | itemix | 事件中的格子ID |
+  | itemnum | 事件中的道具数量 |
+  | vkey | 事件中的按键 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerbackpackchange"></a>
 ### objectevent-playerbackpackchange
 
 - 事件描述： 当 此玩家 背包栏的 发生改变
@@ -500,16 +532,16 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | ShortCutIdx | 事件中的快捷栏 |
   | eventobjid | 触发事件的对象 |
-  | x | 事件中位置X |
-  | y | 事件中位置Y |
-  | z | 事件中位置Z |
   | itemid | 事件中的道具类型 |
   | itemix | 事件中的格子ID |
   | itemnum | 事件中的道具数量 |
-  | eventworldid | 事件中星球 |
+  | x | 事件中位置X |
+  | y | 事件中位置Y |
+  | z | 事件中位置Z |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerbackpackadditem"></a>
 ### objectevent-playerbackpackadditem
 
 - 事件描述： 当 此玩家 背包栏的 放入道具
@@ -518,11 +550,16 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | itemid | 事件中的道具类型 |
+  | itemix | 事件中的格子ID |
+  | itemnum | 事件中的道具数量 |
+  | vkey | 事件中的按键 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerbackpackremitem"></a>
 ### objectevent-playerbackpackremitem
 
 - 事件描述： 当 此玩家 背包栏的 取出道具
@@ -531,11 +568,16 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | itemid | 事件中的道具类型 |
+  | itemix | 事件中的格子ID |
+  | itemnum | 事件中的道具数量 |
+  | vkey | 事件中的按键 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerequipchange"></a>
 ### objectevent-playerequipchange
 
 - 事件描述： 当 此玩家 装备栏的 发生改变
@@ -543,16 +585,16 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | ShortCutIdx | 事件中的快捷栏 |
   | eventobjid | 触发事件的对象 |
-  | x | 事件中位置X |
-  | y | 事件中位置Y |
-  | z | 事件中位置Z |
   | itemid | 事件中的道具类型 |
   | itemix | 事件中的格子ID |
   | itemnum | 事件中的道具数量 |
-  | eventworldid | 事件中星球 |
+  | x | 事件中位置X |
+  | y | 事件中位置Y |
+  | z | 事件中位置Z |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerequipadditem"></a>
 ### objectevent-playerequipadditem
 
 - 事件描述： 当 此玩家 装备栏的 放入道具
@@ -561,11 +603,16 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | itemid | 事件中的道具类型 |
+  | itemix | 事件中的格子ID |
+  | itemnum | 事件中的道具数量 |
+  | vkey | 事件中的按键 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerequipremitem"></a>
 ### objectevent-playerequipremitem
 
 - 事件描述： 当 此玩家 装备栏的 取出道具
@@ -574,11 +621,16 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | itemid | 事件中的道具类型 |
+  | itemix | 事件中的格子ID |
+  | itemnum | 事件中的道具数量 |
+  | vkey | 事件中的按键 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerequipon"></a>
 ### objectevent-playerequipon
 
 - 事件描述： 当 此玩家 穿上 装备
@@ -586,16 +638,16 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | ShortCutIdx | 事件中的快捷栏 |
   | eventobjid | 触发事件的对象 |
-  | x | 事件中位置X |
-  | y | 事件中位置Y |
-  | z | 事件中位置Z |
   | itemid | 事件中的道具类型 |
   | itemix | 事件中的格子ID |
   | itemnum | 事件中的道具数量 |
-  | eventworldid | 事件中星球 |
+  | x | 事件中位置X |
+  | y | 事件中位置Y |
+  | z | 事件中位置Z |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerequipoff"></a>
 ### objectevent-playerequipoff
 
 - 事件描述： 当 此玩家 脱下 装备
@@ -603,16 +655,16 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | ShortCutIdx | 事件中的快捷栏 |
   | eventobjid | 触发事件的对象 |
-  | x | 事件中位置X |
-  | y | 事件中位置Y |
-  | z | 事件中位置Z |
   | itemid | 事件中的道具类型 |
   | itemix | 事件中的格子ID |
   | itemnum | 事件中的道具数量 |
-  | eventworldid | 事件中星球 |
+  | x | 事件中位置X |
+  | y | 事件中位置Y |
+  | z | 事件中位置Z |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerrevive"></a>
 ### objectevent-playerrevive
 
 - 事件描述： 此玩家复活
@@ -625,8 +677,9 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playermoveoneblocksize"></a>
 ### objectevent-playermoveoneblocksize
 
 - 事件描述： 此玩家移动
@@ -638,8 +691,9 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerinvatefriend"></a>
 ### objectevent-playerinvatefriend
 
 - 事件描述： 此玩家邀请好友
@@ -652,6 +706,7 @@ return Script
   | toobjid | 事件中的目标对象 |
   | eventworldid | 事件中的星球 |
 
+<a id="objectevent-playerselectshortcut"></a>
 ### objectevent-playerselectshortcut
 
 - 事件描述： 此玩家选中快捷栏
@@ -660,14 +715,14 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | itemid | 事件中的道具类型 |
+  | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | itemid | 事件中的道具类型 |
-  | itemix | 事件中的格子ID |
-  | itemnum | 事件中的道具数量 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="方块"></a>
 ## 方块
 
 | 序号 | 事件名 | 事件名描述 |
@@ -685,6 +740,7 @@ return Script
 | 10 | [ObjectEvent.BlockContainerPutIn](#objectevent-blockcontainerputin) | 当 储存容器 内 放入道具 |
 | 11 | [ObjectEvent.BlockContainerTakeOut](#objectevent-blockcontainertakeout) | 当 储存容器 内 取出道具 |
 
+<a id="objectevent-blockadd"></a>
 ### objectevent-blockadd
 
 - 事件描述： 此类方块被创建
@@ -697,6 +753,7 @@ return Script
   | eventobjid | 触发事件的对象 |
   | eventworldid | 事件中的星球 |
 
+<a id="objectevent-blockclicked"></a>
 ### objectevent-blockclicked
 
 - 事件描述： 当此类方块被被点击
@@ -710,6 +767,7 @@ return Script
   | actorid | 触发事件的生物类型 |
   | eventworldid | 事件中的星球 |
 
+<a id="objectevent-blockremove"></a>
 ### objectevent-blockremove
 
 - 事件描述： 当此类方块被被破坏
@@ -723,6 +781,7 @@ return Script
   | actorid | 触发事件的生物类型 |
   | eventworldid | 事件中的星球 |
 
+<a id="objectevent-blockdigbegin"></a>
 ### objectevent-blockdigbegin
 
 - 事件描述： 当此类方块被被挖掘
@@ -736,6 +795,7 @@ return Script
   | actorid | 触发事件的生物类型 |
   | eventworldid | 事件中的星球 |
 
+<a id="objectevent-blockdigend"></a>
 ### objectevent-blockdigend
 
 - 事件描述： 当此类方块被被挖掘完毕
@@ -749,6 +809,7 @@ return Script
   | actorid | 触发事件的生物类型 |
   | eventworldid | 事件中的星球 |
 
+<a id="objectevent-blockdigcancel"></a>
 ### objectevent-blockdigcancel
 
 - 事件描述： 当此类方块被被挖掘中断
@@ -762,6 +823,7 @@ return Script
   | actorid | 触发事件的生物类型 |
   | eventworldid | 事件中的星球 |
 
+<a id="objectevent-oninteract"></a>
 ### objectevent-oninteract
 
 - 事件描述： 当此类方块开关状态发生改变
@@ -773,6 +835,7 @@ return Script
   | blockid | 事件中的方块类型 |
   | eventworldid | 事件中的星球 |
 
+<a id="objectevent-blockchangecolor"></a>
 ### objectevent-blockchangecolor
 
 - 事件描述： 当此类方块颜色发生改变
@@ -784,6 +847,7 @@ return Script
   | blockid | 事件中的方块类型 |
   | eventworldid | 事件中的星球 |
 
+<a id="objectevent-blockchangedir"></a>
 ### objectevent-blockchangedir
 
 - 事件描述： 当此类方块方向发生改变
@@ -795,6 +859,7 @@ return Script
   | blockid | 事件中的方块类型 |
   | eventworldid | 事件中的星球 |
 
+<a id="objectevent-blockcontainerchange"></a>
 ### objectevent-blockcontainerchange
 
 - 事件描述： 当 储存容器 内 发生改变
@@ -807,6 +872,7 @@ return Script
   | itemid | 事件中的道具类型 |
   | eventworldid | 事件中的星球 |
 
+<a id="objectevent-blockcontainerputin"></a>
 ### objectevent-blockcontainerputin
 
 - 事件描述： 当 储存容器 内 放入道具
@@ -819,6 +885,7 @@ return Script
   | itemid | 事件中的道具类型 |
   | eventworldid | 事件中的星球 |
 
+<a id="objectevent-blockcontainertakeout"></a>
 ### objectevent-blockcontainertakeout
 
 - 事件描述： 当 储存容器 内 取出道具
@@ -831,6 +898,7 @@ return Script
   | itemid | 事件中的道具类型 |
   | eventworldid | 事件中的星球 |
 
+<a id="对象"></a>
 ## 对象
 
 | 序号 | 事件名 | 事件名描述 |
@@ -838,12 +906,14 @@ return Script
 | 0 | [ObjectEvent.OnPropertyChange](#objectevent-onpropertychange) | 当对象的当前组件属性发生改变 |
 | 1 | [ObjectEvent.ObjectPlayAnim](#objectevent-objectplayanim) | 当此对象播放动画时 |
 
+<a id="objectevent-onpropertychange"></a>
 ### objectevent-onpropertychange
 
 - 事件描述： 当对象的当前组件属性发生改变
 - 事件名： **ObjectEvent.OnPropertyChange**
 - 事件传参： 无
 
+<a id="objectevent-objectplayanim"></a>
 ### objectevent-objectplayanim
 
 - 事件描述： 当此对象播放动画时
@@ -858,6 +928,7 @@ return Script
     |   事件中的动作
   ```
 
+<a id="角色"></a>
 ## 角色
 
 | 序号 | 事件名 | 事件名描述 |
@@ -882,6 +953,7 @@ return Script
 | 17 | [ObjectEvent.ObjectMountActor](#objectevent-objectmountactor) | 此角色骑乘 |
 | 18 | [ObjectEvent.ObjectDismountActor](#objectevent-objectdismountactor) | 此角色取消骑乘 |
 
+<a id="objectevent-objectcollidebyplayer"></a>
 ### objectevent-objectcollidebyplayer
 
 - 事件描述： 当 此角色和任意玩家 碰撞开始
@@ -893,13 +965,14 @@ return Script
   | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | targetactorid | 事件中的目标生物类型 |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectcollidebymob"></a>
 ### objectevent-objectcollidebymob
 
 - 事件描述： 当 此角色和任意生物 碰撞开始
@@ -911,13 +984,14 @@ return Script
   | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | targetactorid | 事件中的目标生物类型 |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectcollidebymissile"></a>
 ### objectevent-objectcollidebymissile
 
 - 事件描述： 当 此角色和任意投掷物 碰撞开始
@@ -929,13 +1003,14 @@ return Script
   | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | targetactorid | 事件中的目标生物类型 |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectcollidebydropitem"></a>
 ### objectevent-objectcollidebydropitem
 
 - 事件描述： 当 此角色和任意掉落物 碰撞开始
@@ -947,17 +1022,19 @@ return Script
   | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | targetactorid | 事件中的目标生物类型 |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectcollidebyentity"></a>
 ### objectevent-objectcollidebyentity
 
 - 事件描述： 当 此角色和任意实体 碰撞开始
 - 事件名： **ObjectEvent.ObjectCollideByEntity**
+- 说明： 当前 C++ 碰撞派发会排除任一方为实体的情况，此事件不会触发。
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
@@ -965,13 +1042,14 @@ return Script
   | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | targetactorid | 事件中的目标生物类型 |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectcollidebyareaobj"></a>
 ### objectevent-objectcollidebyareaobj
 
 - 事件描述： 当 此角色和任意区域 碰撞开始
@@ -983,13 +1061,14 @@ return Script
   | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | targetactorid | 事件中的目标生物类型 |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectbeclick"></a>
 ### objectevent-objectbeclick
 
 - 事件描述： 此角色被玩家点击
@@ -997,14 +1076,15 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | actorid | 触发事件的生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectbehurt"></a>
 ### objectevent-objectbehurt
 
 - 事件描述： 当 此角色 受到伤害
@@ -1013,14 +1093,15 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | hurtlv | 事件中的伤害值 |
+  | toobjid | 事件中的目标对象 |
+  | hurttype | 伤害类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | hurtlv | 事件中的伤害值 |
-  | hurttype | 伤害类型 |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectdie"></a>
 ### objectevent-objectdie
 
 - 事件描述： 当 此角色 被击败
@@ -1032,8 +1113,9 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectattack"></a>
 ### objectevent-objectattack
 
 - 事件描述： 当 此角色开始攻击
@@ -1045,8 +1127,9 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectattackhit"></a>
 ### objectevent-objectattackhit
 
 - 事件描述： 当 此角色攻击命中
@@ -1055,13 +1138,14 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | targetactorid | 事件中的目标生物类型 |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectdefeat"></a>
 ### objectevent-objectdefeat
 
 - 事件描述： 当 此角色击败目标
@@ -1070,13 +1154,14 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | targetactorid | 事件中的目标生物类型 |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectdamage"></a>
 ### objectevent-objectdamage
 
 - 事件描述： 当 此角色造成伤害
@@ -1086,14 +1171,15 @@ return Script
   |---|---|
   | defaultvalue | 自定义数值数据 |
   | eventobjid | 触发事件的对象 |
+  | hurtlv | 事件中的伤害值 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | hurtlv | 事件中的伤害值 |
-  | targetactorid | 事件中的目标生物类型 |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectaddbuff"></a>
 ### objectevent-objectaddbuff
 
 - 事件描述： 当 此角色获得 状态
@@ -1108,8 +1194,9 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectremovebuff"></a>
 ### objectevent-objectremovebuff
 
 - 事件描述： 当 此角色失去 状态
@@ -1124,8 +1211,9 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectattrstatechange"></a>
 ### objectevent-objectattrstatechange
 
 - 事件描述： 当此角色权限改变
@@ -1139,8 +1227,9 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectchangeattr"></a>
 ### objectevent-objectchangeattr
 
 - 事件描述： 当此角色属性改变
@@ -1148,14 +1237,16 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
+  | defaultvalue | 自定义数值数据 |
+  | playerattr | 玩家属性 |
+  | playerattrval | 玩家属性值 |
   | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | playerattr | 玩家属性 |
-  | playerattrval | 玩家属性值 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectmountactor"></a>
 ### objectevent-objectmountactor
 
 - 事件描述： 此角色骑乘
@@ -1164,13 +1255,14 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | targetactorid | 事件中的目标生物类型 |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |
 
+<a id="objectevent-objectdismountactor"></a>
 ### objectevent-objectdismountactor
 
 - 事件描述： 此角色取消骑乘
@@ -1179,9 +1271,9 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | targetactorid | 事件中的目标生物类型 |
-  | toobjid | 事件中的目标对象 |
-  | eventworldid | 事件中星球 |
+  | eventworldid | 事件中的星球 |

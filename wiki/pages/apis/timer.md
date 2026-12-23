@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/timer.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/timer.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="计时器模块管理接口-timer"></a>
 # 计时器模块管理接口 `Timer`
 
 > **注意：【计时器组】变量使用说明参考：**
@@ -22,6 +24,7 @@
 | 11 | [ShowTimerWnd(...)](#showtimerwnd) | 显示计时器窗口 |
 | 12 | [HideTimerWnd(...)](#hidetimerwnd) | 隐藏计时器窗口 |
 
+<a id="isexist"></a>
 ## IsExist
 
 - 参数及类型：
@@ -35,6 +38,7 @@
     local result = Timer:IsExist(timerId)
 ```
 
+<a id="createtimer"></a>
 ## CreateTimer
 
 - 参数及类型：
@@ -48,6 +52,7 @@
     local timerId = Timer:CreateTimer("计时器01")
 ```
 
+<a id="deletetimer"></a>
 ## DeleteTimer
 
 - 参数及类型：
@@ -61,6 +66,7 @@
     local deleteSuccess = Timer:DeleteTimer(_timerId)
 ```
 
+<a id="startbackwardtimer"></a>
 ## StartBackwardTimer
 
 - 参数及类型：
@@ -76,6 +82,7 @@
     local result = Timer:StartBackwardTimer(timerId, 10, false)
 ```
 
+<a id="startforwardtimer"></a>
 ## StartForwardTimer
 
 - 参数及类型：
@@ -89,6 +96,7 @@
     local result = Timer:StartForwardTimer(timerId)
 ```
 
+<a id="pausetimer"></a>
 ## PauseTimer
 
 - 参数及类型：
@@ -102,6 +110,7 @@
     local result = Timer:PauseTimer(timerId)
 ```
 
+<a id="resumetimer"></a>
 ## ResumeTimer
 
 - 参数及类型：
@@ -115,6 +124,7 @@
     local result = Timer:ResumeTimer(timerId)
 ```
 
+<a id="stoptimer"></a>
 ## StopTimer
 
 - 参数及类型：
@@ -128,6 +138,7 @@
     local result = Timer:StopTimer(timerId)
 ```
 
+<a id="changetimertime"></a>
 ## ChangeTimerTime
 
 - 参数及类型：
@@ -142,6 +153,7 @@
     local result = Timer:ChangeTimerTime(timerId, 1)
 ```
 
+<a id="gettimertime"></a>
 ## GetTimerTime
 
 - 参数及类型：
@@ -155,6 +167,7 @@
     local result = Timer:GetTimerTime(timerId)
 ```
 
+<a id="showtimerwnd"></a>
 ## ShowTimerWnd
 
 - 参数及类型：
@@ -170,6 +183,7 @@
     local showSuccess = Timer:ShowTimerWnd(playerId, _timerId, "计时器标题")
 ```
 
+<a id="hidetimerwnd"></a>
 ## HideTimerWnd
 
 - 参数及类型：

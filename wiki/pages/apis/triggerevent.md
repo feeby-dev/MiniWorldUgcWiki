@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/triggerevent.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/triggerevent.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="触发器事件管理"></a>
 ## 触发器事件管理
 
 **添加监听函数调用方式参考：[**`组件函数`**](../introduction/componentapi.md#addtriggerevent)**
@@ -29,6 +31,7 @@
 > - CurEventParam.Itemnum 事件中的道具数量
 > - CurEventParam.eventworldid 事件中的星球
 
+<a id="事件参数添加参数过滤"></a>
 ## 事件参数添加参数过滤
 
 > **注意：部分高频率事件可以添加过滤参数用以提高执行效率，特别是云服房间。添加过滤之后将提高帧率。如果第三个参数传 nil 或者 ""，则不会进行过滤。**
@@ -103,6 +106,7 @@ end
 return Script
 ```
 
+<a id="游戏"></a>
 ## 游戏
 
 | 序号 | 事件名 | 事件名描述 |
@@ -117,6 +121,7 @@ return Script
 | 7 | [TriggerEvent.FurnaceBegin](#triggerevent-furnacebegin) | 当 熔炼 开始 |
 | 8 | [TriggerEvent.FurnaceEnd](#triggerevent-furnaceend) | 当 熔炼 结束 |
 
+<a id="triggerevent-groupweatherchanged"></a>
 ### triggerevent-groupweatherchanged
 
 - 事件描述： 当地形组的天气改变
@@ -126,12 +131,14 @@ return Script
   |---|---|
   | weathergroupid | 事件中的天气组 |
 
+<a id="triggerevent-gamestart"></a>
 ### triggerevent-gamestart
 
 - 事件描述： 游戏创建
 - 事件名： **TriggerEvent.GameStart**
 - 事件传参： 无
 
+<a id="triggerevent-gamehour"></a>
 ### triggerevent-gamehour
 
 - 事件描述： 游戏时间
@@ -140,18 +147,17 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | hour | 小时 |
+  | second | 分钟 |
+  | ticks | Tick |
 
+<a id="triggerevent-minitimerchange"></a>
 ### triggerevent-minitimerchange
 
 - 事件描述： 任意计时器改变
 - 事件名： **TriggerEvent.MinitimerChange**
-- 事件传参：
-  | 参数名 | 说明 |
-  |---|---|
-  | timerid | 计时器ID |
-  | timername | 计时器名称 |
-  | timertime | 计时器时间 |
+- 事件传参： 无
 
+<a id="triggerevent-craftend"></a>
 ### triggerevent-craftend
 
 - 事件描述： 配方合成完毕
@@ -162,13 +168,14 @@ return Script
   | craftid | 事件中的配方ID |
   | itemid | 事件中的道具类型 |
   | itemnum | 事件中的道具数量 |
-  | actorid | 触发事件的生物类型(玩家对象没有此参数) |
-  | eventobjid | 触发事件的对象(第一个放入道具的对象) |
+  | actorid | 触发事件的生物类型 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-timelinestart"></a>
 ### triggerevent-timelinestart
 
 - 事件描述： 当 剧情动画 开始
@@ -176,15 +183,18 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | customdata | 动画ID |
-  | defaultvalue | 开始时间 |
-  | second | 结束时间 |
+  | customdata | 自定义字符串数据 |
+  | defaultvalue | 自定义数值数据 |
+  | hour | 小时 |
+  | second | 分钟 |
+  | ticks | Tick |
   | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-timelinestop"></a>
 ### triggerevent-timelinestop
 
 - 事件描述： 当 剧情动画 结束
@@ -192,13 +202,14 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | customdata | 动画ID |
+  | customdata | 自定义字符串数据 |
   | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-furnacebegin"></a>
 ### triggerevent-furnacebegin
 
 - 事件描述： 当 熔炼 开始
@@ -211,6 +222,7 @@ return Script
   | y | 事件中位置Y |
   | z | 事件中位置Z |
 
+<a id="triggerevent-furnaceend"></a>
 ### triggerevent-furnaceend
 
 - 事件描述： 当 熔炼 结束
@@ -223,6 +235,7 @@ return Script
   | y | 事件中位置Y |
   | z | 事件中位置Z |
 
+<a id="玩家"></a>
 ## 玩家
 
 | 序号 | 事件名 | 事件名描述 |
@@ -271,6 +284,7 @@ return Script
 | 41 | [TriggerEvent.PlayerCloseInnerView](#triggerevent-playercloseinnerview) | 当 任意玩家 关闭 游戏 内部页面 界面 |
 | 42 | [TriggerEvent.PlayerUseBullet](#triggerevent-playerusebullet) | 当玩家持枪单次开火时 |
 
+<a id="triggerevent-playerrevive"></a>
 ### triggerevent-playerrevive
 
 - 事件描述： 玩家复活
@@ -278,13 +292,14 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | defaultvalue | 复活方式 |
-  | eventobjid | 触发事件的玩家 |
+  | defaultvalue | 自定义数值数据 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playermoveoneblocksize"></a>
 ### triggerevent-playermoveoneblocksize
 
 - 事件描述： 玩家移动
@@ -292,12 +307,13 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerselectshortcut"></a>
 ### triggerevent-playerselectshortcut
 
 - 事件描述： 玩家选中快捷栏
@@ -305,7 +321,7 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
@@ -313,6 +329,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerinvatefriend"></a>
 ### triggerevent-playerinvatefriend
 
 - 事件描述： 玩家邀请好友
@@ -320,11 +337,12 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x,y,z | 事件中的位置 |
   | toobjid | 事件中的目标对象 |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-gameanyplayerentergame"></a>
 ### triggerevent-gameanyplayerentergame
 
 - 事件描述： 当 玩家 进入游戏
@@ -332,12 +350,13 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-gameanyplayerleavegame"></a>
 ### triggerevent-gameanyplayerleavegame
 
 - 事件描述： 当 玩家 离开游戏
@@ -345,12 +364,13 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | eventworldid | 事件中的星球 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
 
+<a id="triggerevent-gameanyplayervictory"></a>
 ### triggerevent-gameanyplayervictory
 
 - 事件描述： 当 玩家 游戏胜利
@@ -358,12 +378,13 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-gameanyplayerdefeat"></a>
 ### triggerevent-gameanyplayerdefeat
 
 - 事件描述： 当 玩家 游戏失败
@@ -371,12 +392,13 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerclickblock"></a>
 ### triggerevent-playerclickblock
 
 - 事件描述： 当 玩家 点击任意方块
@@ -385,12 +407,13 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | blockid | 事件中的方块类型 |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | eventworldid | 事件中的星球 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
 
+<a id="triggerevent-playerclickplayer"></a>
 ### triggerevent-playerclickplayer
 
 - 事件描述： 当 玩家 点击任意玩家
@@ -398,13 +421,15 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerclickmob"></a>
 ### triggerevent-playerclickmob
 
 - 事件描述： 当 玩家 点击任意生物
@@ -412,14 +437,15 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
-  | toobjid | 事件中的目标生物 |
+  | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
   | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerclickprojectile"></a>
 ### triggerevent-playerclickprojectile
 
 - 事件描述： 当 玩家 点击任意投掷物
@@ -427,13 +453,15 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
-  | toobjid | 事件中的目标投掷物 |
+  | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerclickdropitem"></a>
 ### triggerevent-playerclickdropitem
 
 - 事件描述： 当 玩家 点击任意掉落物
@@ -441,13 +469,15 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
-  | toobjid | 事件中的目标掉落物 |
+  | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerclickentity"></a>
 ### triggerevent-playerclickentity
 
 - 事件描述： 当 玩家 点击任意实体
@@ -455,13 +485,15 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
-  | toobjid | 事件中的目标实体 |
+  | eventobjid | 触发事件的对象 |
+  | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerinputkeyclick"></a>
 ### triggerevent-playerinputkeyclick
 
 - 事件描述： 当 任意玩家 点击 按键
@@ -469,13 +501,16 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | [vkey](global.md#按键枚举) | 事件中的按键 |
-  | eventobjid | 触发事件的玩家 |
+  | vkey | 事件中的按键 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
+  | screenx | 屏幕坐标X |
+  | screeny | 屏幕坐标Y |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerinputkeydown"></a>
 ### triggerevent-playerinputkeydown
 
 - 事件描述： 当 任意玩家 按下 按键
@@ -483,13 +518,16 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | [vkey](global.md#按键枚举) | 事件中的按键 |
-  | eventobjid | 触发事件的玩家 |
+  | vkey | 事件中的按键 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
+  | screenx | 屏幕坐标X |
+  | screeny | 屏幕坐标Y |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerinputkeyup"></a>
 ### triggerevent-playerinputkeyup
 
 - 事件描述： 当 任意玩家 抬起 按键
@@ -497,13 +535,16 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | [vkey](global.md#按键枚举) | 事件中的按键 |
-  | eventobjid | 触发事件的玩家 |
+  | vkey | 事件中的按键 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
+  | screenx | 屏幕坐标X |
+  | screeny | 屏幕坐标Y |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerinputkeyonpress"></a>
 ### triggerevent-playerinputkeyonpress
 
 - 事件描述： 当 任意玩家 长按 按键
@@ -511,13 +552,16 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | [vkey](global.md#按键枚举) | 事件中的按键 |
-  | eventobjid | 触发事件的玩家 |
+  | vkey | 事件中的按键 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
+  | screenx | 屏幕坐标X |
+  | screeny | 屏幕坐标Y |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playernewinputcontent"></a>
 ### triggerevent-playernewinputcontent
 
 - 事件描述： 玩家发送聊天信息
@@ -526,12 +570,13 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | content | 事件中的字符串 |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playergunaction"></a>
 ### triggerevent-playergunaction
 
 - 事件描述： 当玩家持枪状态改变时
@@ -539,14 +584,15 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | [gunAction](global.md#枪械触发事件类型) | 枪械动作 |
-  | [gunState](global.md#枪械状态) | 枪械状态 |
+  | gunAction | 枪械动作 |
+  | gunState | 枪械状态 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playermotionstatechange"></a>
 ### triggerevent-playermotionstatechange
 
 - 事件描述： 当 玩家进入运动状态
@@ -554,13 +600,14 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | [playermotion](global.md#玩家行为枚举) | 玩家行为动作 |
-  | eventobjid | 触发事件的玩家 |
+  | playermotion | 玩家行为动作 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playermotionstatechangeend"></a>
 ### triggerevent-playermotionstatechangeend
 
 - 事件描述： 当 玩家离开运动状态
@@ -568,13 +615,14 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | [playermotion](global.md#玩家行为枚举) | 玩家行为动作 |
-  | eventobjid | 触发事件的玩家 |
+  | playermotion | 玩家行为动作 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playeradditem"></a>
 ### triggerevent-playeradditem
 
 - 事件描述： 当 玩家 获得道具
@@ -582,7 +630,7 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
@@ -590,6 +638,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playeruseitem"></a>
 ### triggerevent-playeruseitem
 
 - 事件描述： 当 玩家 开始使用道具
@@ -597,7 +646,7 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
@@ -605,6 +654,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerchargeitembegin"></a>
 ### triggerevent-playerchargeitembegin
 
 - 事件描述： 当 玩家 开始蓄力道具
@@ -612,8 +662,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | defaultvalue | 进度值 |
-  | eventobjid | 触发事件的玩家 |
+  | defaultvalue | 自定义数值数据 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
@@ -621,6 +671,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerconsumeitem"></a>
 ### triggerevent-playerconsumeitem
 
 - 事件描述： 当 玩家 消耗道具
@@ -628,7 +679,7 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
@@ -636,6 +687,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerpickupitem"></a>
 ### triggerevent-playerpickupitem
 
 - 事件描述： 当 玩家 拾取道具
@@ -643,7 +695,7 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemnum | 事件中的道具数量 |
   | toobjid | 事件中的目标对象 |
@@ -652,6 +704,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerdiscarditem"></a>
 ### triggerevent-playerdiscarditem
 
 - 事件描述： 当 玩家 丢弃道具
@@ -659,7 +712,7 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemnum | 事件中的道具数量 |
   | toobjid | 事件中的目标对象 |
@@ -668,6 +721,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerchargeitemend"></a>
 ### triggerevent-playerchargeitemend
 
 - 事件描述： 当 玩家 结束蓄力道具
@@ -675,8 +729,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | defaultvalue | 进度值 |
-  | eventobjid | 触发事件的玩家 |
+  | defaultvalue | 自定义数值数据 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
@@ -684,6 +738,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playershortcutchange"></a>
 ### triggerevent-playershortcutchange
 
 - 事件描述： 当 玩家的 快捷栏 发生改变
@@ -691,15 +746,16 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemix | 事件中的格子ID |
-  | itemnum | 事件中的道具数量(小于0是减少) |
+  | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playershortcutadditem"></a>
 ### triggerevent-playershortcutadditem
 
 - 事件描述： 当 玩家的 快捷栏 放入道具
@@ -707,15 +763,17 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemix | 事件中的格子ID |
   | itemnum | 事件中的道具数量 |
+  | vkey | 事件中的按键 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playershortcutremitem"></a>
 ### triggerevent-playershortcutremitem
 
 - 事件描述： 当 玩家的 快捷栏 取出道具
@@ -723,15 +781,17 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemix | 事件中的格子ID |
   | itemnum | 事件中的道具数量 |
+  | vkey | 事件中的按键 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerbackpackchange"></a>
 ### triggerevent-playerbackpackchange
 
 - 事件描述： 当 玩家的 背包栏 发生改变
@@ -739,7 +799,7 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemix | 事件中的格子ID |
   | itemnum | 事件中的道具数量 |
@@ -748,6 +808,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerbackpackadditem"></a>
 ### triggerevent-playerbackpackadditem
 
 - 事件描述： 当 玩家的 背包栏 放入道具
@@ -755,15 +816,17 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemix | 事件中的格子ID |
   | itemnum | 事件中的道具数量 |
+  | vkey | 事件中的按键 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerbackpackremitem"></a>
 ### triggerevent-playerbackpackremitem
 
 - 事件描述： 当 玩家的 背包栏 取出道具
@@ -771,15 +834,17 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemix | 事件中的格子ID |
   | itemnum | 事件中的道具数量 |
+  | vkey | 事件中的按键 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerequipchange"></a>
 ### triggerevent-playerequipchange
 
 - 事件描述： 当 玩家的 装备栏 发生改变
@@ -787,7 +852,7 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemix | 事件中的格子ID |
   | itemnum | 事件中的道具数量 |
@@ -796,6 +861,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerequipadditem"></a>
 ### triggerevent-playerequipadditem
 
 - 事件描述： 当 玩家的 装备栏 放入道具
@@ -803,15 +869,17 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemix | 事件中的格子ID |
   | itemnum | 事件中的道具数量 |
+  | vkey | 事件中的按键 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerequipremitem"></a>
 ### triggerevent-playerequipremitem
 
 - 事件描述： 当 玩家的 装备栏 取出道具
@@ -819,15 +887,17 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemix | 事件中的格子ID |
   | itemnum | 事件中的道具数量 |
+  | vkey | 事件中的按键 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerequipon"></a>
 ### triggerevent-playerequipon
 
 - 事件描述： 当 玩家 穿上 装备
@@ -835,7 +905,7 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemix | 事件中的格子ID |
   | itemnum | 事件中的道具数量 |
@@ -844,6 +914,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerequipoff"></a>
 ### triggerevent-playerequipoff
 
 - 事件描述： 当 玩家 脱下 装备
@@ -851,7 +922,7 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemix | 事件中的格子ID |
   | itemnum | 事件中的道具数量 |
@@ -860,6 +931,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playeropeninnerview"></a>
 ### triggerevent-playeropeninnerview
 
 - 事件描述： 当 任意玩家 打开 游戏 内部页面 界面
@@ -867,11 +939,12 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | [CustomUI](global.md#游戏内弹窗界面类型) | 事件中的界面(InnerPopUpview枚举值) |
-  | eventobjid | 触发事件的玩家 |
+  | CustomUI | 事件中的界面 |
+  | eventobjid | 触发事件的对象 |
   | x,y,z | 事件中的位置 |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playercloseinnerview"></a>
 ### triggerevent-playercloseinnerview
 
 - 事件描述： 当 任意玩家 关闭 游戏 内部页面 界面
@@ -879,11 +952,12 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | [CustomUI](global.md#游戏内弹窗界面类型) | 事件中的界面(InnerPopUpview枚举值) |
-  | eventobjid | 触发事件的玩家 |
+  | CustomUI | 事件中的界面 |
+  | eventobjid | 触发事件的对象 |
   | x,y,z | 事件中的位置 |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerusebullet"></a>
 ### triggerevent-playerusebullet
 
 - 事件描述： 当玩家持枪单次开火时
@@ -896,6 +970,7 @@ return Script
   | eventworldid | 事件中的星球 |
   | itemnum | 事件中的道具数量 |
 
+<a id="方块"></a>
 ## 方块
 
 | 序号 | 事件名 | 事件名描述 |
@@ -907,9 +982,12 @@ return Script
 | 4 | [TriggerEvent.BlockDigCancel](#triggerevent-blockdigcancel) | 当 方块 被被挖掘中断 |
 | 5 | [TriggerEvent.BlockTrigger](#triggerevent-blocktrigger) | 当 方块 开关状态 发生改变 |
 | 6 | [TriggerEvent.BlockChangeColor](#triggerevent-blockchangecolor) | 当 方块 颜色 发生改变 |
+| 7 | [TriggerEvent.BlockChangeDir](#triggerevent-blockchangedir) | 当 方块 方向 发生改变 |
+| 8 | [TriggerEvent.BlockContainerChange](#triggerevent-blockcontainerchange) | 当 储存容器 内 发生改变 |
+| 9 | [TriggerEvent.BlockContainerPutIn](#triggerevent-blockcontainerputin) | 当 储存容器 内 放入道具 |
+| 10 | [TriggerEvent.BlockContainerTakeOut](#triggerevent-blockcontainertakeout) | 当 储存容器 内 取出道具 |
 
-8|[TriggerEvent.BlockContainerChange](#triggerevent-blockcontainerchange)|当 储存容器 内 发生改变 9|[TriggerEvent.BlockContainerPutIn](#triggerevent-blockcontainerputin)|当 储存容器 内 放入道具 10|[TriggerEvent.BlockContainerTakeOut](#triggerevent-blockcontainertakeout)|当 储存容器 内 取出道具
-
+<a id="triggerevent-blockadd"></a>
 ### triggerevent-blockadd
 
 - 事件描述： 方块被创建
@@ -922,8 +1000,9 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | defaultvalue | 方块data数据 |
+  | defaultvalue | 自定义数值数据 |
 
+<a id="triggerevent-blockremove"></a>
 ### triggerevent-blockremove
 
 - 事件描述： 当 方块 被被破坏
@@ -936,8 +1015,9 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | defaultvalue | 方块data数据 |
+  | defaultvalue | 自定义数值数据 |
 
+<a id="triggerevent-blockdigbegin"></a>
 ### triggerevent-blockdigbegin
 
 - 事件描述： 当 方块 被被挖掘
@@ -951,8 +1031,9 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | actorid | 触发事件的生物类型(玩家没有此参数) |
+  | actorid | 触发事件的生物类型 |
 
+<a id="triggerevent-blockdigend"></a>
 ### triggerevent-blockdigend
 
 - 事件描述： 当 方块 被被挖掘完毕
@@ -966,8 +1047,9 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | actorid | 触发事件的生物类型(玩家没有此参数) |
+  | actorid | 触发事件的生物类型 |
 
+<a id="triggerevent-blockdigcancel"></a>
 ### triggerevent-blockdigcancel
 
 - 事件描述： 当 方块 被被挖掘中断
@@ -981,8 +1063,9 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | actorid | 触发事件的生物类型(玩家没有此参数) |
+  | actorid | 触发事件的生物类型 |
 
+<a id="triggerevent-blocktrigger"></a>
 ### triggerevent-blocktrigger
 
 - 事件描述： 当 方块 开关状态 发生改变
@@ -997,6 +1080,7 @@ return Script
   | y | 事件中位置Y |
   | z | 事件中位置Z |
 
+<a id="triggerevent-blockchangecolor"></a>
 ### triggerevent-blockchangecolor
 
 - 事件描述： 当 方块 颜色 发生改变
@@ -1004,7 +1088,7 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | actorid | 触发事件的生物类型(玩家没有此参数) |
+  | actorid | 触发事件的生物类型 |
   | blockid | 事件中的方块类型 |
   | eventobjid | 触发事件的对象 |
   | eventworldid | 事件中的星球 |
@@ -1012,6 +1096,23 @@ return Script
   | y | 事件中位置Y |
   | z | 事件中位置Z |
 
+<a id="triggerevent-blockchangedir"></a>
+### triggerevent-blockchangedir
+
+- 事件描述： 当 方块 方向 发生改变
+- 事件名： **TriggerEvent.BlockChangeDir**
+- 事件传参：
+  | 参数名 | 说明 |
+  |---|---|
+  | actorid | 触发事件的生物类型 |
+  | blockid | 事件中的方块类型 |
+  | eventobjid | 触发事件的对象 |
+  | eventworldid | 事件中的星球 |
+  | x | 事件中位置X |
+  | y | 事件中位置Y |
+  | z | 事件中位置Z |
+
+<a id="triggerevent-blockcontainerchange"></a>
 ### triggerevent-blockcontainerchange
 
 - 事件描述： 当 储存容器 内 发生改变
@@ -1027,6 +1128,7 @@ return Script
   | y | 事件中位置Y |
   | z | 事件中位置Z |
 
+<a id="triggerevent-blockcontainerputin"></a>
 ### triggerevent-blockcontainerputin
 
 - 事件描述： 当 储存容器 内 放入道具
@@ -1042,6 +1144,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-blockcontainertakeout"></a>
 ### triggerevent-blockcontainertakeout
 
 - 事件描述： 当 储存容器 内 取出道具
@@ -1057,6 +1160,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="界面"></a>
 ## 界面
 
 | 序号 | 事件名 | 事件名描述 |
@@ -1077,6 +1181,7 @@ return Script
 | 13 | [TriggerEvent.UIScrollPaneTouchEnd](#triggerevent-uiscrollpanetouchend) | 当前界面的触摸滑动结束%2 |
 | 14 | [TriggerEvent.UIScrollPaneScrollEnd](#triggerevent-uiscrollpanescrollend) | 当前界面的惯性滑动结束%2 |
 
+<a id="triggerevent-uilostfocus"></a>
 ### triggerevent-uilostfocus
 
 - 事件描述： 玩家在界面输入字符串
@@ -1086,13 +1191,15 @@ return Script
   |---|---|
   | CustomUI | 事件中的界面 |
   | content | 事件中的字符串 |
+  | customdata | 自定义字符串数据 |
   | uielement | 事件中的元件 |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-uispinecomplete"></a>
 ### triggerevent-uispinecomplete
 
 - 事件描述： 当前界面的 元件 动画装载器播放完毕
@@ -1101,13 +1208,16 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | CustomUI | 事件中的界面 |
+  | content | 事件中的字符串 |
+  | customdata | 自定义字符串数据 |
   | uielement | 事件中的元件 |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-uishow"></a>
 ### triggerevent-uishow
 
 - 事件描述： 当前界面被打开
@@ -1117,12 +1227,13 @@ return Script
   |---|---|
   | CustomUI | 事件中的界面 |
   | uielement | 事件中的元件 |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-uihide"></a>
 ### triggerevent-uihide
 
 - 事件描述： 当前界面被关闭
@@ -1132,12 +1243,13 @@ return Script
   |---|---|
   | CustomUI | 事件中的界面 |
   | uielement | 事件中的元件 |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-uibuttonclick"></a>
 ### triggerevent-uibuttonclick
 
 - 事件描述： 当前界面的元件被点击
@@ -1149,12 +1261,13 @@ return Script
   | content | 事件中的字符串 |
   | customdata | 自定义字符串数据 |
   | uielement | 事件中的元件 |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-uibuttontouchbegin"></a>
 ### triggerevent-uibuttontouchbegin
 
 - 事件描述： 当前界面的元件被按下
@@ -1164,12 +1277,13 @@ return Script
   |---|---|
   | CustomUI | 事件中的界面 |
   | uielement | 事件中的元件 |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-uibuttontouchend"></a>
 ### triggerevent-uibuttontouchend
 
 - 事件描述： 当前界面的元件被抬起
@@ -1178,13 +1292,15 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | CustomUI | 事件中的界面 |
+  | customdata | 自定义字符串数据 |
   | uielement | 事件中的元件 |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-uibuttonlongpress"></a>
 ### triggerevent-uibuttonlongpress
 
 - 事件描述： 当前界面的元件被长按
@@ -1194,13 +1310,15 @@ return Script
   |---|---|
   | CustomUI | 事件中的界面 |
   | content | 事件中的字符串 |
+  | customdata | 自定义字符串数据 |
   | uielement | 事件中的元件 |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-uigloader3dtouchclick"></a>
 ### triggerevent-uigloader3dtouchclick
 
 - 事件描述： 当前界面的元件被点击
@@ -1210,13 +1328,15 @@ return Script
   |---|---|
   | CustomUI | 事件中的界面 |
   | content | 事件中的字符串 |
+  | customdata | 自定义字符串数据 |
   | uielement | 事件中的元件 |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-uigloader3dtouchbegin"></a>
 ### triggerevent-uigloader3dtouchbegin
 
 - 事件描述： 当前界面的元件被按下
@@ -1226,12 +1346,13 @@ return Script
   |---|---|
   | CustomUI | 事件中的界面 |
   | uielement | 事件中的元件 |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-uigloader3dtouchend"></a>
 ### triggerevent-uigloader3dtouchend
 
 - 事件描述： 当前界面的元件被抬起
@@ -1240,13 +1361,15 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | CustomUI | 事件中的界面 |
+  | customdata | 自定义字符串数据 |
   | uielement | 事件中的元件 |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-uigloader3dlongpress"></a>
 ### triggerevent-uigloader3dlongpress
 
 - 事件描述： 当前界面的元件被长按
@@ -1255,13 +1378,16 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | CustomUI | 事件中的界面 |
+  | content | 事件中的字符串 |
+  | customdata | 自定义字符串数据 |
   | uielement | 事件中的元件 |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-uiscrollpanetouchbegin"></a>
 ### triggerevent-uiscrollpanetouchbegin
 
 - 事件描述： 当前界面的触摸滑动开始%2
@@ -1270,13 +1396,16 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | CustomUI | 事件中的界面 |
+  | content | 事件中的字符串 |
+  | customdata | 自定义字符串数据 |
   | uielement | 事件中的元件 |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-uiscrollpanetouchend"></a>
 ### triggerevent-uiscrollpanetouchend
 
 - 事件描述： 当前界面的触摸滑动结束%2
@@ -1285,13 +1414,16 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | CustomUI | 事件中的界面 |
+  | content | 事件中的字符串 |
+  | customdata | 自定义字符串数据 |
   | uielement | 事件中的元件 |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-uiscrollpanescrollend"></a>
 ### triggerevent-uiscrollpanescrollend
 
 - 事件描述： 当前界面的惯性滑动结束%2
@@ -1300,13 +1432,16 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | CustomUI | 事件中的界面 |
+  | content | 事件中的字符串 |
+  | customdata | 自定义字符串数据 |
   | uielement | 事件中的元件 |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="特效"></a>
 ## 特效
 
 | 序号 | 事件名 | 事件名描述 |
@@ -1319,6 +1454,7 @@ return Script
 | 5 | [TriggerEvent.ParticleItemOnCreate](#triggerevent-particleitemoncreate) | 当 特效 创建在任意掉落物 |
 | 6 | [TriggerEvent.ParticleEntityOnCreate](#triggerevent-particleentityoncreate) | 当 特效 创建在任意实体 |
 
+<a id="triggerevent-particleposoncreate"></a>
 ### triggerevent-particleposoncreate
 
 - 事件描述： 当 特效 创建在任意位置
@@ -1332,20 +1468,22 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-particleobjectoncreate"></a>
 ### triggerevent-particleobjectoncreate
 
-- 事件描述： 当 特效 创建在实体
+- 事件描述： 当 特效 创建在任意对象
 - 事件名： **TriggerEvent.ParticleObjectOnCreate**
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
   | effectid | 事件中的特效 |
-  | eventobjid | 触发事件的实体 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-particleplayeroncreate"></a>
 ### triggerevent-particleplayeroncreate
 
 - 事件描述： 当 特效 创建在任意玩家
@@ -1354,12 +1492,13 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | effectid | 事件中的特效 |
-  | eventobjid | 触发事件的玩家 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-particlemoboncreate"></a>
 ### triggerevent-particlemoboncreate
 
 - 事件描述： 当 特效 创建在任意生物
@@ -1368,12 +1507,13 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | effectid | 事件中的特效 |
-  | eventobjid | 触发事件的生物 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-particleprojectileoncreate"></a>
 ### triggerevent-particleprojectileoncreate
 
 - 事件描述： 当 特效 创建在任意投掷物
@@ -1382,12 +1522,13 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | effectid | 事件中的特效 |
-  | eventobjid | 触发事件的投掷物 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-particleitemoncreate"></a>
 ### triggerevent-particleitemoncreate
 
 - 事件描述： 当 特效 创建在任意掉落物
@@ -1396,12 +1537,13 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | effectid | 事件中的特效 |
-  | eventobjid | 触发事件的掉落物 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-particleentityoncreate"></a>
 ### triggerevent-particleentityoncreate
 
 - 事件描述： 当 特效 创建在任意实体
@@ -1410,18 +1552,20 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | effectid | 事件中的特效 |
-  | eventobjid | 触发事件的实体 |
+  | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="开发者"></a>
 ## 开发者
 
 | 序号 | 事件名 | 事件名描述 |
 |---|---|---|
 | 0 | [TriggerEvent.DeveloperBuyItem](#triggerevent-developerbuyitem) | 任意玩家购买或提取开发者商店道具 |
 
+<a id="triggerevent-developerbuyitem"></a>
 ### triggerevent-developerbuyitem
 
 - 事件描述： 任意玩家购买或提取开发者商店道具
@@ -1430,12 +1574,11 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | itemid | 事件中的道具类型 |
-  | itemnum | 事件中的道具数量 |
-  | customdata | 道具预制id(不是则没有) |
   | eventobjid | 触发事件的对象 |
   | x,y,z | 事件中的位置 |
   | eventworldid | 事件中的星球 |
 
+<a id="对象"></a>
 ## 对象
 
 | 序号 | 事件名 | 事件名描述 |
@@ -1492,6 +1635,7 @@ return Script
 | 49 | [TriggerEvent.EntityCreate](#triggerevent-entitycreate) | 当 任意实体 被创建 |
 | 50 | [TriggerEvent.AreaObjCreate](#triggerevent-areaobjcreate) | 当 任意区域 被创建 |
 
+<a id="triggerevent-playercollidetoplayer"></a>
 ### triggerevent-playercollidetoplayer
 
 - 事件描述： 当 任意玩家和任意玩家 碰撞开始
@@ -1499,8 +1643,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
   | x | 事件中位置X |
@@ -1508,6 +1652,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playercollidetomob"></a>
 ### triggerevent-playercollidetomob
 
 - 事件描述： 当 任意玩家和任意生物 碰撞开始
@@ -1515,8 +1660,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
   | x | 事件中位置X |
@@ -1524,6 +1669,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playercollidetomissile"></a>
 ### triggerevent-playercollidetomissile
 
 - 事件描述： 当 任意玩家和任意投掷物 碰撞开始
@@ -1531,8 +1677,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
   | x | 事件中位置X |
@@ -1540,6 +1686,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playercollidetodropitem"></a>
 ### triggerevent-playercollidetodropitem
 
 - 事件描述： 当 任意玩家和任意掉落物 碰撞开始
@@ -1547,8 +1694,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
   | x | 事件中位置X |
@@ -1556,6 +1703,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playercollidetoentity"></a>
 ### triggerevent-playercollidetoentity
 
 - 事件描述： 当 任意玩家和任意实体 碰撞开始
@@ -1564,8 +1712,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
   | x | 事件中位置X |
@@ -1573,6 +1721,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playercollidetoareaobj"></a>
 ### triggerevent-playercollidetoareaobj
 
 - 事件描述： 当 任意玩家和任意区域 碰撞开始
@@ -1580,8 +1729,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
   | x | 事件中位置X |
@@ -1589,6 +1738,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobcollidetoplayer"></a>
 ### triggerevent-mobcollidetoplayer
 
 - 事件描述： 当 任意生物和任意玩家 碰撞开始
@@ -1596,8 +1746,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -1607,6 +1757,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobcollidetomob"></a>
 ### triggerevent-mobcollidetomob
 
 - 事件描述： 当 任意生物和任意生物 碰撞开始
@@ -1614,8 +1765,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -1625,6 +1776,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobcollidetomissile"></a>
 ### triggerevent-mobcollidetomissile
 
 - 事件描述： 当 任意生物和任意投掷物 碰撞开始
@@ -1632,16 +1784,18 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobcollidetodropitem"></a>
 ### triggerevent-mobcollidetodropitem
 
 - 事件描述： 当 任意生物和任意掉落物 碰撞开始
@@ -1649,16 +1803,18 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobcollidetoentity"></a>
 ### triggerevent-mobcollidetoentity
 
 - 事件描述： 当 任意生物和任意实体 碰撞开始
@@ -1667,16 +1823,18 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobcollidetoareaobj"></a>
 ### triggerevent-mobcollidetoareaobj
 
 - 事件描述： 当 任意生物和任意区域 碰撞开始
@@ -1684,16 +1842,18 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-missilecollidetoplayer"></a>
 ### triggerevent-missilecollidetoplayer
 
 - 事件描述： 当 任意投掷物和任意玩家 碰撞开始
@@ -1701,13 +1861,18 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
+  | targetactorid | 事件中的目标生物类型 |
+  | x | 事件中位置X |
+  | y | 事件中位置Y |
+  | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-missilecollidetomob"></a>
 ### triggerevent-missilecollidetomob
 
 - 事件描述： 当 任意投掷物和任意生物 碰撞开始
@@ -1715,14 +1880,18 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
   | targetactorid | 事件中的目标生物类型 |
+  | x | 事件中位置X |
+  | y | 事件中位置Y |
+  | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-missilecollidetomissile"></a>
 ### triggerevent-missilecollidetomissile
 
 - 事件描述： 当 任意投掷物和任意投掷物 碰撞开始
@@ -1730,14 +1899,18 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
   | targetactorid | 事件中的目标生物类型 |
+  | x | 事件中位置X |
+  | y | 事件中位置Y |
+  | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-missilecollidetodropitem"></a>
 ### triggerevent-missilecollidetodropitem
 
 - 事件描述： 当 任意投掷物和任意掉落物 碰撞开始
@@ -1745,14 +1918,18 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
   | targetactorid | 事件中的目标生物类型 |
+  | x | 事件中位置X |
+  | y | 事件中位置Y |
+  | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-missilecollidetoentity"></a>
 ### triggerevent-missilecollidetoentity
 
 - 事件描述： 当 任意投掷物和任意实体 碰撞开始
@@ -1761,8 +1938,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -1772,6 +1949,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-missilecollidetoareaobj"></a>
 ### triggerevent-missilecollidetoareaobj
 
 - 事件描述： 当 任意投掷物和任意区域 碰撞开始
@@ -1779,8 +1957,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -1790,6 +1968,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-dropitemcollidetoplayer"></a>
 ### triggerevent-dropitemcollidetoplayer
 
 - 事件描述： 当 任意掉落物和任意玩家 碰撞开始
@@ -1797,8 +1976,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -1808,6 +1987,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-dropitemcollidetomob"></a>
 ### triggerevent-dropitemcollidetomob
 
 - 事件描述： 当 任意掉落物和任意生物 碰撞开始
@@ -1815,8 +1995,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -1826,6 +2006,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-dropitemcollidetomissile"></a>
 ### triggerevent-dropitemcollidetomissile
 
 - 事件描述： 当 任意掉落物和任意投掷物 碰撞开始
@@ -1833,8 +2014,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -1844,6 +2025,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-dropitemcollidetodropitem"></a>
 ### triggerevent-dropitemcollidetodropitem
 
 - 事件描述： 当 任意掉落物和任意掉落物 碰撞开始
@@ -1851,8 +2033,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -1862,6 +2044,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-dropitemcollidetoentity"></a>
 ### triggerevent-dropitemcollidetoentity
 
 - 事件描述： 当 任意掉落物和任意实体 碰撞开始
@@ -1870,8 +2053,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -1881,6 +2064,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-dropitemcollidetoareaobj"></a>
 ### triggerevent-dropitemcollidetoareaobj
 
 - 事件描述： 当 任意掉落物和任意区域 碰撞开始
@@ -1888,8 +2072,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -1899,6 +2083,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-entitycollidetoplayer"></a>
 ### triggerevent-entitycollidetoplayer
 
 - 事件描述： 当 任意实体和任意玩家 碰撞开始
@@ -1907,8 +2092,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -1918,6 +2103,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-entitycollidetomob"></a>
 ### triggerevent-entitycollidetomob
 
 - 事件描述： 当 任意实体和任意生物 碰撞开始
@@ -1926,8 +2112,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -1937,6 +2123,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-entitycollidetomissile"></a>
 ### triggerevent-entitycollidetomissile
 
 - 事件描述： 当 任意实体和任意投掷物 碰撞开始
@@ -1945,8 +2132,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -1956,6 +2143,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-entitycollidetodropitem"></a>
 ### triggerevent-entitycollidetodropitem
 
 - 事件描述： 当 任意实体和任意掉落物 碰撞开始
@@ -1964,8 +2152,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -1975,6 +2163,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-entitycollidetoentity"></a>
 ### triggerevent-entitycollidetoentity
 
 - 事件描述： 当 任意实体和任意实体 碰撞开始
@@ -1983,8 +2172,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -1994,6 +2183,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-entitycollidetoareaobj"></a>
 ### triggerevent-entitycollidetoareaobj
 
 - 事件描述： 当 任意实体和任意区域 碰撞开始
@@ -2002,8 +2192,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -2013,6 +2203,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-areaobjcollidetoplayer"></a>
 ### triggerevent-areaobjcollidetoplayer
 
 - 事件描述： 当 任意区域和任意玩家 碰撞开始
@@ -2020,8 +2211,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -2031,6 +2222,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-areaobjcollidetomob"></a>
 ### triggerevent-areaobjcollidetomob
 
 - 事件描述： 当 任意区域和任意生物 碰撞开始
@@ -2038,8 +2230,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -2049,6 +2241,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-areaobjcollidetomissile"></a>
 ### triggerevent-areaobjcollidetomissile
 
 - 事件描述： 当 任意区域和任意投掷物 碰撞开始
@@ -2056,8 +2249,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -2067,6 +2260,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-areaobjcollidetodropitem"></a>
 ### triggerevent-areaobjcollidetodropitem
 
 - 事件描述： 当 任意区域和任意掉落物 碰撞开始
@@ -2074,8 +2268,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -2085,6 +2279,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-areaobjcollidetoentity"></a>
 ### triggerevent-areaobjcollidetoentity
 
 - 事件描述： 当 任意区域和任意实体 碰撞开始
@@ -2093,8 +2288,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -2104,6 +2299,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-areaobjcollidetoareaobj"></a>
 ### triggerevent-areaobjcollidetoareaobj
 
 - 事件描述： 当 任意区域和任意区域 碰撞开始
@@ -2111,8 +2307,8 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | EventObjType | 事件中的对象类型 |
-  | ToolObjType | 事件中的目标对象类型 |
+  | EventObjType |   |
+  | ToolObjType |   |
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
@@ -2122,6 +2318,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerareain"></a>
 ### triggerevent-playerareain
 
 - 事件描述： 当 任意玩家 进入 区域
@@ -2131,11 +2328,15 @@ return Script
   |---|---|
   | areaid | 事件中的区域ID |
   | eventobjid | 触发事件的对象 |
+  | helperobjid |   |
+  | itemid | 事件中的道具类型 |
+  | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerareaout"></a>
 ### triggerevent-playerareaout
 
 - 事件描述： 当 任意玩家 离开 区域
@@ -2145,11 +2346,15 @@ return Script
   |---|---|
   | areaid | 事件中的区域ID |
   | eventobjid | 触发事件的对象 |
+  | helperobjid |   |
+  | itemid | 事件中的道具类型 |
+  | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobareain"></a>
 ### triggerevent-mobareain
 
 - 事件描述： 当 任意生物 进入 区域
@@ -2159,11 +2364,15 @@ return Script
   |---|---|
   | areaid | 事件中的区域ID |
   | eventobjid | 触发事件的对象 |
+  | helperobjid |   |
+  | itemid | 事件中的道具类型 |
+  | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobareaout"></a>
 ### triggerevent-mobareaout
 
 - 事件描述： 当 任意生物 离开 区域
@@ -2173,11 +2382,15 @@ return Script
   |---|---|
   | areaid | 事件中的区域ID |
   | eventobjid | 触发事件的对象 |
+  | helperobjid |   |
+  | itemid | 事件中的道具类型 |
+  | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-missileareain"></a>
 ### triggerevent-missileareain
 
 - 事件描述： 当 任意投掷物 进入 区域
@@ -2187,6 +2400,7 @@ return Script
   |---|---|
   | areaid | 事件中的区域ID |
   | eventobjid | 触发事件的对象 |
+  | helperobjid |   |
   | itemid | 事件中的道具类型 |
   | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
@@ -2194,6 +2408,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-missileareaout"></a>
 ### triggerevent-missileareaout
 
 - 事件描述： 当 任意投掷物 离开 区域
@@ -2211,6 +2426,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-dropitemareain"></a>
 ### triggerevent-dropitemareain
 
 - 事件描述： 当 任意掉落物 进入 区域
@@ -2220,6 +2436,7 @@ return Script
   |---|---|
   | areaid | 事件中的区域ID |
   | eventobjid | 触发事件的对象 |
+  | helperobjid |   |
   | itemid | 事件中的道具类型 |
   | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
@@ -2227,6 +2444,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-dropitemareaout"></a>
 ### triggerevent-dropitemareaout
 
 - 事件描述： 当 任意掉落物 离开 区域
@@ -2236,6 +2454,7 @@ return Script
   |---|---|
   | areaid | 事件中的区域ID |
   | eventobjid | 触发事件的对象 |
+  | helperobjid |   |
   | itemid | 事件中的道具类型 |
   | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
@@ -2243,6 +2462,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-entityareain"></a>
 ### triggerevent-entityareain
 
 - 事件描述： 当 任意实体 进入 区域
@@ -2252,11 +2472,15 @@ return Script
   |---|---|
   | areaid | 事件中的区域ID |
   | eventobjid | 触发事件的对象 |
+  | helperobjid |   |
+  | itemid | 事件中的道具类型 |
+  | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-entityareaout"></a>
 ### triggerevent-entityareaout
 
 - 事件描述： 当 任意实体 离开 区域
@@ -2266,11 +2490,15 @@ return Script
   |---|---|
   | areaid | 事件中的区域ID |
   | eventobjid | 触发事件的对象 |
+  | helperobjid |   |
+  | itemid | 事件中的道具类型 |
+  | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-areaobjareain"></a>
 ### triggerevent-areaobjareain
 
 - 事件描述： 当 任意区域 进入 区域
@@ -2280,11 +2508,15 @@ return Script
   |---|---|
   | areaid | 事件中的区域ID |
   | eventobjid | 触发事件的对象 |
+  | helperobjid |   |
+  | itemid | 事件中的道具类型 |
+  | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-areaobjareaout"></a>
 ### triggerevent-areaobjareaout
 
 - 事件描述： 当 任意区域 离开 区域
@@ -2294,11 +2526,15 @@ return Script
   |---|---|
   | areaid | 事件中的区域ID |
   | eventobjid | 触发事件的对象 |
+  | helperobjid |   |
+  | itemid | 事件中的道具类型 |
+  | itemnum | 事件中的道具数量 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobcreate"></a>
 ### triggerevent-mobcreate
 
 - 事件描述： 当 任意生物 被创建
@@ -2313,6 +2549,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-entitycreate"></a>
 ### triggerevent-entitycreate
 
 - 事件描述： 当 任意实体 被创建
@@ -2326,6 +2563,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-areaobjcreate"></a>
 ### triggerevent-areaobjcreate
 
 - 事件描述： 当 任意区域 被创建
@@ -2334,11 +2572,14 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | eventobjid | 触发事件的对象 |
+  | actorid | 触发事件的生物类型 |
+  | areaid | 事件中的区域ID |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="角色"></a>
 ## 角色
 
 | 序号 | 事件名 | 事件名描述 |
@@ -2371,6 +2612,7 @@ return Script
 | 25 | [TriggerEvent.PlayerDismountActor](#triggerevent-playerdismountactor) | 当 任意玩家 取消骑乘 |
 | 26 | [TriggerEvent.MobDismountActor](#triggerevent-mobdismountactor) | 当 任意生物 取消骑乘 |
 
+<a id="triggerevent-playerbehurt"></a>
 ### triggerevent-playerbehurt
 
 - 事件描述： 当 任意玩家 受到伤害
@@ -2381,12 +2623,13 @@ return Script
   | eventobjid | 触发事件的对象 |
   | hurtlv | 事件中的伤害值 |
   | toobjid | 事件中的目标对象 |
-  | hurttype | 伤害类型(只有跌落伤害) |
+  | hurttype | 伤害类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerdie"></a>
 ### triggerevent-playerdie
 
 - 事件描述： 当 任意玩家 被击败
@@ -2400,6 +2643,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobbehurt"></a>
 ### triggerevent-mobbehurt
 
 - 事件描述： 当 任意生物 受到伤害
@@ -2411,12 +2655,13 @@ return Script
   | eventobjid | 触发事件的对象 |
   | hurtlv | 事件中的伤害值 |
   | toobjid | 事件中的目标对象 |
-  | hurttype | 伤害类型(目前只有跌落伤害) |
+  | hurttype | 伤害类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobdie"></a>
 ### triggerevent-mobdie
 
 - 事件描述： 当 任意生物 被击败
@@ -2427,12 +2672,13 @@ return Script
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
-  | helperobjid | 发射者(目标对象是投掷物才有值) |
+  | helperobjid |   |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerattack"></a>
 ### triggerevent-playerattack
 
 - 事件描述： 当 任意玩家 开始攻击
@@ -2446,6 +2692,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerattackhit"></a>
 ### triggerevent-playerattackhit
 
 - 事件描述： 当 任意玩家 攻击命中
@@ -2461,6 +2708,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerdefeatactor"></a>
 ### triggerevent-playerdefeatactor
 
 - 事件描述： 当 任意玩家 击败目标
@@ -2476,6 +2724,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerdamageactor"></a>
 ### triggerevent-playerdamageactor
 
 - 事件描述： 当 任意玩家 造成伤害
@@ -2483,7 +2732,7 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | defaultvalue | 值包含1头部伤害+值包含2触发器伤害 |
+  | defaultvalue | 自定义数值数据 |
   | eventobjid | 触发事件的对象 |
   | hurtlv | 事件中的伤害值 |
   | toobjid | 事件中的目标对象 |
@@ -2493,6 +2742,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobattack"></a>
 ### triggerevent-mobattack
 
 - 事件描述： 当 任意生物 开始攻击
@@ -2503,12 +2753,13 @@ return Script
   | actorid | 触发事件的生物类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
-  | targetactorid | 事件中的目标生物类型(生物对象才有值) |
+  | targetactorid | 事件中的目标生物类型 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobattackhit"></a>
 ### triggerevent-mobattackhit
 
 - 事件描述： 当 任意生物 攻击命中
@@ -2517,7 +2768,7 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | actorid | 触发事件的生物类型 |
-  | defaultvalue | 是否攻击头部(值等于1) |
+  | defaultvalue | 自定义数值数据 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
   | targetactorid | 事件中的目标生物类型 |
@@ -2526,6 +2777,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobbeat"></a>
 ### triggerevent-mobbeat
 
 - 事件描述： 当 任意生物 击败目标
@@ -2542,6 +2794,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobdamage"></a>
 ### triggerevent-mobdamage
 
 - 事件描述： 当 任意生物 造成伤害
@@ -2550,7 +2803,7 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | actorid | 触发事件的生物类型 |
-  | defaultvalue | 是否头部伤害(值等于1) |
+  | defaultvalue | 自定义数值数据 |
   | eventobjid | 触发事件的对象 |
   | hurtlv | 事件中的伤害值 |
   | toobjid | 事件中的目标对象 |
@@ -2560,6 +2813,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playeraddbuff"></a>
 ### triggerevent-playeraddbuff
 
 - 事件描述： 当 任意玩家 获得 状态
@@ -2567,15 +2821,16 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | buff | 事件中的状态效果 |
-  | buffid | 事件中的状态效果ID |
-  | bufflvl | 事件中的状态效果等级 |
+  | buff |   |
+  | buffid | 事件中的状态效果 |
+  | bufflvl |   |
   | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerremovebuff"></a>
 ### triggerevent-playerremovebuff
 
 - 事件描述： 当 任意玩家 失去 状态
@@ -2583,15 +2838,16 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | buff | 事件中的状态效果 |
-  | buffid | 事件中的状态效果ID |
-  | bufflvl | 事件中的状态效果等级 |
+  | buff |   |
+  | buffid | 事件中的状态效果 |
+  | bufflvl |   |
   | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobaddbuff"></a>
 ### triggerevent-mobaddbuff
 
 - 事件描述： 当 任意生物 获得 状态
@@ -2600,15 +2856,16 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | actorid | 触发事件的生物类型 |
-  | buff | 事件中的状态效果 |
-  | buffid | 事件中的状态效果ID |
-  | bufflvl | 事件中的状态效果等级 |
+  | buff |   |
+  | buffid | 事件中的状态效果 |
+  | bufflvl |   |
   | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobremovebuff"></a>
 ### triggerevent-mobremovebuff
 
 - 事件描述： 当 任意生物 失去 状态
@@ -2617,15 +2874,16 @@ return Script
   | 参数名 | 说明 |
   |---|---|
   | actorid | 触发事件的生物类型 |
-  | buff | 事件中的状态效果 |
-  | buffid | 事件中的状态效果ID |
-  | bufflvl | 事件中的状态效果等级 |
+  | buff |   |
+  | buffid | 事件中的状态效果 |
+  | bufflvl |   |
   | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerchangeattr"></a>
 ### triggerevent-playerchangeattr
 
 - 事件描述： 当 任意玩家 的属性改变
@@ -2633,7 +2891,7 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | defaultvalue | 改变的属性值 |
+  | defaultvalue | 自定义数值数据 |
   | playerattr | 玩家属性 |
   | playerattrval | 玩家属性值 |
   | eventobjid | 触发事件的对象 |
@@ -2642,6 +2900,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobchangeattr"></a>
 ### triggerevent-mobchangeattr
 
 - 事件描述： 当 任意生物 的属性改变
@@ -2652,13 +2911,14 @@ return Script
   | actorid | 触发事件的生物类型 |
   | actorattr | 生物属性 |
   | actorattrval | 生物属性值 |
-  | defaultvalue | 改变的属性值 |
+  | defaultvalue | 自定义数值数据 |
   | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-actorpickupactor"></a>
 ### triggerevent-actorpickupactor
 
 - 事件描述： 当角色举起角色
@@ -2666,7 +2926,7 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | pickupType | 举起或放下类型(RolePickupType) |
+  | pickupType | 举起或放下类型 |
   | eventobjid | 触发事件的对象 |
   | toobjid | 事件中的目标对象 |
   | x | 事件中位置X |
@@ -2674,6 +2934,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playermodelchange"></a>
 ### triggerevent-playermodelchange
 
 - 事件描述： 当 任意玩家 的主模型改变
@@ -2687,6 +2948,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobmodelchange"></a>
 ### triggerevent-mobmodelchange
 
 - 事件描述： 当 任意生物 的主模型改变
@@ -2701,6 +2963,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerattrstatechange"></a>
 ### triggerevent-playerattrstatechange
 
 - 事件描述： 当 任意玩家权限发生改变
@@ -2708,14 +2971,15 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | attstateType | 权限类型 |
-  | attstateValue | 权限开关(boll) |
+  | attstateType |   |
+  | attstateValue |   |
   | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobattrstatechange"></a>
 ### triggerevent-mobattrstatechange
 
 - 事件描述： 当 任意生物权限发生改变
@@ -2723,14 +2987,15 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | attstateType | 权限类型 |
-  | attstateValue | 权限开关(boll) |
+  | attstateType |   |
+  | attstateValue |   |
   | eventobjid | 触发事件的对象 |
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playermountactor"></a>
 ### triggerevent-playermountactor
 
 - 事件描述： 当任意玩家 骑乘坐骑/载具
@@ -2746,6 +3011,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobmountactor"></a>
 ### triggerevent-mobmountactor
 
 - 事件描述： 当任意生物 骑乘坐骑/载具
@@ -2761,6 +3027,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-playerdismountactor"></a>
 ### triggerevent-playerdismountactor
 
 - 事件描述： 当 任意玩家 取消骑乘
@@ -2776,6 +3043,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-mobdismountactor"></a>
 ### triggerevent-mobdismountactor
 
 - 事件描述： 当 任意生物 取消骑乘
@@ -2791,6 +3059,7 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="投掷物"></a>
 ## 投掷物
 
 | 序号 | 事件名 | 事件名描述 |
@@ -2803,6 +3072,7 @@ return Script
 | 5 | [TriggerEvent.ProjectileHitItem](#triggerevent-projectilehititem) | 当 投掷物 击中 任意掉落物 |
 | 6 | [TriggerEvent.ProjectileHitEntity](#triggerevent-projectilehitentity) | 当 投掷物 击中 任意实体 |
 
+<a id="triggerevent-missilecreate"></a>
 ### triggerevent-missilecreate
 
 - 事件描述： 投掷物创建
@@ -2821,6 +3091,7 @@ return Script
   | toobjid | 事件中的目标对象 |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-projectilehitblock"></a>
 ### triggerevent-projectilehitblock
 
 - 事件描述： 当 投掷物 击中 任意方块
@@ -2835,11 +3106,12 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | helperobjid | 发射投掷物的对象 |
-  | actorid | 发射投掷物的生物类型 |
   | eventobjid | 被命中的对象 |
+  | actorid | 发射投掷物的生物类型 |
+  | helperobjid | 发射投掷物的对象 |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-projectilehitplayer"></a>
 ### triggerevent-projectilehitplayer
 
 - 事件描述： 当 投掷物 击中 任意玩家
@@ -2855,10 +3127,11 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | helperobjid | 发射投掷物的对象 |
   | actorid | 发射投掷物的生物类型 |
+  | helperobjid | 发射投掷物的对象 |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-projectilehitmob"></a>
 ### triggerevent-projectilehitmob
 
 - 事件描述： 当 投掷物 击中 任意生物
@@ -2874,11 +3147,12 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | helperobjid | 发射投掷物的对象 |
   | targetactorid | 事件中的目标生物类型 |
   | actorid | 发射投掷物的生物类型 |
+  | helperobjid | 发射投掷物的对象 |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-projectilehitproj"></a>
 ### triggerevent-projectilehitproj
 
 - 事件描述： 当 投掷物 击中 任意投掷物
@@ -2894,10 +3168,11 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | helperobjid | 发射投掷物的对象 |
   | actorid | 发射投掷物的生物类型 |
+  | helperobjid | 发射投掷物的对象 |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-projectilehititem"></a>
 ### triggerevent-projectilehititem
 
 - 事件描述： 当 投掷物 击中 任意掉落物
@@ -2913,10 +3188,11 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | helperobjid | 发射投掷物的对象 |
   | actorid | 发射投掷物的生物类型 |
+  | helperobjid | 发射投掷物的对象 |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-projectilehitentity"></a>
 ### triggerevent-projectilehitentity
 
 - 事件描述： 当 投掷物 击中 任意实体
@@ -2932,18 +3208,20 @@ return Script
   | x | 事件中位置X |
   | y | 事件中位置Y |
   | z | 事件中位置Z |
-  | helperobjid | 发射投掷物的对象 |
   | actorid | 发射投掷物的生物类型 |
+  | helperobjid | 发射投掷物的对象 |
   | eventworldid | 事件中的星球 |
 
+<a id="掉落物"></a>
 ## 掉落物
 
 | 序号 | 事件名 | 事件名描述 |
 |---|---|---|
 | 0 | [TriggerEvent.ItemCreate](#triggerevent-itemcreate) | 当掉落物创建 |
+| 1 | [TriggerEvent.DropItemPickup](#triggerevent-dropitempickup) | 当 掉落物 被拾取 |
+| 2 | [TriggerEvent.ItemDisappear](#triggerevent-itemdisappear) | 当 掉落物 消失 |
 
-2|[TriggerEvent.ItemDisappear](#triggerevent-itemdisappear)|当 掉落物 消失
-
+<a id="triggerevent-itemcreate"></a>
 ### triggerevent-itemcreate
 
 - 事件描述： 当掉落物创建
@@ -2951,7 +3229,7 @@ return Script
 - 事件传参：
   | 参数名 | 说明 |
   |---|---|
-  | defaultvalue | 道具创建方式 |
+  | defaultvalue | 自定义数值数据 |
   | eventobjid | 触发事件的对象 |
   | itemid | 事件中的道具类型 |
   | itemnum | 事件中的道具数量 |
@@ -2960,6 +3238,26 @@ return Script
   | z | 事件中位置Z |
   | eventworldid | 事件中的星球 |
 
+<a id="triggerevent-dropitempickup"></a>
+### triggerevent-dropitempickup
+
+- 事件描述： 当 掉落物 被拾取
+- 事件名： **TriggerEvent.DropItemPickup**
+- 事件传参：
+  | 参数名 | 说明 |
+  |---|---|
+  | eventobjid | 拾取掉落物的对象 |
+  | itemid | 事件中的道具类型 |
+  | itemnum | 事件中的道具数量 |
+  | toobjid | 被拾取的掉落物对象 |
+  | x | 事件中位置X |
+  | y | 事件中位置Y |
+  | z | 事件中位置Z |
+  | blockid | 事件中的方块类型 |
+  | actorid | 触发事件的生物类型 |
+  | eventworldid | 事件中的星球 |
+
+<a id="triggerevent-itemdisappear"></a>
 ### triggerevent-itemdisappear
 
 - 事件描述： 当 掉落物 消失

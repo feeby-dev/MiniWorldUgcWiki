@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/timeline.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/timeline.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="剧情动画模块管理接口-timeline"></a>
 # 剧情动画模块管理接口 `Timeline`
 
 **具体函数名及描述如下:**
@@ -14,6 +16,7 @@
 | 6 | [GetPlayerState(...)](#getplayerstate) | 获取玩家Timeline播放状态 |
 | 7 | [IsAllFinished(...)](#isallfinished) | 检查所有玩家是否都已播放完成指定Timeline |
 
+<a id="playforall"></a>
 ## PlayForAll
 
 - 参数及类型：
@@ -30,6 +33,7 @@
         local result = Timeline:PlayForAll(timelineId)
 ```
 
+<a id="playforplayer"></a>
 ## PlayForPlayer
 
 - 参数及类型：
@@ -49,6 +53,7 @@
     local playResult = Timeline:PlayForPlayer(playerId, timelineId, false, false)
 ```
 
+<a id="pause"></a>
 ## Pause
 
 - 参数及类型：
@@ -63,6 +68,7 @@
     local pauseResult = Timeline:Pause(playerId, timelineId)
 ```
 
+<a id="resume"></a>
 ## Resume
 
 - 参数及类型：
@@ -77,6 +83,7 @@
     local resumeResult = Timeline:Resume(playerId, timelineId)
 ```
 
+<a id="skipforplayer"></a>
 ## SkipForPlayer
 
 - 参数及类型：
@@ -90,6 +97,7 @@
     local skipResult = Timeline:SkipForPlayer(playerId)
 ```
 
+<a id="getplayerstate"></a>
 ## GetPlayerState
 
 - 参数及类型：
@@ -104,6 +112,7 @@
     local playingState = Timeline:GetPlayerState(playerId, timelineId)
 ```
 
+<a id="isallfinished"></a>
 ## IsAllFinished
 
 - 参数及类型：

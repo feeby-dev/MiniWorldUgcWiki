@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/player.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/player.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="玩家模块管理接口-player"></a>
 # 玩家模块管理接口 `Player`
 
 **具体函数名及描述如下:**
@@ -82,6 +84,7 @@
 | 74 | [EnterGunState(...)](#entergunstate) | 进入枪械状态 |
 | 75 | [LevelGunState(...)](#levelgunstate) | 离开枪械状态 |
 
+<a id="gethostuin"></a>
 ## GetHostUin
 
 - 参数及类型： 无
@@ -94,6 +97,7 @@
     local uin = Player:GetHostUin()
 ```
 
+<a id="setgameresults"></a>
 ## SetGameResults
 
 - 参数及类型：
@@ -108,6 +112,7 @@
     local result = Player:SetGameResults(playerId, TeamResults.Win)
 ```
 
+<a id="setgamewin"></a>
 ## SetGameWin
 
 - 参数及类型：
@@ -121,6 +126,7 @@
     local result = Player:SetGameWin(playerId)
 ```
 
+<a id="getcurtoolid"></a>
 ## GetCurToolID
 
 - 参数及类型：
@@ -134,6 +140,7 @@
     local toolID = Player:GetCurToolID(playerId)
 ```
 
+<a id="getshotcutindex"></a>
 ## GetShotcutIndex
 
 - 参数及类型：
@@ -147,6 +154,7 @@
     local index = Player:GetShotcutIndex(playerId)
 ```
 
+<a id="setshotcutindex"></a>
 ## SetShotcutIndex
 
 - 参数及类型：
@@ -161,6 +169,7 @@
     local result = Player:SetShotcutIndex(playerId, 2)
 ```
 
+<a id="setskillcd"></a>
 ## SetSkillCD
 
 - 参数及类型：
@@ -176,6 +185,7 @@
     local result1 = Player:SetSkillCD(playerId, 12005, 10)
 ```
 
+<a id="revivetopos"></a>
 ## ReviveToPos
 
 - 参数及类型：
@@ -193,6 +203,7 @@
     local result = Player:ReviveToPos(playerId, x, y, z)
 ```
 
+<a id="setrevivepoint"></a>
 ## SetRevivePoint
 
 - 参数及类型：
@@ -210,6 +221,7 @@
     local result = Player:SetRevivePoint(playerId, x, y, z)
 ```
 
+<a id="notifygameinfo2self"></a>
 ## NotifyGameInfo2Self
 
 - 参数及类型：
@@ -224,6 +236,7 @@
     local result = Player:NotifyGameInfo2Self(playerId, "飘窗提示")
 ```
 
+<a id="kickplayer"></a>
 ## KickPlayer
 
 - 参数及类型：
@@ -239,6 +252,7 @@
     local result = Player:KickPlayer(playerId)
 ```
 
+<a id="rotatecamera"></a>
 ## RotateCamera
 
 - 参数及类型：
@@ -254,6 +268,7 @@
     local result = Player:RotateCamera(playerId, 45, 45)
 ```
 
+<a id="shakecamera"></a>
 ## ShakeCamera
 
 - 参数及类型：
@@ -269,6 +284,7 @@
     local result1 = Player:ShakeCamera(playerId, 1, 20)
 ```
 
+<a id="stopshakecamera"></a>
 ## StopShakeCamera
 
 - 参数及类型：
@@ -282,6 +298,7 @@
     local result2 = Player:StopShakeCamera(playerId)
 ```
 
+<a id="rotatecameratoactor"></a>
 ## RotateCameraToActor
 
 - 参数及类型：
@@ -296,6 +313,7 @@
     local result = Player:RotateCameraToActor(playerId, objId)
 ```
 
+<a id="changeviewmode"></a>
 ## ChangeViewMode
 
 - 参数及类型：
@@ -313,6 +331,7 @@
     local result = Player:ChangeViewMode(playerId, view, false)
 ```
 
+<a id="isequipbyresid"></a>
 ## IsEquipByResID
 
 - 参数及类型：
@@ -327,6 +346,7 @@
     local result = Player:IsEquipByResID(playerId, 12202)
 ```
 
+<a id="ishandweaponspellenhancementactive"></a>
 ## IsHandWeaponSpellEnhancementActive
 
 - 参数及类型：
@@ -343,6 +363,7 @@
     local spellEnhanced = Player:IsHandWeaponSpellEnhancementActive(playerId, Spellix)
 ```
 
+<a id="getaimpos"></a>
 ## GetAimPos
 
 - 参数及类型：
@@ -358,6 +379,7 @@
     local aimX, aimY, aimZ = Player:GetAimPos(playerId)
 ```
 
+<a id="getaimdir"></a>
 ## GetAimDir
 
 - 参数及类型：
@@ -371,6 +393,7 @@
     local result = Player:GetAimDir(playerId)
 ```
 
+<a id="getrayoriginpos"></a>
 ## GetRayOriginPos
 
 - 参数及类型：
@@ -386,6 +409,7 @@
     local result = Player:GetRayOriginPos(playerId)
 ```
 
+<a id="playmusic"></a>
 ## PlayMusic
 
 - 参数及类型：
@@ -403,6 +427,7 @@
     local result = Player:PlayMusic(playerId, 10002, 100, 1, true)
 ```
 
+<a id="stopmusic"></a>
 ## StopMusic
 
 - 参数及类型：
@@ -417,6 +442,7 @@
     local result3 = Player:StopMusic(playerId, 10002)
 ```
 
+<a id="pausemusic"></a>
 ## PauseMusic
 
 - 参数及类型：
@@ -432,6 +458,7 @@
     local result2 = Player:PauseMusic(playerId, 10002, true)
 ```
 
+<a id="openuiview"></a>
 ## OpenUIView
 
 - 参数及类型：
@@ -448,6 +475,7 @@
     local openResult = Player:OpenUIView(playerId, "7482986899365911542-22886")
 ```
 
+<a id="hideuiview"></a>
 ## HideUIView
 
 - 参数及类型：
@@ -464,6 +492,7 @@
     local hideResult = Player:HideUIView(playerId, "7482986899365911542-22886")
 ```
 
+<a id="getclientinfo"></a>
 ## GetClientInfo
 
 - 参数及类型：
@@ -477,6 +506,7 @@
     local result = Player:GetClientInfo(playerId)
 ```
 
+<a id="getnickname"></a>
 ## GetNickname
 
 - 参数及类型：
@@ -490,6 +520,7 @@
     local result = Player:GetNickname(playerId)
 ```
 
+<a id="opendevgoodsbuydialog"></a>
 ## OpenDevGoodsBuyDialog
 
 - 参数及类型：
@@ -507,6 +538,7 @@
     local result = Player:OpenDevGoodsBuyDialog(playerId, itemid, "自动测试商品")
 ```
 
+<a id="opendevgoodsbuydetaileddialog"></a>
 ## OpenDevGoodsBuyDetailedDialog
 
 - 参数及类型：
@@ -523,6 +555,7 @@
     local result = Player:OpenDevGoodsBuyDetailedDialog(playerId, itemid)
 ```
 
+<a id="opendevstore"></a>
 ## OpenDevStore
 
 - 参数及类型：
@@ -536,6 +569,7 @@
     local result = Player:OpenDevStore(playerId)
 ```
 
+<a id="opendevstoretab"></a>
 ## OpenDevStoreTab
 
 - 参数及类型：
@@ -553,6 +587,7 @@
     local result = Player:OpenDevStoreTab(playerId, page, "test")
 ```
 
+<a id="opendevgoodspage"></a>
 ## OpenDevGoodsPage
 
 - 参数及类型：
@@ -570,6 +605,7 @@
     local result = Player:OpenDevGoodsPage(playerId, page, "自动测试")
 ```
 
+<a id="getminicurrency"></a>
 ## GetMiniCurrency
 
 - 参数及类型：
@@ -584,6 +620,7 @@
     local result = Player:GetMiniCurrency(playerId, MiniCurrency.MiniCoin)
 ```
 
+<a id="getplayercoststatic"></a>
 ## GetPlayerCostStatic
 
 - 参数及类型：
@@ -597,9 +634,14 @@
 - 具体使用案例如下：
 
 ```lua
-    local result = Player:GetPlayerCostStatic(playerId, os.time() - 24 * 60 * 60, os.time(), MiniCurrency.MiniCoin)
+    local endtime = os.time()
+
+    local starttime = os.time() - 24 * 60 * 60
+
+    local result = Player:GetPlayerCostStatic(playerId, starttime, endtime, MiniCurrency.MiniCoin)
 ```
 
+<a id="standreportevent"></a>
 ## StandReportEvent
 
 - 参数及类型：
@@ -616,6 +658,7 @@
     local result = Player:StandReportEvent(playerId, "自动测试上报")
 ```
 
+<a id="clearmotion"></a>
 ## ClearMotion
 
 - 参数及类型：
@@ -629,6 +672,7 @@
     local result = Player:ClearMotion(playerId)
 ```
 
+<a id="setmobilevibrate"></a>
 ## SetMobileVibrate
 
 - 参数及类型：
@@ -644,6 +688,7 @@
     local result = Player:SetMobileVibrate(playerId, 1, 20)
 ```
 
+<a id="getscreenspacepos"></a>
 ## GetScreenSpacePos
 
 - 参数及类型：
@@ -665,6 +710,7 @@
     local screenX, screenY = Player:GetScreenSpacePos(playerId, worldX, worldY, worldZ)
 ```
 
+<a id="getscreenspaceposv2"></a>
 ## GetScreenSpacePosV2
 
 - 参数及类型：
@@ -682,6 +728,7 @@
     local screenX, screenY = Player:GetScreenSpacePosV2(playerId, x, y, z)
 ```
 
+<a id="sendfriendapply"></a>
 ## SendFriendApply
 
 - 参数及类型：
@@ -696,6 +743,7 @@
     local result = Player:SendFriendApply(playerId, playerId)
 ```
 
+<a id="setcamerapostransformto"></a>
 ## SetCameraPosTransformTo
 
 - 参数及类型：
@@ -712,6 +760,7 @@
     local result = Player:SetCameraPosTransformTo(playerId, {x = x, y = y, z = z}, Easing.Linear, 1)
 ```
 
+<a id="setcamerarottransformto"></a>
 ## SetCameraRotTransformTo
 
 - 参数及类型：
@@ -728,6 +777,7 @@
     local result = Player:SetCameraRotTransformTo(playerId, {x = 0, y = 90, z = 0}, Easing.Linear, 1)
 ```
 
+<a id="setcamerafovtransformto"></a>
 ## SetCameraFovTransformTo
 
 - 参数及类型：
@@ -744,6 +794,7 @@
     local result = Player:SetCameraFovTransformTo(playerId, 60, Easing.Linear, 1)
 ```
 
+<a id="setcamerapostransformby"></a>
 ## SetCameraPosTransformBy
 
 - 参数及类型：
@@ -760,6 +811,7 @@
     local result = Player:SetCameraPosTransformBy(playerId, {x = 1, y = 1, z = 1}, Easing.Linear, 1)
 ```
 
+<a id="setcamerarottransformby"></a>
 ## SetCameraRotTransformBy
 
 - 参数及类型：
@@ -776,6 +828,7 @@
     local result1 = Player:SetCameraRotTransformBy(playerId, {x = 0, y = 100, z = 0}, Easing.Linear, 1)
 ```
 
+<a id="setcamerafovtransformby"></a>
 ## SetCameraFovTransformBy
 
 - 参数及类型：
@@ -792,6 +845,7 @@
     local result = Player:SetCameraFovTransformBy(playerId, 1, Easing.Linear, 1)
 ```
 
+<a id="setcameraattrstate"></a>
 ## SetCameraAttrState
 
 - 参数及类型：
@@ -807,6 +861,7 @@
     local result = Player:SetCameraAttrState(playerId, CameraModel.MoveFollow, true)
 ```
 
+<a id="setcamerarotmode"></a>
 ## SetCameraRotMode
 
 - 参数及类型：
@@ -821,6 +876,7 @@
     local result = Player:SetCameraRotMode(playerId, CameraRotate.AllDir)
 ```
 
+<a id="setcameramountobj"></a>
 ## SetCameraMountObj
 
 - 参数及类型：
@@ -835,6 +891,7 @@
     local result = Player:SetCameraMountObj(playerId, playerId)
 ```
 
+<a id="setcameramountpos"></a>
 ## SetCameraMountPos
 
 - 参数及类型：
@@ -849,6 +906,7 @@
     local result = Player:SetCameraMountPos(playerId, {x = x, y = y, z = z})
 ```
 
+<a id="resetcameraattr"></a>
 ## ResetCameraAttr
 
 - 参数及类型：
@@ -862,6 +920,7 @@
     local result = Player:ResetCameraAttr(playerId)
 ```
 
+<a id="openboxbypos"></a>
 ## OpenBoxByPos
 
 - 参数及类型：
@@ -878,6 +937,7 @@
     local result = Player:OpenBoxByPos(playerId, x, y, z)
 ```
 
+<a id="getfirstinviter"></a>
 ## GetFirstInviter
 
 - 参数及类型：
@@ -891,6 +951,7 @@
     local inviterUin = Player:GetFirstInviter(playerId)
 ```
 
+<a id="hasfriend"></a>
 ## HasFriend
 
 - 参数及类型：
@@ -905,6 +966,7 @@
     local result = Player:HasFriend(playerId, "123456")
 ```
 
+<a id="getminiviplevel"></a>
 ## GetMiniVipLevel
 
 - 参数及类型：
@@ -918,6 +980,7 @@
     local level = Player:GetMiniVipLevel(playerId)
 ```
 
+<a id="changplayermovetype"></a>
 ## ChangPlayerMoveType
 
 - 参数及类型：
@@ -932,6 +995,7 @@
     local result = Player:ChangPlayerMoveType(playerId, MoveType.Flying)
 ```
 
+<a id="gungetmagazine"></a>
 ## GunGetMagazine
 
 - 参数及类型：
@@ -945,6 +1009,7 @@
     local result = Player:GunGetMagazine(playerId)
 ```
 
+<a id="playadvertising"></a>
 ## PlayAdvertising
 
 - 参数及类型：
@@ -971,6 +1036,7 @@
     end
 ```
 
+<a id="openinnerview"></a>
 ## OpenInnerView
 
 - 参数及类型：
@@ -987,6 +1053,7 @@
     local result = Player:OpenInnerView(playerId, InnerPopUpview.InviteFriend, true)
 ```
 
+<a id="setitemattaction"></a>
 ## SetItemAttAction
 
 - 参数及类型：
@@ -1003,6 +1070,7 @@
     local result = Player:SetItemAttAction(playerId, 10025, ItemAbility.Drop, true)
 ```
 
+<a id="forceopenboxui"></a>
 ## ForceOpenBoxUI
 
 - 参数及类型：
@@ -1017,6 +1085,7 @@
     local result = Player:ForceOpenBoxUI(playerId, WorkStage.Craft)
 ```
 
+<a id="itemskillcdenter"></a>
 ## ItemSkillCDEnter
 
 - 参数及类型：
@@ -1032,6 +1101,7 @@
     local result2 = Player:ItemSkillCDEnter(playerId, 12005)
 ```
 
+<a id="itemskillcddone"></a>
 ## ItemSkillCDDone
 
 - 参数及类型：
@@ -1046,6 +1116,7 @@
     local result4 = Player:ItemSkillCDDone(playerId, 12005)
 ```
 
+<a id="setgunactionstate"></a>
 ## SetGunActionState
 
 - 参数及类型：
@@ -1061,6 +1132,7 @@
     local result = Player:SetGunActionState(playerId, GunActionBan.AimFire, true)
 ```
 
+<a id="getviewmode"></a>
 ## GetViewMode
 
 - 参数及类型：
@@ -1074,6 +1146,7 @@
     local viewMode = Player:GetViewMode(playerId)
 ```
 
+<a id="getrevivepoint"></a>
 ## GetRevivePoint
 
 - 参数及类型：
@@ -1091,6 +1164,7 @@
     local reviveX, reviveY, reviveZ,worldId = Player:GetRevivePoint(playerId)
 ```
 
+<a id="getrentcloudserverowner"></a>
 ## GetRentCloudServerOwner
 
 - 参数及类型： 无
@@ -1103,6 +1177,7 @@
         local result = Player:GetRentCloudServerOwner()
 ```
 
+<a id="removeplayer"></a>
 ## RemovePlayer
 
 - 参数及类型：
@@ -1116,6 +1191,7 @@
     local result = Player:RemovePlayer(-1)
 ```
 
+<a id="getfriendlist"></a>
 ## GetFriendList
 
 - 参数及类型：
@@ -1152,6 +1228,7 @@
     end
 ```
 
+<a id="setsettingenable"></a>
 ## SetSettingEnable
 
 - 参数及类型：
@@ -1167,6 +1244,7 @@
     local result = Player:SetSettingEnable(playerId, GameSetting.CameraShake, false)
 ```
 
+<a id="setsettingability"></a>
 ## SetSettingAbility
 
 - 参数及类型：
@@ -1182,6 +1260,7 @@
     local result = Player:SetSettingAbility(playerId, GameSetting.CameraShake, false)
 ```
 
+<a id="rotatemainmodel"></a>
 ## RotateMainModel
 
 - 参数及类型：
@@ -1196,11 +1275,12 @@
 ```lua
     local yaw = 90  -- 限制范围0~360
 
-    local pitch = 15  -- 限制范围-88 ~ 88  
+    local pitch = 15  -- 限制范围-88 ~ 88
 
     local result = Player:RotateMainModel(playerId, yaw, pitch)
 ```
 
+<a id="entergunstate"></a>
 ## EnterGunState
 
 - 参数及类型：
@@ -1215,6 +1295,7 @@
     local result = Player:EnterGunState(playerId, GunActionState.Fire)
 ```
 
+<a id="levelgunstate"></a>
 ## LevelGunState
 
 - 参数及类型：

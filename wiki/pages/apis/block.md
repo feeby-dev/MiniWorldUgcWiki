@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/block.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/block.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="方块模块管理接口-block"></a>
 # 方块模块管理接口 `Block`
 
 **具体函数名及描述如下:**
@@ -35,6 +37,7 @@
 | 27 | [GetFacade(...)](#getfacade) | 获取方块类型外观 |
 | 28 | [SetBlockTextureColor(...)](#setblocktexturecolor) | 设置方块纹理颜色 |
 
+<a id="issolidblock"></a>
 ## IsSolidBlock
 
 - 参数及类型：
@@ -51,6 +54,7 @@
     local isSolidBlock = Block:IsSolidBlock(pos.x, pos.y, pos.z, pos.worldId)
 ```
 
+<a id="isliquidblock"></a>
 ## IsLiquidBlock
 
 - 参数及类型：
@@ -67,6 +71,7 @@
     local isLiquidBlock = Block:IsLiquidBlock(pos.x, pos.y, pos.z, pos.worldId)
 ```
 
+<a id="isairblock"></a>
 ## IsAirBlock
 
 - 参数及类型：
@@ -85,6 +90,7 @@
     local isAirBlock = Block:IsAirBlock(pos.x, pos.y, pos.z, worldId)
 ```
 
+<a id="getblockid"></a>
 ## GetBlockID
 
 - 参数及类型：
@@ -101,6 +107,7 @@
     local blockID = Block:GetBlockID(pos.x, pos.y, pos.z, pos.worldId)
 ```
 
+<a id="destroyblock"></a>
 ## DestroyBlock
 
 - 参数及类型：
@@ -119,6 +126,7 @@
             Block:DestroyBlock(pos.x, pos.y, pos.z, false, worldId)
 ```
 
+<a id="placeblock"></a>
 ## PlaceBlock
 
 - 参数及类型：
@@ -145,6 +153,7 @@
         local success2 = Block:PlaceBlock(605, pos.x + 1, pos.y, pos.z, FaceDir.PosX, 0XFFFFFF, worldId)
 ```
 
+<a id="replaceblock"></a>
 ## ReplaceBlock
 
 - 参数及类型：
@@ -165,6 +174,7 @@
     local success = Block:ReplaceBlock(105, pos.x, pos.y, pos.z, nil, nil, pos.worldId)
 ```
 
+<a id="setblockdata"></a>
 ## SetBlockData
 
 - 参数及类型：
@@ -182,6 +192,7 @@
         local result = Block:SetBlockData(x, y, z, testData, worldId)
 ```
 
+<a id="getblockdata"></a>
 ## GetBlockData
 
 - 参数及类型：
@@ -198,6 +209,7 @@
     local blockData = Block:GetBlockData(pos.x, pos.y, pos.z, pos.worldId)
 ```
 
+<a id="getblockdir"></a>
 ## GetBlockDir
 
 - 参数及类型：
@@ -214,6 +226,7 @@
     local blockDir = Block:GetBlockDir(pos.x, pos.y, pos.z, pos.worldId)
 ```
 
+<a id="playanim"></a>
 ## PlayAnim
 
 - 参数及类型：
@@ -231,6 +244,7 @@
         local result = Block:PlayAnim({x = x, y = y, z = z}, 1, 1, AnimMode.Loop, worldId)
 ```
 
+<a id="setblocksettingattstate"></a>
 ## SetBlockSettingAttState
 
 - 参数及类型：
@@ -249,6 +263,7 @@
     local success = Block:SetBlockSettingAttState(100, BlockAttr.ExplodeResistance, true, worldId)
 ```
 
+<a id="getblocksettingattstate"></a>
 ## GetBlockSettingAttState
 
 - 参数及类型：
@@ -264,6 +279,7 @@
     local state = Block:GetBlockSettingAttState(100, BlockAttr.ExplodeResistance, worldId)
 ```
 
+<a id="getblockswitchstatus"></a>
 ## GetBlockSwitchStatus
 
 - 参数及类型：
@@ -280,6 +296,7 @@
     local status = Block:GetBlockSwitchStatus(pos.x, pos.y, pos.z, worldId)
 ```
 
+<a id="setblockswitchstatus"></a>
 ## SetBlockSwitchStatus
 
 - 参数及类型：
@@ -297,6 +314,7 @@
         local result = Block:SetBlockSwitchStatus(x, y, z, true, worldId)
 ```
 
+<a id="getblockpowerstatus"></a>
 ## GetBlockPowerStatus
 
 - 参数及类型：
@@ -313,6 +331,7 @@
     local status = Block:GetBlockPowerStatus(pos.x, pos.y, pos.z, pos.worldId)
 ```
 
+<a id="randomblockid"></a>
 ## RandomBlockID
 
 - 参数及类型： 无参数
@@ -325,6 +344,7 @@
     local blockID = Block:RandomBlockID()
 ```
 
+<a id="getblockdefname"></a>
 ## GetBlockDefName
 
 - 参数及类型：
@@ -338,6 +358,7 @@
     local blockDefName = Block:GetBlockDefName(100)
 ```
 
+<a id="getblockdefdesc"></a>
 ## GetBlockDefDesc
 
 - 参数及类型：
@@ -351,6 +372,7 @@
     local blockDefDesc = Block:GetBlockDefDesc(100)
 ```
 
+<a id="replaceblueprint"></a>
 ## ReplaceBluePrint
 
 - 参数及类型：
@@ -368,11 +390,12 @@
 - 具体使用案例如下：
 
 ```lua
-        local blueprint = "1,bp6666_1712476688_0_,"
+    local blueprint = "1,bp6666_1712476688_0_,"
 
-        local result = Block:ReplaceBluePrint(x + 5, y, z + 5, blueprint, 90, false, false, worldId)
+    local result = Block:ReplaceBluePrint(x + 5, y, z + 5, blueprint, 90, false, false, worldId)
 ```
 
+<a id="playcrackeffect"></a>
 ## PlayCrackEffect
 
 - 参数及类型：
@@ -390,6 +413,7 @@
         local result = Block:PlayCrackEffect(x, y, z, 5, worldId)
 ```
 
+<a id="playdestroyeffect"></a>
 ## PlayDestroyEffect
 
 - 参数及类型：
@@ -406,6 +430,7 @@
         local result = Block:PlayDestroyEffect(x, y, z, worldId)
 ```
 
+<a id="getblockdropitemtype"></a>
 ## GetBlockDropItemType
 
 - 参数及类型：
@@ -432,6 +457,7 @@
     end
 ```
 
+<a id="getblockdropexp"></a>
 ## GetBlockDropExp
 
 - 参数及类型：
@@ -445,6 +471,7 @@
     local exp = Block:GetBlockDropExp(100)
 ```
 
+<a id="setblockcolor"></a>
 ## SetBlockColor
 
 - 参数及类型：
@@ -462,6 +489,7 @@
     local success = Block:SetBlockColor(pos.x, pos.y, pos.z, 0XFF0000, pos.worldId)
 ```
 
+<a id="setblockdir"></a>
 ## SetBlockDir
 
 - 参数及类型：
@@ -479,6 +507,7 @@
     local success = Block:SetBlockDir(pos.x, pos.y, pos.z, FaceDir.PosZ, pos.worldId)
 ```
 
+<a id="getfacade"></a>
 ## GetFacade
 
 - 参数及类型：
@@ -498,6 +527,7 @@
     local facade2 = Block:GetFacade('r0_7495946400275515402_23048')
 ```
 
+<a id="setblocktexturecolor"></a>
 ## SetBlockTextureColor
 
 - 参数及类型：

@@ -2,7 +2,7 @@
   "name": "miniworld-ugc-wiki",
   "displayName": "迷你世界 UGC3.0 API 助手",
   "description": "迷你世界 UGC3.0 脚本 API 的自动补全、悬停说明、参数提示与离线文档，内容来自官方 Wiki",
-  "version": "2026.11.4",
+  "version": "2026.12.23",
   "publisher": "feeby-dev",
   "license": "MIT",
   "engines": {

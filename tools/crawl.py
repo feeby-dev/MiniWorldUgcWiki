@@ -14,8 +14,9 @@
     3. 没有任何链接指向的页面，只能按键猜路径。官网URL区分大小写，猜不中的写进下面的
        KNOWN_PATHS。脚本结束时会列出仍未取到的页面，照着补进去重跑即可。
 """
-import datetime, json, re, sys, time, urllib.error, urllib.parse, urllib.request
+import datetime, json, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
+from bs4 import BeautifulSoup
 
 BASE = "https://dev-wiki.mini1.cn"
 ROOT = "/ugc-wiki/"
@@ -49,6 +50,23 @@ def is_fallback(html, key):
     return key != "index.md" and "<title>首页 |" in html
 
 
+def fetch_page(path, key):
+    html = fetch(path)
+    if is_fallback(html, key) or not BeautifulSoup(html, "html.parser").select_one(".vp-doc"):
+        raise ValueError("目标地址没有返回有效的文档正文")
+    return html
+
+
+def links(html, path):
+    """发现绝对、相对、带锚点的站内 HTML 链接，去掉查询参数和锚点。"""
+    for a in BeautifulSoup(html, "html.parser").select("a[href]"):
+        url = urllib.parse.urlsplit(urllib.parse.urljoin(BASE + path, a["href"]))
+        if url.netloc == urllib.parse.urlsplit(BASE).netloc:
+            target = urllib.parse.unquote(url.path)
+            if target.startswith(ROOT) and (target.endswith(".html") or target == ROOT):
+                yield target
+
+
 def read_hashmap(home_html):
     i = home_html.index("__VP_HASH_MAP__")
     i = home_html.index("JSON.parse(", i) + len("JSON.parse(")
@@ -79,7 +97,7 @@ def main():
     raw = out / "raw"
     raw.mkdir(parents=True, exist_ok=True)
 
-    home = fetch(ROOT)
+    home = fetch_page(ROOT, "index.md")
     hashmap = read_hashmap(home)
     json.dump(hashmap, open(out / "hashmap.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"站点页面清单共 {len(hashmap)} 页", flush=True)
@@ -97,22 +115,22 @@ def main():
         if path in seen:
             continue
         seen.add(path)
+        key = key_of(path)
+        if key not in hashmap or key in pages:
+            continue
         try:
-            html = home if path == ROOT else fetch(path)
+            html = home if path == ROOT else fetch_page(path, key)
         except Exception as e:
             print("  失败", path, e, flush=True)
             continue
-        key = key_of(path)
-        if is_fallback(html, key):
-            continue
+        finally:
+            if path != ROOT:
+                time.sleep(DELAY)
         save(key, path, html)
         print(f"  [{len(pages)}] {path}", flush=True)
-        for href in re.findall(r'href="(/ugc-wiki/[^"#?]*\.html)', html):
-            href = urllib.parse.unquote(href)
+        for href in links(html, path):
             if href not in seen:
                 queue.append(href)
-        if path != ROOT:
-            time.sleep(DELAY)
 
     # 没有链接指向的页面
     folders = {p.strip("/").split("/")[1] for p in pages.values() if p.count("/") >= 3}
@@ -120,15 +138,14 @@ def main():
         cands = ([KNOWN_PATHS[key]] if key in KNOWN_PATHS else []) + guesses(key, folders)
         for cand in dict.fromkeys(cands):
             try:
-                html = fetch(cand)
-            except urllib.error.HTTPError:
-                time.sleep(DELAY)
+                html = fetch_page(cand, key)
+            except (urllib.error.URLError, ValueError):
                 continue
-            if not is_fallback(html, key):
-                save(key, cand, html)
-                print(f"  补抓 {key} -> {cand}", flush=True)
-                break
-            time.sleep(DELAY)
+            finally:
+                time.sleep(DELAY)
+            save(key, cand, html)
+            print(f"  补抓 {key} -> {cand}", flush=True)
+            break
 
     json.dump(pages, open(out / "pages.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump({"date": datetime.date.today().isoformat()},

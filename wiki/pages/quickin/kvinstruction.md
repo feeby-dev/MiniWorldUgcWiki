@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/quickin/kvinstruction.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/quickin/kvinstruction.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="kv-排行榜介绍"></a>
 # kv&排行榜介绍
 
 > **注意：**
@@ -7,10 +9,12 @@
 > - ！！！3.0中kv和排行榜仅支持Data.Map 接口，不再支持2.0的CloudSever接口调用，千万不要混合使用，会造成数据丢失。
 > - ！！！3.0中kv和排行榜仅支持Data.Map 接口，不再支持2.0的CloudSever接口调用，千万不要混合使用，会造成数据丢失。
 
+<a id="排行榜、k-v数据介绍"></a>
 ## 排行榜、K/V数据介绍
 
 排行榜和K/V数据存储功能将为开发者开发具有网络化、功能更加丰富的地图提供更有力的保障。开发者不仅可以对玩家个人数据，还可以对地图维度的全局数据（如战力排行榜，竞速时间排行榜等）进行管理、保存、使用。
 
+<a id="k-v数据"></a>
 ## K/V数据
 
 为一般普通的数据存储，其如同一张表，而表里面可以存任何类型的数据，并且可以存储多个不同关键字（Key）的表。
@@ -25,6 +29,7 @@
 
 通过相同的数据集名称和键（key），就可以针对数据进行存/取操作。
 
+<a id="排行榜数据"></a>
 ## 排行榜数据
 
 为有序数据集合，其数据存储的类型为数值类型，系统会按照数值自动进行排序，故我们把它简称为排行榜数据，其可以存储多个维度的数据进行自动排序。
@@ -43,6 +48,7 @@
 
 ![](https://kfz-static.mini1.cn/college/dev_college_oa/1659693904994)
 
+<a id="数据保存的有效期"></a>
 ## 数据保存的有效期
 
 1. 地图审核通过且状态属于有效中，其所存储的数据即处于有效中。
@@ -55,6 +61,7 @@
        验证数据存储的正确性，必须在**云服环境下（确保在云服房间内）**才可正确的获取到所存储的数据，在单机或者联机下将无法获取到云服下的全部数据。
 ```
 
+<a id="如何开启k-v存储和排行榜"></a>
 ## 如何开启K/V存储和排行榜
 
 开发者可以在开发者工具->触发器->变量库->全局变量中，通过选择排行榜或者表来进行存储两种类型的数据。如图所示：
@@ -79,6 +86,7 @@
 | 12 | [SetRankValueAndBlock(...)](../apis/map.md#setrankvalueandblock) | 阻塞设置排行榜的值 |
 | 13 | [ClearData(...)](../apis/map.md#cleardata) | 清空kv表/排行榜 |
 
+<a id="存储限制"></a>
 ## 存储限制
 
 系统为保障存/取数据过程顺利，会对数据存储设定一些限制，以便给与玩家最好的体验。如果超过设定的限制，玩家数据将会存在丢失的风险。
@@ -91,6 +99,7 @@
 | 获取 | [GetValueAndCallBack(...)](../apis/map.md#getvalueandcallback)<br> [GetValueAndBlock(...)](../apis/map.md#getvalueandblock) | 30 + numPlayers × 10 | 所有列出的函数共享此限制 每分钟这些函数被请求的次数之和不能超过上限，否则请求将会被限制 |
 | 有序数据集(排行榜) | [GetIndexValueAndBlock(...)](../apis/map.md#getindexvalueandblock)<br>[GetNumValuesAndCallback(...)](../apis/map.md#getnumvaluesandcallback)<br>[GetRangeValuesAndCallback(...)](../apis/map.md#getrangevaluesandcallback)<br>[ClearData(...)](../apis/map.md#cleardata) | 5 + numPlayers × 2 | 所有列出的函数共享此限制 每分钟这些函数被请求的次数之和不能超过上限，否则请求将会被限制 |
 
+<a id="数据长度限制"></a>
 ## 数据长度限制
 
 除了请求频率，数据存储同时也会限制每个条目可使用的数据量。其中键（key）、名称和数据都需要在一定的字符长度内，存储的数据量也有限制。具体的限制，如下表：
@@ -103,6 +112,7 @@
 
 由于键、名称是字符串，因此可以使用 `string.len()` 检查它们的长度。数据也保存为数据存储中的字符串，不管其初始类型如何，我们都可以使用 Lua 数据转换为序列化 JSON 表的 `JSONEncode()` 函数检查数据的大小。
 
+<a id="全局kv数据并发读写"></a>
 ## 全局KV数据并发读写
 
 **全局KV数据并发读写，主要保证了多个玩家同时对一个KEY进行读写操作时的唯一性，确保读写成功，并且获取最新值。<br> ****应用场景 包括但不仅限于宗门系统，拍卖行系统，抢购系统等，开发者可根据自己的业务需要，选择使用。**
@@ -147,7 +157,7 @@
 
         if code == ErrorCode.KV_UPDATE_SET then  -- 需要返回更新设置的最终值
 
-            value = value or {} 
+            value = value or {}
 
             value.updatevalue = 999
 
@@ -161,7 +171,7 @@
 
             print("更新完成")
 
-        else 
+        else
 
             print("更新失败")
 
@@ -182,12 +192,14 @@
     end
 ```
 
+<a id="普通kv存储-vs-全局kv数据并发读写"></a>
 ## 普通KV存储 VS 全局KV数据并发读写
 
 普通KV存储set操作时，执行速度更快一些。直接保存key对应的数据，只会有写入时的每分钟请求次数限制。但是在**多服同时对同一个KEY进行写**数据的时候容易造成数据不一致。
 
 全局KV数据并发读写（**UpdateValueAndCallback(...)**）执行**更慢**，因为修改之前会读取最新的值，然后尝试写入。因此该接口同时受到读取和写入的每分钟请求次数限制。另外，它第一次操作某个key时，因为数据不存在会返回空值，此时依然是在callback里面处理，并提交首次有效数据给底层。
 
+<a id="注意事项"></a>
 ## 注意事项
 
 1.UpdateValueAndCallback(...)接口**无需事先设置key对应的数据**，因为数据都在callback里面提交，从无到有的第一次数据也是这里提交。这样才能避免同时对同一个KEY的数据操作时，彼此冲突覆盖问题；
@@ -204,6 +216,7 @@
 
 7.Update接口操作的数据，其set操作只能在callback里面，并采用返回**最新value进行修改**，千万别基于自己调用get拿到的数据进行操作，容易导致数据覆盖，出错。
 
+<a id="最佳实践"></a>
 ## 最佳实践
 
 **Q：****执行set操作，出现请求失败**
@@ -262,6 +275,7 @@
 
 数组第1个元素表示questProg，第2个元素表示questProgAll，第三个元素表示questSta。
 
+<a id="排行榜案例"></a>
 ## 排行榜案例
 
 参考2.0文档 [https://dev-wiki.mini1.cn/wiki/673b36153ffc6baf0859d33a](https://dev-wiki.mini1.cn/wiki/673b36153ffc6baf0859d33a)

@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/backpack.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/backpack.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="背包模块管理接口-backpack"></a>
 # 背包模块管理接口 `Backpack`
 
 **具体函数名及描述如下:**
@@ -47,6 +49,7 @@
 | 39 | [GetGridAttr(...)](#getgridattr) | 获取背包格属性 |
 | 40 | [SetGridAttr(...)](#setgridattr) | 设置背包格属性 |
 
+<a id="setgriditem"></a>
 ## SetGridItem
 
 - 参数及类型：
@@ -66,6 +69,7 @@
     local result = Backpack:SetGridItem(playerId, BackpackBeginIndex.Shortcut, 100, 3)
 ```
 
+<a id="removegriditem"></a>
 ## RemoveGridItem
 
 - 参数及类型：
@@ -83,6 +87,7 @@
     local result = Backpack:RemoveGridItem(playerId, BackpackBeginIndex.Shortcut, 1)
 ```
 
+<a id="removegriditembyitemid"></a>
 ## RemoveGridItemByItemID
 
 - 参数及类型：
@@ -100,6 +105,7 @@
     local result = Backpack:RemoveGridItemByItemID(playerId, 100, 1)
 ```
 
+<a id="clearpack"></a>
 ## ClearPack
 
 - 参数及类型：
@@ -116,6 +122,7 @@
     Backpack:ClearPack(playerId, BackpackType.Shortcut)
 ```
 
+<a id="clearallpack"></a>
 ## ClearAllPack
 
 - 参数及类型：
@@ -129,6 +136,7 @@
     local result = Backpack:ClearAllPack(playerId)
 ```
 
+<a id="movegriditem"></a>
 ## MoveGridItem
 
 - 参数及类型：
@@ -147,6 +155,7 @@
     local result = Backpack:MoveGridItem(playerId, BackpackBeginIndex.Shortcut, BackpackBeginIndex.Shortcut + 1)
 ```
 
+<a id="swapgriditem"></a>
 ## SwapGridItem
 
 - 参数及类型：
@@ -164,6 +173,7 @@
     local result = Backpack:SwapGridItem(playerId, BackpackBeginIndex.Shortcut, BackpackBeginIndex.Shortcut + 1)
 ```
 
+<a id="enoughspaceforitem"></a>
 ## EnoughSpaceForItem
 
 - 参数及类型：
@@ -179,6 +189,7 @@
     local result = Backpack:EnoughSpaceForItem(playerId, 12005, 1)
 ```
 
+<a id="calcspacenumforitem"></a>
 ## CalcSpaceNumForItem
 
 - 参数及类型：
@@ -193,6 +204,7 @@
     local spaceNum = Backpack:CalcSpaceNumForItem(playerId, 12005)
 ```
 
+<a id="hasitembybackpackbar"></a>
 ## HasItemByBackpackBar
 
 - 参数及类型：
@@ -211,6 +223,7 @@
     local result = Backpack:HasItemByBackpackBar(playerId, BackpackType.Shortcut, 100)
 ```
 
+<a id="getitemnumbybackpackbar"></a>
 ## GetItemNumByBackpackBar
 
 - 参数及类型：
@@ -227,6 +240,7 @@
     local itemNum, grids = Backpack:GetItemNumByBackpackBar(playerId, BackpackType.Shortcut, 100)
 ```
 
+<a id="getitemnum"></a>
 ## GetItemNum
 
 - 参数及类型：
@@ -249,6 +263,7 @@
     local itemNum2 = Backpack:GetItemNum(playerId, 12202, false)
 ```
 
+<a id="getgriditemid"></a>
 ## GetGridItemID
 
 - 参数及类型：
@@ -264,6 +279,7 @@
     local gridItemID = Backpack:GetGridItemID(playerId, BackpackBeginIndex.Shortcut)
 ```
 
+<a id="getgriditemname"></a>
 ## GetGridItemName
 
 - 参数及类型：
@@ -280,6 +296,7 @@
     local gridItemName = Backpack:GetGridItemName(playerId, BackpackBeginIndex.Shortcut)
 ```
 
+<a id="additem"></a>
 ## AddItem
 
 - 参数及类型：
@@ -298,6 +315,7 @@
     local successNum = Backpack:AddItem(playerId, 100, 10)
 ```
 
+<a id="discarditem"></a>
 ## DiscardItem
 
 - 参数及类型：
@@ -314,6 +332,7 @@
     local result = Backpack:DiscardItem(playerId, gridIndex, 1)
 ```
 
+<a id="discarditembyid"></a>
 ## DiscardItemByID
 
 - 参数及类型：
@@ -329,6 +348,7 @@
     local result = Backpack:DiscardItemByID(playerId, itemid)
 ```
 
+<a id="actequipupbyresid"></a>
 ## ActEquipUpByResID
 
 - 参数及类型：
@@ -344,6 +364,7 @@
     local result = Backpack:ActEquipUpByResID(playerId, 12202)
 ```
 
+<a id="actequipoffbyequipid"></a>
 ## ActEquipOffByEquipID
 
 - 参数及类型：
@@ -363,6 +384,7 @@
     local result = Backpack:ActEquipOffByEquipID(playerId, BackpackBeginIndex.Equip + 1)
 ```
 
+<a id="actdestructequip"></a>
 ## ActDestructEquip
 
 - 参数及类型：
@@ -379,6 +401,7 @@
     local result = Backpack:ActDestructEquip(playerId, BackpackBeginIndex.Equip + 1)
 ```
 
+<a id="createitem"></a>
 ## CreateItem
 
 - 参数及类型：
@@ -405,6 +428,7 @@
     Backpack:CreateItem(playerId, 12202, 1, BackpackType.Equip)
 ```
 
+<a id="playshortcutixparticle"></a>
 ## PlayShortCutIxParticle
 
 - 参数及类型：
@@ -424,6 +448,7 @@
     local result = Backpack:PlayShortCutIxParticle(playerId, 1011, {x = 0, y = 1, z = 0}, nil, {x = 2, y = 2, z = 2})
 ```
 
+<a id="stopshortcutixeffect"></a>
 ## StopShortCutIxEffect
 
 - 参数及类型：
@@ -440,6 +465,7 @@
     local stopResult = Backpack:StopShortCutIxEffect(playerId, 1011)
 ```
 
+<a id="playshortcutitemparticle"></a>
 ## PlayShortCutItemParticle
 
 - 参数及类型：
@@ -460,6 +486,7 @@
     local result = Backpack:PlayShortCutItemParticle(playerId, 12005, 1011)
 ```
 
+<a id="stopshortcutitemeffect"></a>
 ## StopShortCutItemEffect
 
 - 参数及类型：
@@ -477,6 +504,7 @@
     local stopResult = Backpack:StopShortCutItemEffect(playerId, 12005, 1011)
 ```
 
+<a id="getgridinfos"></a>
 ## GetGridInfos
 
 - 参数及类型：
@@ -492,6 +520,7 @@
     local result = Backpack:GetGridInfos(playerId, BackpackBeginIndex.Inventory, BackpackBeginIndex.Inventory + 29)
 ```
 
+<a id="loadgridinfos"></a>
 ## LoadGridInfos
 
 - 参数及类型：
@@ -516,6 +545,7 @@
     end
 ```
 
+<a id="decodegridinfo"></a>
 ## DecodeGridInfo
 
 - 参数及类型：
@@ -537,6 +567,7 @@
     end
 ```
 
+<a id="encodetablegridinfo"></a>
 ## EncodeTableGridInfo
 
 - 参数及类型：
@@ -564,6 +595,7 @@
     end
 ```
 
+<a id="setgridslock"></a>
 ## SetGridsLock
 
 - 参数及类型：
@@ -580,6 +612,7 @@
     local result = Backpack:SetGridsLock(playerId, BackpackBeginIndex.Inventory, BackpackBeginIndex.Inventory + 29, true)
 ```
 
+<a id="cleargrids"></a>
 ## ClearGrids
 
 - 参数及类型：
@@ -595,6 +628,7 @@
     local result = Backpack:ClearGrids(playerId, BackpackBeginIndex.Shortcut, BackpackBeginIndex.Shortcut + 7)
 ```
 
+<a id="setbackpacknum"></a>
 ## SetBackPackNum
 
 - 参数及类型：
@@ -611,6 +645,7 @@
     local result = Backpack:SetBackPackNum(playerId, 33)
 ```
 
+<a id="getallbackpackinstanceids"></a>
 ## GetAllBackPackInstanceIds
 
 - 参数及类型：
@@ -625,6 +660,7 @@
     local result = Backpack:GetAllBackPackInstanceIds(playerId, BackpackType.Inventory)
 ```
 
+<a id="createiteminstinbackpack"></a>
 ## CreateItemInstInBackpack
 
 - 参数及类型：
@@ -639,7 +675,7 @@
 ```lua
     local itemid = 12005
 
-    local gridIndex = 2
+    local gridIndex = BackpackBeginIndex.Shortcut+1
 
     local instId = Backpack:CreateItemInstInBackpack(playerId, itemid, gridIndex)
 
@@ -650,6 +686,7 @@
     end
 ```
 
+<a id="createguninbackpack"></a>
 ## CreateGunInBackpack
 
 - 参数及类型：
@@ -673,6 +710,7 @@
     end
 ```
 
+<a id="getinstidbygridindex"></a>
 ## GetInstIdByGridIndex
 
 - 参数及类型：
@@ -687,6 +725,7 @@
     local result = Backpack:GetInstIdByGridIndex(playerId, gridIndex)
 ```
 
+<a id="getguninstidinbackpack"></a>
 ## GetGunInstIdInBackpack
 
 - 参数及类型：
@@ -700,6 +739,7 @@
     local result = Backpack:GetGunInstIdInBackpack(playerId)
 ```
 
+<a id="islock"></a>
 ## IsLock
 
 - 参数及类型：
@@ -714,6 +754,7 @@
     local result = Backpack:IsLock(playerId, BackpackBeginIndex.Inventory)
 ```
 
+<a id="getgridattr"></a>
 ## GetGridAttr
 
 - 参数及类型：
@@ -729,6 +770,7 @@
     local num = Backpack:GetGridAttr(playerId, gridid, GridAttr.ItemNum)
 ```
 
+<a id="setgridattr"></a>
 ## SetGridAttr
 
 - 参数及类型：

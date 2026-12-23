@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/customui.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/customui.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="界面模块管理接口-customui"></a>
 # 界面模块管理接口 `CustomUI`
 
 **具体函数名及描述如下:**
@@ -63,7 +65,9 @@
 | 55 | [SetBeaconClampType(...)](#setbeaconclamptype) | 设置信标限制范围 |
 | 56 | [SetBeaconRadius(...)](#setbeaconradius) | 设置信标半径 |
 | 57 | [SetBeaconMargin(...)](#setbeaconmargin) | 设置信标矩形范围 |
+| 58 | [SetMoveState(...)](#setmovestate) | 元件进入跟随状态 |
 
+<a id="settext"></a>
 ## SetText
 
 - 参数及类型：
@@ -84,6 +88,7 @@
     local result = CustomUI:SetText(playerId, uiId, "7482986899365911542-22886_2", "测试文本2")
 ```
 
+<a id="settexture"></a>
 ## SetTexture
 
 - 参数及类型：
@@ -100,6 +105,7 @@
     local result = CustomUI:SetTexture(playerId, uiId, "7482986899365911542-22886_3", "0_10103")
 ```
 
+<a id="setsize"></a>
 ## SetSize
 
 - 参数及类型：
@@ -117,6 +123,7 @@
     local result = CustomUI:SetSize(playerId, uiId, "7482986899365911542-22886_3", 200, 100)
 ```
 
+<a id="setfontsize"></a>
 ## SetFontSize
 
 - 参数及类型：
@@ -133,6 +140,7 @@
     local result = CustomUI:SetFontSize(playerId, uiId, "7482986899365911542-22886_2", 20)
 ```
 
+<a id="setcolor"></a>
 ## SetColor
 
 - 参数及类型：
@@ -149,6 +157,7 @@
     local result = CustomUI:SetColor(playerId, uiId, "7482986899365911542-22886_1", "0xf44336")
 ```
 
+<a id="showelement"></a>
 ## ShowElement
 
 - 参数及类型：
@@ -166,6 +175,7 @@
     local result = CustomUI:ShowElement(playerId, uiId, "7482986899365911542-22886_1")
 ```
 
+<a id="hideelement"></a>
 ## HideElement
 
 - 参数及类型：
@@ -183,6 +193,7 @@
     local result = CustomUI:HideElement(playerId, uiId, "7482986899365911542-22886_1")
 ```
 
+<a id="rotateelement"></a>
 ## RotateElement
 
 - 参数及类型：
@@ -199,6 +210,7 @@
     local result = CustomUI:RotateElement(playerId, uiId, "7482986899365911542-22886_1", 45)
 ```
 
+<a id="setalpha"></a>
 ## SetAlpha
 
 - 参数及类型：
@@ -215,6 +227,7 @@
     local result = CustomUI:SetAlpha(playerId, uiId, "7482986899365911542-22886_1", 50)
 ```
 
+<a id="setstate"></a>
 ## SetState
 
 - 参数及类型：
@@ -232,6 +245,7 @@
     local result = CustomUI:SetState(playerId, uiId, "7482986899365911542-22886-状态2", Easing.Linear, 1)
 ```
 
+<a id="setposition"></a>
 ## SetPosition
 
 - 参数及类型：
@@ -249,6 +263,7 @@
     local result = CustomUI:SetPosition(playerId, uiId, "7482986899365911542-22886_1", 600, 200)
 ```
 
+<a id="setscale"></a>
 ## SetScale
 
 - 参数及类型：
@@ -266,6 +281,7 @@
     local result = CustomUI:SetScale(playerId, uiId, "7482986899365911542-22886_1", 2, 2)
 ```
 
+<a id="getitemicon"></a>
 ## GetItemIcon
 
 - 参数及类型：
@@ -279,6 +295,7 @@
     local result = CustomUI:GetItemIcon(12005)
 ```
 
+<a id="getmonsterobjicon"></a>
 ## GetMonsterObjIcon
 
 - 参数及类型：
@@ -292,6 +309,7 @@
     local result = CustomUI:GetMonsterObjIcon(playerId)
 ```
 
+<a id="getmonstericon"></a>
 ## GetMonsterIcon
 
 - 参数及类型：
@@ -305,6 +323,7 @@
     local result = CustomUI:GetMonsterIcon(playerId)
 ```
 
+<a id="getstatusicon"></a>
 ## GetStatusIcon
 
 - 参数及类型：
@@ -318,6 +337,7 @@
     local result = CustomUI:GetStatusIcon(4001)
 ```
 
+<a id="getblockicon"></a>
 ## GetBlockIcon
 
 - 参数及类型：
@@ -331,6 +351,7 @@
     local result = CustomUI:GetBlockIcon(376)
 ```
 
+<a id="getroleicon"></a>
 ## GetRoleIcon
 
 - 参数及类型：
@@ -346,6 +367,7 @@
     local result = CustomUI:GetRoleIcon(playerId)
 ```
 
+<a id="getroleheadicon"></a>
 ## GetRoleHeadIcon
 
 - 参数及类型：
@@ -361,6 +383,7 @@
     local result = CustomUI:GetRoleHeadIcon(playerId)
 ```
 
+<a id="getshortcuticon"></a>
 ## GetShortcutIcon
 
 - 参数及类型：
@@ -377,6 +400,7 @@
     local result = CustomUI:GetShortcutIcon(playerId, 1)
 ```
 
+<a id="smoothmoveto"></a>
 ## SmoothMoveTo
 
 - 参数及类型：
@@ -395,6 +419,7 @@
     local result = CustomUI:SmoothMoveTo(playerId, uiId, "7482986899365911542-22886_4", 1, 200, 300)
 ```
 
+<a id="smoothmoveby"></a>
 ## SmoothMoveBy
 
 - 参数及类型：
@@ -413,6 +438,7 @@
     local result = CustomUI:SmoothMoveBy(playerId, uiId, "7482986899365911542-22886_1", 1, 100, 100)
 ```
 
+<a id="smoothscaleto"></a>
 ## SmoothScaleTo
 
 - 参数及类型：
@@ -431,6 +457,7 @@
     local result = CustomUI:SmoothScaleTo(playerId, uiId, "7482986899365911542-22886_1", 1, 100, 200)
 ```
 
+<a id="smoothscaleby"></a>
 ## SmoothScaleBy
 
 - 参数及类型：
@@ -449,6 +476,7 @@
     local result = CustomUI:SmoothScaleBy(playerId, uiId, "7482986899365911542-22886_1", 1, 30, 20)
 ```
 
+<a id="smoothscalebyex"></a>
 ## SmoothScaleByEx
 
 - 参数及类型：
@@ -469,6 +497,7 @@
     local result = CustomUI:SmoothScaleByEx(playerId, uiId, "7482986899365911542-22886_1", 5, 3, 3)
 ```
 
+<a id="smoothrotateto"></a>
 ## SmoothRotateTo
 
 - 参数及类型：
@@ -486,6 +515,7 @@
     local result = CustomUI:SmoothRotateTo(playerId, uiId, "7482986899365911542-22886_1", 1, 45)
 ```
 
+<a id="smoothrotateby"></a>
 ## SmoothRotateBy
 
 - 参数及类型：
@@ -503,6 +533,7 @@
     local result = CustomUI:SmoothRotateBy(playerId, uiId, "7482986899365911542-22886_1", 1, 20)
 ```
 
+<a id="playelementanim"></a>
 ## PlayElementAnim
 
 - 参数及类型：
@@ -511,7 +542,7 @@
   - elementid:[**`string`**](global.md#lua_type) 元件ID
   - animid:[**`number`**](global.md#lua_type) 动画ID
   - time:[**`number`**](global.md#lua_type) 单次执行时间(需大于0)
-  - mode:[**`number`**](global.md#lua_type) 播放模式(AnimMode)[**AnimMode**](global.md#动作播放方式)
+  - mode:[**`number`**](global.md#lua_type) 播放模式(ViedoPlayMode)[**ViedoPlayMode**](global.md#显示板视频播放模式)
   - easetype:[**`number`**](global.md#lua_type) 缓动类型(Easing,可选)[**Easing**](global.md#线性变换)
   - delaytime:[**`number`**](global.md#lua_type) 延迟播放时间(可选)
   - endvalue:[**`number`**](global.md#lua_type) / [**`table`**](global.md#lua_type) 动画结束值(可选)
@@ -524,6 +555,7 @@
     local result = CustomUI:PlayElementAnim(playerId, uiId, "7482986899365911542-22886_1", 30007, 1, ViedoPlayMode.Once)
 ```
 
+<a id="stopanim"></a>
 ## StopAnim
 
 - 参数及类型：
@@ -540,6 +572,7 @@
     local result = CustomUI:StopAnim(playerId, uiId, "7482986899365911542-22886_1", 0)
 ```
 
+<a id="setloadermodel"></a>
 ## SetLoaderModel
 
 - 参数及类型：
@@ -556,6 +589,7 @@
     local result = CustomUI:SetLoaderModel(playerId, uiId, "7482986899365911542-22886_5", "mob_3419")
 ```
 
+<a id="setloadermodelscale"></a>
 ## SetLoaderModelScale
 
 - 参数及类型：
@@ -572,6 +606,7 @@
     local result = CustomUI:SetLoaderModelScale(playerId, uiId, "7482986899365911542-22886_5", 1.5)
 ```
 
+<a id="setloadermodeldir"></a>
 ## SetLoaderModelDir
 
 - 参数及类型：
@@ -588,6 +623,7 @@
     local result = CustomUI:SetLoaderModelDir(playerId, uiId, "7482986899365911542-22886_5", 90)
 ```
 
+<a id="setloadermodelposition"></a>
 ## SetLoaderModelPosition
 
 - 参数及类型：
@@ -606,6 +642,7 @@
     local result = CustomUI:SetLoaderModelPosition(playerId, uiId, "7482986899365911542-22886_5", 100, 200, 300)
 ```
 
+<a id="setloadermodelact"></a>
 ## SetLoaderModelAct
 
 - 参数及类型：
@@ -624,6 +661,7 @@
     local result = CustomUI:SetLoaderModelAct(playerId, uiId, "7482986899365911542-22886_5", "100100", AnimMode.Default, 1)
 ```
 
+<a id="turnslidertopos"></a>
 ## TurnSliderToPos
 
 - 参数及类型：
@@ -641,6 +679,7 @@
     local result = CustomUI:TurnSliderToPos(playerId, uiId, "7482986899365911542-22886_6", 0, 50)
 ```
 
+<a id="setsliderdir"></a>
 ## SetSliderDir
 
 - 参数及类型：
@@ -657,6 +696,7 @@
     local result = CustomUI:SetSliderDir(playerId, uiId, "7482986899365911542-22886_6", 1)
 ```
 
+<a id="setsliderbarimg"></a>
 ## SetSliderBarImg
 
 - 参数及类型：
@@ -673,6 +713,7 @@
     local result = CustomUI:SetSliderBarImg(playerId, uiId, "7482986899365911542-22886_6", 10100)
 ```
 
+<a id="setrelationposition"></a>
 ## SetRelationPosition
 
 - 参数及类型：
@@ -694,6 +735,7 @@
     local result = CustomUI:SetRelationPosition(playerId, uiId, elementId, HorizontalOffset.Left, 10, PixelUnits.Percentage, VerticalOffset.Top, 10, PixelUnits.Percentage)
 ```
 
+<a id="setrelationsize"></a>
 ## SetRelationSize
 
 - 参数及类型：
@@ -713,6 +755,7 @@
     local result = CustomUI:SetRelationSize(playerId, uiId, elementId, 100, PixelUnits.Percentage, 100, PixelUnits.Percentage)
 ```
 
+<a id="createelement"></a>
 ## CreateElement
 
 - 参数及类型：
@@ -728,6 +771,7 @@
     local result = CustomUI:CreateElement(playerId, uiId, ElementType.Texture)
 ```
 
+<a id="cloneelement"></a>
 ## CloneElement
 
 - 参数及类型：
@@ -743,6 +787,7 @@
     local result = CustomUI:CloneElement(playerId, uiId, "7482986899365911542-22886_7")
 ```
 
+<a id="changeparent"></a>
 ## ChangeParent
 
 - 参数及类型：
@@ -759,6 +804,7 @@
     local result = CustomUI:ChangeParent(playerId, uiId, "7482986899365911542-22886_7", "7482986899365911542-22886_1")
 ```
 
+<a id="setprogressbarvalue"></a>
 ## SetProgressBarValue
 
 - 参数及类型：
@@ -776,6 +822,7 @@
     local result = CustomUI:SetProgressBarValue(playerId, uiId, "7482986899365911542-22886_7", ProgressVal.Current, 100)
 ```
 
+<a id="getprogressbarvalue"></a>
 ## GetProgressBarValue
 
 - 参数及类型：
@@ -792,6 +839,7 @@
     local minValue, maxValue, currentValue = CustomUI:GetProgressBarValue(playerId, uiId, elementId)
 ```
 
+<a id="setprogressbarresid"></a>
 ## SetProgressBarResId
 
 - 参数及类型：
@@ -809,6 +857,7 @@
     local result = CustomUI:SetProgressBarResId(playerId, uiId, "7482986899365911542-22886_7", ProgressImg.Background, 10100)
 ```
 
+<a id="smoothchangeprogress"></a>
 ## SmoothChangeProgress
 
 - 参数及类型：
@@ -829,6 +878,7 @@
     local result = CustomUI:SmoothChangeProgress(playerId, uiId, elementId, 3, 50, 2)
 ```
 
+<a id="setspineanimid"></a>
 ## SetSpineAnimID
 
 - 参数及类型：
@@ -847,6 +897,7 @@
     local result = CustomUI:SetSpineAnimID(playerId, uiId, "7482986899365911542-22886_4", 10052, 1, ViedoPlayMode.Repeat)
 ```
 
+<a id="smoothincreaseprogress"></a>
 ## SmoothIncreaseProgress
 
 - 参数及类型：
@@ -867,6 +918,7 @@
     local result = CustomUI:SmoothIncreaseProgress(playerId, uiId, "7482986899365911542-22886_7", 3, 1, 50)
 ```
 
+<a id="setfloatdamagetxt"></a>
 ## SetFloatDamageTxt
 
 - 参数及类型：
@@ -892,6 +944,7 @@
     local result = CustomUI:SetFloatDamageTxt(playerId, "7482986899365911542-22886_2", playerId, "test", 0xffffff, nil, nil, nil, nil, 1, nil, nil, 1)
 ```
 
+<a id="getscreensize"></a>
 ## GetScreenSize
 
 - 参数及类型：
@@ -906,6 +959,7 @@
     local width, height = CustomUI:GetScreenSize(playerId)
 ```
 
+<a id="deleteelement"></a>
 ## DeleteElement
 
 - 参数及类型：
@@ -921,6 +975,7 @@
     local result = CustomUI:DeleteElement(playerId, uiId, "7482986899365911542-22886_7")
 ```
 
+<a id="setbeaconbandpos"></a>
 ## SetBeaconBandPos
 
 - 参数及类型：
@@ -939,6 +994,7 @@
     local result = CustomUI:SetBeaconBandPos(playerId, "7482986899365911542-22886_8", 0, 0, 0)
 ```
 
+<a id="setbeaconobjid"></a>
 ## SetBeaconObjId
 
 - 参数及类型：
@@ -955,6 +1011,7 @@
     local result = CustomUI:SetBeaconObjId(playerId, "7482986899365911542-22886_8", playerId)
 ```
 
+<a id="setbeaconoffset"></a>
 ## SetBeaconOffset
 
 - 参数及类型：
@@ -973,6 +1030,7 @@
     local result = CustomUI:SetBeaconOffset(playerId, "7482986899365911542-22886_8", 0, 0, 0)
 ```
 
+<a id="setbeaconclamptype"></a>
 ## SetBeaconClampType
 
 - 参数及类型：
@@ -989,6 +1047,7 @@
     local result = CustomUI:SetBeaconClampType(playerId, "7482986899365911542-22886_8", BeaconClampType.Rectangle)
 ```
 
+<a id="setbeaconradius"></a>
 ## SetBeaconRadius
 
 - 参数及类型：
@@ -1005,6 +1064,7 @@
     local result = CustomUI:SetBeaconRadius(playerId, "7482986899365911542-22886_8", 128)
 ```
 
+<a id="setbeaconmargin"></a>
 ## SetBeaconMargin
 
 - 参数及类型：
@@ -1020,4 +1080,21 @@
 
 ```lua
     local result = CustomUI:SetBeaconMargin(playerId, "7482986899365911542-22886_8", 128, 128)
+```
+
+<a id="setmovestate"></a>
+## SetMoveState
+
+- 参数及类型：
+  - objid:[**`number`**](global.md#lua_type) 玩家ID
+  - uiid:[**`string`**](global.md#lua_type) / [**`number`**](global.md#lua_type) UI标识（string为2DUI界面ID，number为挂载显示板组件且内容为自定义UI的对象ID）
+  - elementid:[**`string`**](global.md#lua_type) 元件ID
+  - state:[**`boolean`**](global.md#lua_type) 是否跟随，关闭后保留当前位置
+- 返回值及类型：
+  - bool:[**`boolean`**](global.md#lua_type) 是否设置成功
+- 该方法的其他说明： 设置元件跟随目标客户端的鼠标或下一个新触点
+- 具体使用案例如下：
+
+```lua
+    local enableResult = CustomUI:SetMoveState(playerId, uiId, elementId, true)
 ```

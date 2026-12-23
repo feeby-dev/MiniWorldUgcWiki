@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/graphics.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/graphics.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="图文信息模块管理接口-graphics"></a>
 # 图文信息模块管理接口 `Graphics`
 
 **具体函数名及描述如下:**
@@ -47,6 +49,7 @@
 | 39 | [CreateBrushByPos(...)](#createbrushbypos) | 在位置上创建笔刷 |
 | 40 | [RemoveGraphicsByGraphicsID(...)](#removegraphicsbygraphicsid) | 按ID删除图文 |
 
+<a id="makegraphicstext"></a>
 ## MakeGraphicsText
 
 - 参数及类型：
@@ -64,6 +67,7 @@
     local data = Graphics:MakeGraphicsText([=[123]=], 16, 0, 1, true)
 ```
 
+<a id="makeflotagetext"></a>
 ## MakeflotageText
 
 - 参数及类型：
@@ -79,6 +83,7 @@
     local data = Graphics:MakeflotageText([=[123]=], 16, 1)
 ```
 
+<a id="makegraphicsprogress"></a>
 ## MakeGraphicsProgress
 
 - 参数及类型：
@@ -95,6 +100,7 @@
     local data = Graphics:MakeGraphicsProgress(100, 100, [=[0xf44336]=], 1)
 ```
 
+<a id="makegraphicsarrowtopos"></a>
 ## MakeGraphicsArrowToPos
 
 - 参数及类型：
@@ -113,6 +119,7 @@
     local data = Graphics:MakeGraphicsArrowToPos(x, y, z, 1, [=[0xf44336]=], 1)
 ```
 
+<a id="makegraphicslinetopos"></a>
 ## MakeGraphicsLineToPos
 
 - 参数及类型：
@@ -131,6 +138,7 @@
     local data = Graphics:MakeGraphicsLineToPos(x, y, z, 1, [=[0xf44336]=], 1)
 ```
 
+<a id="makegraphicsnavpathtopos"></a>
 ## MakeGraphicsNavPathToPos
 
 - 参数及类型：
@@ -138,6 +146,7 @@
   - y:[**`number`**](global.md#lua_type) 方块Y
   - z:[**`number`**](global.md#lua_type) 方块Z
   - itype:[**`number`**](global.md#lua_type) 线ID
+  - tCanSeePlayers:[**`table`**](global.md#lua_type) 可见玩家数组(不传或者为空就是全可见)
 - 返回值及类型：
   - obj:[**`table`**](global.md#lua_type) 寻路线信息表
 - 该方法的其他说明： 生成指向位置的寻路引导线图文信息数据（供创建接口使用）
@@ -149,6 +158,7 @@
     local result = Graphics:MakeGraphicsNavPathToPos(x, y, z, 1, playerarr)
 ```
 
+<a id="makegraphicssurfacetopos"></a>
 ## MakeGraphicsSurfaceToPos
 
 - 参数及类型：
@@ -167,6 +177,7 @@
     local data = Graphics:MakeGraphicsSurfaceToPos(x, y, z, 1, [=[0xf44336]=], 1)
 ```
 
+<a id="makegraphicsarrowtoactor"></a>
 ## MakeGraphicsArrowToActor
 
 - 参数及类型：
@@ -183,6 +194,7 @@
     local data = Graphics:MakeGraphicsArrowToActor(Player:GetHostUin(), 1, [=[0xf44336]=], 1)
 ```
 
+<a id="makegraphicslinetoactor"></a>
 ## MakeGraphicsLineToActor
 
 - 参数及类型： objid:number:对象数据,size:number:缩放值,color:number:颜色值(0xFFFFFF),itype:number:线ID
@@ -195,6 +207,7 @@
     local data = Graphics:MakeGraphicsLineToActor(Player:GetHostUin(), 1, [=[0xf44336]=], 1)
 ```
 
+<a id="makegraphicssurfacetoactor"></a>
 ## MakeGraphicsSurfaceToActor
 
 - 参数及类型： objid:number:对象数据,size:number:缩放值,color:number:颜色值(0xFFFFFF),itype:number:面ID
@@ -207,6 +220,7 @@
     local data = Graphics:MakeGraphicsSurfaceToActor(Player:GetHostUin(), 1, [=[0xf44336]=], 1)
 ```
 
+<a id="makegraphicsimage"></a>
 ## MakeGraphicsImage
 
 - 参数及类型：
@@ -223,6 +237,7 @@
     local data = Graphics:MakeGraphicsImage([=[0_10004]=], 1, 100, 1)
 ```
 
+<a id="creategraphicstxtbypos"></a>
 ## CreateGraphicsTxtByPos
 
 - 参数及类型：
@@ -244,6 +259,7 @@
         local data = Graphics:CreateGraphicsTxtByPos(x, y, z, Graphics:MakeGraphicsText([=[123 test]=], 16, 0, 1, true), 0, 100, worldId)
 ```
 
+<a id="creategraphicstxtbyactor"></a>
 ## CreateGraphicsTxtByActor
 
 - 参数及类型：
@@ -262,6 +278,7 @@
     local data = Graphics:CreateGraphicsTxtByActor(playerId, Graphics:MakeGraphicsText([=[123 test]=], 16, 0, 1, true), {x = 0, y = 1, z = 0}, 20)
 ```
 
+<a id="createflotagetextbypos"></a>
 ## CreateflotageTextByPos
 
 - 参数及类型：
@@ -281,6 +298,7 @@
     local graphicsId = Graphics:CreateflotageTextByPos(x, y, z, Graphics:MakeflotageText([=[123 floatage text 111]=], 16, 1), 0, 0, worldId)
 ```
 
+<a id="createflotagetextbyactor"></a>
 ## CreateflotageTextByActor
 
 - 参数及类型：
@@ -299,6 +317,7 @@
     local data = Graphics:CreateflotageTextByActor(playerId, Graphics:MakeflotageText([=[123 floatage text 222]=], 16, 1), {x = 0, y = 1, z = 0}, 100)
 ```
 
+<a id="creategraphicsprogressbypos"></a>
 ## CreateGraphicsProgressByPos
 
 - 参数及类型：
@@ -322,6 +341,7 @@
             nil, nil, worldId)
 ```
 
+<a id="creategraphicsprogressbyactor"></a>
 ## CreateGraphicsProgressByActor
 
 - 参数及类型：
@@ -340,6 +360,7 @@
     local data = Graphics:CreateGraphicsProgressByActor(playerId, Graphics:MakeGraphicsProgress(99, 100, [=[0xf44336]=], 1), {x = 0, y = 1, z = 0}, 100)
 ```
 
+<a id="removegraphicsbypos"></a>
 ## RemoveGraphicsByPos
 
 - 参数及类型：
@@ -358,6 +379,7 @@
         result = Graphics:RemoveGraphicsByPos(x, y, z, itype, gtype, worldId)
 ```
 
+<a id="removegraphicsbyobjid"></a>
 ## RemoveGraphicsByObjID
 
 - 参数及类型：
@@ -373,6 +395,7 @@
     local result = Graphics:RemoveGraphicsByObjID(playerId, 11, GraphicsType.Progress)
 ```
 
+<a id="updategraphicstextbyid"></a>
 ## UpdateGraphicsTextById
 
 - 参数及类型：
@@ -430,6 +453,7 @@
         end
 ```
 
+<a id="updategraphicsprogressbyid"></a>
 ## UpdateGraphicsProgressById
 
 - 参数及类型：
@@ -482,6 +506,7 @@
         end
 ```
 
+<a id="creategraphicsarrowbyactortopos"></a>
 ## CreateGraphicsArrowByActorToPos
 
 - 参数及类型：
@@ -498,6 +523,7 @@
     local isSuccess = Graphics:CreateGraphicsArrowByActorToPos(playerId, Graphics:MakeGraphicsArrowToPos(x + 10, y, z, 1, [=[0xf44336]=], 1), {x = 0, y = 1, z = 0}, 20)
 ```
 
+<a id="creategraphicsarrowbyactortoactor"></a>
 ## CreateGraphicsArrowByActorToActor
 
 - 参数及类型：
@@ -514,6 +540,7 @@
     local isSuccess = Graphics:CreateGraphicsArrowByActorToActor(playerId, Graphics:MakeGraphicsArrowToActor(playerId, 1, [=[0xf44336]=], 1), {x = 0, y = 1, z = 0}, 20)
 ```
 
+<a id="creategraphicsarrowbypostopos"></a>
 ## CreateGraphicsArrowByPosToPos
 
 - 参数及类型：
@@ -529,6 +556,7 @@
         local isSuccess = Graphics:CreateGraphicsArrowByPosToPos({x = x, y = y + 3, z = z}, Graphics:MakeGraphicsArrowToPos(x + 10, y + 3, z, 1, [=[0xf44336]=], 1), worldId)
 ```
 
+<a id="creategraphicsarrowbypostoactor"></a>
 ## CreateGraphicsArrowByPosToActor
 
 - 参数及类型：
@@ -544,6 +572,7 @@
         local isSuccess = Graphics:CreateGraphicsArrowByPosToActor({x = x, y = y + 3, z = z}, Graphics:MakeGraphicsArrowToActor(playerId, 1, [=[0xf44336]=], 1), worldId)
 ```
 
+<a id="creategraphicslinebyactortopos"></a>
 ## CreateGraphicsLineByActorToPos
 
 - 参数及类型：
@@ -560,6 +589,7 @@
     local isSuccess = Graphics:CreateGraphicsLineByActorToPos(playerId, Graphics:MakeGraphicsLineToPos(x + 10, y, z, 1, [=[0xf44336]=], 1), {x = 0, y = 1, z = 0}, 20)
 ```
 
+<a id="creategraphicsnavpathbyactortopos"></a>
 ## CreateGraphicsNavPathByActorToPos
 
 - 参数及类型：
@@ -580,6 +610,7 @@
     local result = Graphics:CreateGraphicsNavPathByActorToPos(playerId, info, {x = 1, y = 0, z = 0}, 1)
 ```
 
+<a id="creategraphicslinebyactortoactor"></a>
 ## CreateGraphicsLineByActorToActor
 
 - 参数及类型：
@@ -596,6 +627,7 @@
     local isSuccess = Graphics:CreateGraphicsLineByActorToActor(playerId, Graphics:MakeGraphicsLineToActor(playerId, 1, [=[0xf44336]=], 1), {x = 0, y = 1, z = 0}, 500)
 ```
 
+<a id="creategraphicslinebypostopos"></a>
 ## CreateGraphicsLineByPosToPos
 
 - 参数及类型：
@@ -611,6 +643,7 @@
         local isSuccess = Graphics:CreateGraphicsLineByPosToPos({x = x, y = y + 3, z = z}, Graphics:MakeGraphicsLineToPos(x + 10, y + 3, z, 1, [=[0xf44336]=], 1), worldId)
 ```
 
+<a id="creategraphicslinebypostoactor"></a>
 ## CreateGraphicsLineByPosToActor
 
 - 参数及类型：
@@ -626,6 +659,7 @@
         local isSuccess = Graphics:CreateGraphicsLineByPosToActor({x = x + 3, y = y, z = z}, Graphics:MakeGraphicsLineToActor(playerId, 1, [=[0xf44336]=], 1), worldId)
 ```
 
+<a id="creategraphicssurfacebyactortopos"></a>
 ## CreateGraphicsSurfaceByActorToPos
 
 - 参数及类型：
@@ -642,6 +676,7 @@
     local isSuccess = Graphics:CreateGraphicsSurfaceByActorToPos(playerId, Graphics:MakeGraphicsSurfaceToPos(x + 10, y, z, 1, [=[0xf44336]=], 1), {x = 0, y = 1, z = 0}, 20)
 ```
 
+<a id="creategraphicssurfacebyactortoactor"></a>
 ## CreateGraphicsSurfaceByActorToActor
 
 - 参数及类型：
@@ -658,6 +693,7 @@
     local isSuccess = Graphics:CreateGraphicsSurfaceByActorToActor(playerId, Graphics:MakeGraphicsSurfaceToActor(playerId, 1, [=[0xf44336]=], 1), {x = -1, y = 0, z = 0}, 500)
 ```
 
+<a id="creategraphicssurfacebypostopos"></a>
 ## CreateGraphicsSurfaceByPosToPos
 
 - 参数及类型：
@@ -673,6 +709,7 @@
         local isSuccess = Graphics:CreateGraphicsSurfaceByPosToPos({x = x, y = y + 3, z = z}, Graphics:MakeGraphicsSurfaceToPos(x + 10, y + 3, z, 1, [=[0xf44336]=], 1), worldId)
 ```
 
+<a id="creategraphicssurfacebypostoactor"></a>
 ## CreateGraphicsSurfaceByPosToActor
 
 - 参数及类型：
@@ -688,6 +725,7 @@
         local isSuccess = Graphics:CreateGraphicsSurfaceByPosToActor({x = x, y = y + 3, z = z}, Graphics:MakeGraphicsSurfaceToActor(playerId, 1, [=[0xf44336]=], 1), worldId)
 ```
 
+<a id="replaceallgraphics"></a>
 ## ReplaceAllGraphics
 
 - 参数及类型：
@@ -730,6 +768,7 @@
         end
 ```
 
+<a id="creategraphicsimagebypos"></a>
 ## CreateGraphicsImageByPos
 
 - 参数及类型：
@@ -749,6 +788,7 @@
         local isSuccess = Graphics:CreateGraphicsImageByPos(x, y + 3, z, Graphics:MakeGraphicsImage([=[0_10004]=], 1, 100, 1), nil, nil, worldId)
 ```
 
+<a id="creategraphicsimagebyactor"></a>
 ## CreateGraphicsImageByActor
 
 - 参数及类型：
@@ -767,6 +807,7 @@
     local isSuccess = Graphics:CreateGraphicsImageByActor(playerId, Graphics:MakeGraphicsImage([=[0_10004]=], 1, 100, 1), {x = 0, y = 1, z = 0}, 200)
 ```
 
+<a id="getinnergraphicsoffset"></a>
 ## GetInnerGraphicsOffset
 
 - 参数及类型：
@@ -793,6 +834,7 @@
     end)
 ```
 
+<a id="createbrushbypos"></a>
 ## CreateBrushByPos
 
 - 参数及类型：
@@ -817,6 +859,7 @@
         local graphicsid = Graphics:CreateBrushByPos(pos, dim, 0xFF00ff, 0, itype, worldId)
 ```
 
+<a id="removegraphicsbygraphicsid"></a>
 ## RemoveGraphicsByGraphicsID
 
 - 参数及类型：

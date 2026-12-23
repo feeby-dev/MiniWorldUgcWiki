@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/introduction/componentapi.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/introduction/componentapi.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="组件函数"></a>
 # 组件函数
 
 **组件上的API函数名及描述如下:**
@@ -32,6 +34,7 @@
 | 24 | [AddCloudSeverEvent(...)](#AddCloudSeverEvent) | 添加云服消息监听(异步) |
 | 25 | [RemoveCloudSeverEvent(...)](#RemoveCloudSeverEvent) | 移除云服消息监听(异步) |
 
+<a id="getgameobject"></a>
 ## GetGameObject
 
 - 参数及类型：
@@ -52,12 +55,13 @@
         -- 可以使用 object 直接操作对象
         -- 例如：给对象打上标签
         object:AddTag("这是恐龙类型")
-        
+
     end
-    
+
     return Script
 ```
 
+<a id="getgameobjectid"></a>
 ## GetGameObjectId
 
 - 参数及类型：
@@ -75,12 +79,13 @@
         -- 该组件挂载的对象实例
         --ui 获取的是ui的工程id， 方块获取的是方块的类型id， 其他类型获取的是对象的实例id
         local id = self:GetGameObjectId()
-        
+
     end
-    
+
     return Script
 ```
 
+<a id="isvalid"></a>
 ## IsValid
 
 - 参数及类型：
@@ -95,7 +100,7 @@
 
     -- 组件启动时调用
     function Script:OnStart()
-        
+
         local isValid = self:IsValid()
 
         if isValid then
@@ -108,12 +113,13 @@
         if self.otherCmp and self.otherCmp:IsValid() then
             self.otherCmp:DoSomething()
         end
-        
+
     end
-    
+
     return Script
 ```
 
+<a id="addcomponent"></a>
 ## AddComponent
 
 - 参数及类型：
@@ -129,7 +135,7 @@
     -- 组件启动时调用
     function Script:OnStart()
 
-        -- 获取组件 
+        -- 获取组件
         local cmp = self:AddComponent("组件id")
 
         if cmp then
@@ -139,10 +145,11 @@
             print("组件添加失败")
         end
     end
-    
+
     return Script
 ```
 
+<a id="removecomponent"></a>
 ## RemoveComponent
 
 - 参数及类型：
@@ -158,14 +165,15 @@
     -- 组件启动时调用
     function Script:OnStart()
 
-        -- 删除组件 
+        -- 删除组件
         self:RemoveComponent("组件id")
 
     end
-    
+
     return Script
 ```
 
+<a id="getcomponent"></a>
 ## GetComponent
 
 - 参数及类型：
@@ -181,7 +189,7 @@
     -- 组件启动时调用
     function Script:OnStart()
 
-        -- 添加组件 
+        -- 添加组件
         local cmp = self:GetComponent("组件id")
 
         if cmp then
@@ -191,10 +199,11 @@
             print("获取组件失败")
         end
     end
-    
+
     return Script
 ```
 
+<a id="pushcustomevent"></a>
 ## PushCustomEvent
 
 - 参数及类型：
@@ -217,10 +226,11 @@
         -- 自定义消息id 使用触发器的广播id 则触发器也能收到消息,
         -- 参数类型需要跟触发器广播的定义对应上
     end
-    
+
     return Script
 ```
 
+<a id="pushcustomeventsync"></a>
 ## PushCustomEventSync
 
 - 参数及类型：
@@ -239,14 +249,15 @@
 
         -- 发送自定义消息 id为 消息id, 3个参数："消息参数1", 100, true
         self:PushCustomEventSync("消息id", "消息参数1", 100, true)
-        
-        -- 自定义消息id 使用触发器的广播id 则触发器也能收到消息， 
+
+        -- 自定义消息id 使用触发器的广播id 则触发器也能收到消息，
         --参数类型需要跟触发器广播的定义对应上
     end
-    
+
     return Script
 ```
 
+<a id="addcustomevent"></a>
 ## AddCustomEvent
 
 - 参数及类型：
@@ -271,19 +282,19 @@
         self:AddCustomEvent("消息id", function(cmp,eventId, param1, param2, param3)
             print("收到自定义消息", eventId, param1, param2, param3)
         end)
-        
+
     end
 
-    
     function Script:OnCustomEvent(eventId, param1, param2, param3)
         -- 假如广播发了3个参数， 1，2，3
         -- 则param1, param2, param3 的值分别为 1, 2, 3
         print("收到自定义消息", eventId, param1, param2, param3)
     end
-    
+
     return Script
 ```
 
+<a id="removecustomevent"></a>
 ## RemoveCustomEvent
 
 - 参数及类型：
@@ -300,12 +311,13 @@
     function Script:OnStart()
 
         -- 删除组件中监听的自定义消息（删除该组件全部 "消息id" 的监听）
-        self:RemoveCustomEvent("消息id") 
+        self:RemoveCustomEvent("消息id")
     end
-    
+
     return Script
 ```
 
+<a id="addtriggerevent"></a>
 ## AddTriggerEvent
 
 - 参数及类型：
@@ -327,7 +339,7 @@
         self:AddTriggerEvent(TriggerEvent.PlayerClickBlock, self.OnPlayerClickBlock)
 
         --监听玩家进入区域事件
-        -- self:AddTriggerEvent(TriggerEvent.PlayerAreaIn, self.OnPlayerAreaIn,4297367315) 
+        -- self:AddTriggerEvent(TriggerEvent.PlayerAreaIn, self.OnPlayerAreaIn,4297367315)
         --监听玩家点击界面id事件
 	    -- self:AddTriggerEvent(TriggerEvent.UIButtonClick, self.OnBtnClick, "7589854082086094858-57016_1") --仅UI组件可用
 
@@ -340,10 +352,11 @@
         -- event.z 事件中的z坐标
         print("玩家点击方块")
     end
-    
+
     return Script
 ```
 
+<a id="removetriggerevent"></a>
 ## RemoveTriggerEvent
 
 - 参数及类型：
@@ -359,12 +372,13 @@
     -- 组件启动时调用
     function Script:OnStart()
         -- 删除组件中监听点击方块事件
-        self:RemoveTriggerEvent(TriggerEvent.PlayerClickBlock) 
+        self:RemoveTriggerEvent(TriggerEvent.PlayerClickBlock)
     end
-    
+
     return Script
 ```
 
+<a id="pushevent"></a>
 ## PushEvent
 
 - 参数及类型：
@@ -384,10 +398,11 @@
         -- 发送自定义消息 id为 自定义事件类型, 3个参数："参数1", 100, true
         self:PushEvent("自定义事件类型1", "参数1", 100, true)
     end
-    
+
     return Script
 ```
 
+<a id="pusheventsync"></a>
 ## PushEventSync
 
 - 参数及类型：
@@ -407,10 +422,11 @@
         -- 发送自定义消息 id为 自定义事件类型, 3个参数："参数1", 100, true
         self:PushEventSync("自定义事件类型1", "参数1", 100, true)
     end
-    
+
     return Script
 ```
 
+<a id="addevent"></a>
 ## AddEvent
 
 - 参数及类型：
@@ -435,24 +451,25 @@
 
         -- 监听对象自定义事件
         self:AddEvent("自定义事件类型1", self.OnEvent)
-        
+
         --添加监听事件并且只按Q触发事件
         -- self:AddEvent(ObjectEvent.PlayerInputKeyDown, self.OnInputKey, nil, KeyCode.Q)
         --添加监听血量变化事件
         -- self:AddEvent(ObjectEvent.ObjectChangeAttr, self.OnChangeAttr, nil, RoleAttr.CurHp)
     end
-    
+
     function Script:OnObjectBeHurt(event)
         print("此对象（玩家/生物）受到伤害")
     end
 
-    function Script:OnEvent(event)    
+    function Script:OnEvent(event)
         print("收到自定义事件")
     end
-    
+
     return Script
 ```
 
+<a id="removeevent"></a>
 ## RemoveEvent
 
 - 参数及类型：
@@ -467,13 +484,14 @@
 
     function Script:OnStart()
 
-        self:RemoveEvent(ObjectEvent.ObjectBeHurt) 
+        self:RemoveEvent(ObjectEvent.ObjectBeHurt)
 
     end
-    
+
     return Script
 ```
 
+<a id="dotaskintime"></a>
 ## DoTaskInTime
 
 - 参数及类型：
@@ -497,7 +515,7 @@
         --task:Resume()   -- 恢复定时器
         --task:Cancel()   -- 取消定时器
     end
-    
+
     function Script:OnTime()
         print("10秒后执行")
     end
@@ -505,6 +523,7 @@
     return Script
 ```
 
+<a id="doperiodictask"></a>
 ## DoPeriodicTask
 
 - 参数及类型：
@@ -530,7 +549,7 @@
         --task:Resume()   -- 恢复定时器
         --task:Cancel()   -- 取消定时器
     end
-    
+
     function Script:OnTask()
         print("10秒执行一次")
     end
@@ -538,6 +557,7 @@
     return Script
 ```
 
+<a id="clearalltask"></a>
 ## ClearAllTask
 
 - 参数及类型：
@@ -557,10 +577,11 @@
         self:ClearAllTask()
 
     end
-    
+
     return Script
 ```
 
+<a id="seteventisenable"></a>
 ## SetEventIsEnable
 
 - 参数及类型：
@@ -575,7 +596,7 @@
     local Script = {}
 
     -- 组件启动时调用
-    function Script:OnStart()   
+    function Script:OnStart()
 
         self:AddTriggerEvent(TriggerEvent.PlayerClickBlock, self.OnPlayerClickBlock)
 
@@ -587,11 +608,11 @@
     function Script:OnPlayerClickBlock(event)
         print("玩家点击方块")
     end
-    
-    
+
     return Script
 ```
 
+<a id="threadwork"></a>
 ## ThreadWork
 
 - 参数及类型：
@@ -605,7 +626,7 @@
     local Script = {}
 
     -- 组件启动时调用
-    function Script:OnStart()   
+    function Script:OnStart()
 
         -- 启动线程
         self:ThreadWork(function()
@@ -613,10 +634,11 @@
 
         end)
     end
-    
+
     return Script
 ```
 
+<a id="threadwait"></a>
 ## ThreadWait
 
 - 参数及类型：
@@ -630,14 +652,15 @@
     local Script = {}
 
     -- 组件启动时调用
-    function Script:OnStart()   
+    function Script:OnStart()
         -- 等待1秒
         self:ThreadWait(1)
     end
-    
+
     return Script
 ```
 
+<a id="pushcloudservermsg"></a>
 ## PushCloudServerMsg
 
 - 参数及类型：
@@ -657,10 +680,11 @@
         -- 发送自定义消息 id为 自定义事件类型, 3个参数："参数1", 100, true
         self:PushCloudServerMsg("消息类型", "参数1", 100, true)
     end
-    
+
     return Script
 ```
 
+<a id="addcloudseverevent"></a>
 ## AddCloudSeverEvent
 
 - 参数及类型：
@@ -685,13 +709,14 @@ end
 
 function Script:OnCloudMsgEvent(event)
     --输出到调试窗口日志
-    local customEventParams = event.CustomEventParams or {} 
+    local customEventParams = event.CustomEventParams or {}
     print("收到云服广播 ", customEventParams[1],customEventParams[2])
 end
 
 return Script
 ```
 
+<a id="removecloudseverevent"></a>
 ## RemoveCloudSeverEvent
 
 - 参数及类型：
@@ -708,8 +733,8 @@ return Script
     function Script:OnStart()
 
         -- 删除组件中监听的自定义消息（删除该组件全部 "消息id" 的监听）
-        self:RemoveCloudSeverEvent("消息id") 
+        self:RemoveCloudSeverEvent("消息id")
     end
-    
+
     return Script
 ```

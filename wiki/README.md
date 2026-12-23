@@ -1,17 +1,17 @@
 # 迷你世界 UGC3.0 脚本 Wiki 离线汇总
 
-官方开发者文档 <https://dev-wiki.mini1.cn/ugc-wiki/> 的完整离线副本与索引，抓取于 **2026-11-04**。
+官方开发者文档 <https://dev-wiki.mini1.cn/ugc-wiki/> 的离线副本与索引，抓取于 **2026-12-23**。
 
 ## 内容
 
 | 文件 | 说明 |
 |---|---|
-| [ApiIndex.md](ApiIndex.md) | 全部 795 个函数的速查表：模块、说明、参数、返回值，链接到详细页 |
-| [EventIndex.md](EventIndex.md) | 全部 243 个事件：事件名、描述、传参 |
-| [pages/](pages/) | 官方全部 83 个页面转成的 Markdown，目录结构与官网 URL 一致，站内链接已改成本地相对链接 |
-| [wiki_index.json](wiki_index.json) | 机器可读的索引：页面列表、每个函数的参数/返回值/说明/示例代码、每个事件的传参，方便脚本检索 |
+| [ApiIndex.md](ApiIndex.md) | 793 个函数、34 个对象组件、243 个组件属性、22 组组件枚举 |
+| [EventIndex.md](EventIndex.md) | 245 个事件 |
+| [pages/](pages/) | 官网清单内全部 70 页的 Markdown 副本 |
+| [wiki_index.json](wiki_index.json) | 机器可读索引，含可见性、组件来源、参数、返回值、属性、枚举与事件 |
 
-每个页面开头都注明了官网原地址。官网是 VitePress 静态站，抓取时以站点内置的页面清单为准，83 个页面全部取到，无遗漏。
+可见性按官网抓取时的导航和正文链接判断。🔒 隐藏表示未发现公开入口，调用前请自行验证；非侧栏页面若能从公开页面链接进入，会注明入口类型。所有接口的实际运行行为仍以引擎为准。
 
 ## 官方目录（按官网侧栏顺序）
 
@@ -59,6 +59,15 @@
 - [显示板模块管理接口 DisplayBoard](pages/apis/displayboard.md)
 - [全局函数](pages/introduction/globalfunc.md)
 
+### 对象组件函数库
+
+- [方块类型对象组件](pages/cmpapis/block.md)
+- [实体对象组件](pages/cmpapis/entity.md)
+- [世界对象组件](pages/cmpapis/world.md)
+- [星球组件](pages/cmpapis/planet.md)
+- [生物对象组件](pages/cmpapis/mob.md)
+- [玩家对象组件](pages/cmpapis/player.md)
+
 ### 枚举
 
 - [枚举库](pages/apis/global.md)
@@ -96,21 +105,32 @@
 
 - [更新日志](pages/apis/update.md)
 
-## 未列入官方侧栏的页面
+## 顶部导航可达的非侧栏页面（1 页）
 
-以下 39 个页面在站点里存在、可以直接访问，但侧栏没有入口，多数是组件接口与数据表。
+- [迷你世界API接口](pages/apis/API.md)
 
-**组件接口**：[区域组件接口 Area](pages/cmpapis/area.md)、[背包组件接口 BackpackComponent](pages/cmpapis/backpackcomponent.md)、[基础状态组件接口 BaseState](pages/cmpapis/basestate.md)、[Chest组件接口 Chest](pages/cmpapis/chest.md)、[城市生成组件接口 CityGen](pages/cmpapis/citygen.md)、[特效组件接口 Effect](pages/cmpapis/effect.md)、[模型组件接口 Model](pages/cmpapis/model.md)、[移动组件接口 Move](pages/cmpapis/move.md)、[氧气组件接口 Oxygen](pages/cmpapis/oxygen.md)、[星球基础环境组件接口 PlanetBaseEnvSetting](pages/cmpapis/planetbaseenvsetting.md)、[星球环境组件接口 PlanetEnvironmentSetting](pages/cmpapis/planetenvironmentsetting.md)、[星球规则组件接口 PlanetRule](pages/cmpapis/planetrule.md)、[星球声音组件接口 PlanetSoundSetting](pages/cmpapis/planetsoundsetting.md)、[骑乘组件接口 Ride](pages/cmpapis/ride.md)、[音效组件接口 Sound](pages/cmpapis/sound.md)、[召唤生物方块组件接口 SummonMobBlock](pages/cmpapis/summonmobblock.md)、[标签组件接口 Tag](pages/cmpapis/tag.md)、[变换组件接口 Transform](pages/cmpapis/transform.md)、[显示板组件接口 UIBillboard](pages/cmpapis/uibillboard.md)
+## 正文链接可达的非侧栏页面（1 页）
 
-**数据表**：[UI动效表数据](pages/data_files/DevUIAnimation.md)、[动作表数据](pages/data_files/DevUIResource.md)、[声音表数据](pages/data_files/Sound.md)、[方块表数据](pages/data_files/blockdef.md)、[状态Buff表数据](pages/data_files/buffdef.md)、[组件总表 —— 迷你世界](pages/data_files/componentwiki.md)、[道具表数据](pages/data_files/itemdef.md)、[生物表数据](pages/data_files/monster.md)、[粒子特效表数据](pages/data_files/particles.md)、[动作表数据](pages/data_files/triggeract.md)
+- [云服模块管理接口 CloudSever](pages/apis/cloudsever.md)（入口：[迷你世界API接口](pages/apis/API.md)）
 
-**函数库**：[迷你世界API接口](pages/apis/API.md)、[云服模块管理接口 CloudSever](pages/apis/cloudsever.md)、[no name管理接口 Listen](pages/apis/listen.md)、[Planet管理接口 Planet](pages/apis/planet.md)
+## 🔒 隐藏页面（18 页）
 
-**示例**：[实体组件脚本](pages/examples/block.md)、[状态组件脚本](pages/examples/effect.md)、[方块组件脚本](pages/examples/entity.md)、[角色组件脚本](pages/examples/role.md)
-
-**组件介绍**：[迷你世界UGC3.0脚本Wiki](pages/introduction/Scriptmethod.md)
-
-**快速入门**：[组件介绍](pages/quickin/ComponentInstruction.md)
-
-**官网上内容为空的页面**：`pages/introduction/Scriptmethod.md`（官方页面本身没有正文，不是抓取遗漏）
+- [no name管理接口 Listen](pages/apis/listen.md)
+- [Planet管理接口 Planet](pages/apis/planet.md)
+- [UI动效表数据](pages/data_files/DevUIAnimation.md)
+- [动作表数据](pages/data_files/DevUIResource.md)
+- [声音表数据](pages/data_files/Sound.md)
+- [方块表数据](pages/data_files/blockdef.md)
+- [状态Buff表数据](pages/data_files/buffdef.md)
+- [组件总表 —— 迷你世界](pages/data_files/componentwiki.md)
+- [道具表数据](pages/data_files/itemdef.md)
+- [生物表数据](pages/data_files/monster.md)
+- [粒子特效表数据](pages/data_files/particles.md)
+- [动作表数据](pages/data_files/triggeract.md)
+- [实体组件脚本](pages/examples/block.md)
+- [状态组件脚本](pages/examples/effect.md)
+- [方块组件脚本](pages/examples/entity.md)
+- [角色组件脚本](pages/examples/role.md)
+- [迷你世界UGC3.0脚本Wiki](pages/introduction/Scriptmethod.md)
+- [组件介绍](pages/quickin/ComponentInstruction.md)
 

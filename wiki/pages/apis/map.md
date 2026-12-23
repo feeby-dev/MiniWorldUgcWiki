@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/map.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/map.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="一维表变量数据管理接口-map"></a>
 # 一维表变量数据管理接口 `Map`
 
 **具体函数名及描述如下:**
@@ -23,6 +25,7 @@
 | 15 | [IncreasesRankValueAndCallback(...)](#increasesrankvalueandcallback) | 回调增加排行榜分数 |
 | 16 | [GetRangeIndexsAndCallback(...)](#getrangeindexsandcallback) | 回调获取排行榜名次区间 |
 
+<a id="setvalueandcallback"></a>
 ## SetValueAndCallBack
 
 - 参数及类型：
@@ -124,6 +127,7 @@
     print("result", result3 and "调用成功" or "调用失败")
 ```
 
+<a id="setvalueandblock"></a>
 ## SetValueAndBlock
 
 - 参数及类型：
@@ -182,6 +186,7 @@
     end
 ```
 
+<a id="removevalueandcallback"></a>
 ## RemoveValueAndCallBack
 
 - 参数及类型：
@@ -262,6 +267,7 @@
     local result3 = Data.Map:RemoveValueAndCallBack(UserKV, uin, "UserKV_Key1", UserKVCallback)
 ```
 
+<a id="removevalueandblock"></a>
 ## RemoveValueAndBlock
 
 - 参数及类型：
@@ -311,6 +317,7 @@
     end
 ```
 
+<a id="updatevalueandcallback"></a>
 ## UpdateValueAndCallback
 
 - 参数及类型：
@@ -371,6 +378,7 @@
     end
 ```
 
+<a id="getvalueandcallback"></a>
 ## GetValueAndCallBack
 
 - 参数及类型：
@@ -467,6 +475,7 @@
     local result3 = Data.Map:GetValueAndCallBack(UserKV, uin, "UserKV_Key1", UserKVCallback)
 ```
 
+<a id="getvalueandblock"></a>
 ## GetValueAndBlock
 
 - 参数及类型：
@@ -544,6 +553,7 @@
     end
 ```
 
+<a id="getindexvalueandcallback"></a>
 ## GetIndexValueAndCallback
 
 - 参数及类型：
@@ -585,6 +595,7 @@
     end
 ```
 
+<a id="getindexvalueandblock"></a>
 ## GetIndexValueAndBlock
 
 - 参数及类型：
@@ -615,6 +626,7 @@
     end
 ```
 
+<a id="getnumvaluesandcallback"></a>
 ## GetNumValuesAndCallback
 
 - 参数及类型：
@@ -656,6 +668,7 @@
     local result = Data.Map:GetNumValuesAndCallback(GlobalRank, nil, 20, false, GlobalRankCallback)
 ```
 
+<a id="getrangevaluesandcallback"></a>
 ## GetRangeValuesAndCallback
 
 - 参数及类型：
@@ -699,6 +712,7 @@
     local result = Data.Map:GetRangeValuesAndCallback(GlobalRank, nil, 1, 1000, true, 50, GlobalRankCallback)
 ```
 
+<a id="setrankvalueandblock"></a>
 ## SetRankValueAndBlock
 
 - 参数及类型：
@@ -740,6 +754,7 @@
     end
 ```
 
+<a id="cleardata"></a>
 ## ClearData
 
 - 参数及类型：
@@ -782,6 +797,7 @@
     end
 ```
 
+<a id="increasesrankvalueandblock"></a>
 ## IncreasesRankValueAndBlock
 
 - 参数及类型：
@@ -825,6 +841,7 @@
     end
 ```
 
+<a id="increasesrankvalueandcallback"></a>
 ## IncreasesRankValueAndCallback
 
 - 参数及类型：
@@ -877,6 +894,7 @@
     print("result", result and "调用成功" or "调用失败")
 ```
 
+<a id="getrangeindexsandcallback"></a>
 ## GetRangeIndexsAndCallback
 
 - 参数及类型：

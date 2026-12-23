@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/introduction/obj.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/introduction/obj.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="对象介绍"></a>
 # 对象介绍
 
 > **概述**
@@ -11,6 +13,7 @@
 > - ui对象：每个ui工程只有一个实例，每个玩家没有独立实例界面，组件上需要根据玩家去操作
 > - 道具目前不支持挂组件，只能使用各种自定义效果
 
+<a id="对象的api函数-注意-不是所有对象类型都有全部接口"></a>
 ## 对象的API函数（注意：不是所有对象类型都有全部接口）
 
 | 序号 | 函数名 | 函数描述 |
@@ -23,6 +26,7 @@
 | 6 | [GetComponent(...)](#getcomponent) | 获取对象上的指定组件 |
 | 7 | [Destroy(...)](#destroy) | 销毁对象 |
 
+<a id="getid"></a>
 ## GetId
 
 - 参数及类型：
@@ -45,10 +49,11 @@
             print("id", id)
         end
     end
-    
+
     return Script
 ```
 
+<a id="getobjtype"></a>
 ## GetObjType
 
 - 参数及类型：
@@ -70,12 +75,13 @@
             local objType = object:GetObjType()
             print("objType", objType)
         end
-        
+
     end
-    
+
     return Script
 ```
 
+<a id="isvalid"></a>
 ## IsValid
 
 - 参数及类型：
@@ -98,12 +104,13 @@
         if object and object:IsValid() then
             -- do something
         end
-        
+
     end
-    
+
     return Script
 ```
 
+<a id="addcomponent"></a>
 ## AddComponent
 
 - 参数及类型：
@@ -131,10 +138,11 @@
             end
         end
     end
-    
+
     return Script
 ```
 
+<a id="removecomponent"></a>
 ## RemoveComponent
 
 - 参数及类型：
@@ -158,10 +166,11 @@
             object:RemoveComponent("组件id")
         end
     end
-    
+
     return Script
 ```
 
+<a id="getcomponent"></a>
 ## GetComponent
 
 - 参数及类型：
@@ -188,10 +197,11 @@
             end
         end
     end
-    
+
     return Script
 ```
 
+<a id="destroy-注意-世界-ui-方块这3种对象类型没有这个接口"></a>
 ## Destroy (注意：世界/ui/方块这3种对象类型没有这个接口)
 
 - 参数及类型：
@@ -219,6 +229,6 @@
             object:Destroy()
         end
     end
-    
+
     return Script
 ```

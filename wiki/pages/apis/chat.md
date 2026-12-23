@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/chat.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/chat.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="消息模块管理接口-chat"></a>
 # 消息模块管理接口 `Chat`
 
 **具体函数名及描述如下:**
@@ -8,6 +10,7 @@
 |---|---|---|
 | 1 | [SendSystemMsg(...)](#sendsystemmsg) | 发送系统消息 |
 
+<a id="sendsystemmsg"></a>
 ## SendSystemMsg
 
 - 参数及类型：

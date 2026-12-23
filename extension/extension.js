@@ -86,6 +86,13 @@ async function configureLuaLs(context, force) {
 function findHeadingLine(file, item) {
     const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
     const anchor = (item.anchor || "").toLowerCase();
+    // 新版页面中多个组件可能有同名方法，使用保留的 VitePress 锚点精确定位。
+    for (let i = 0; i < lines.length; i++) {
+        const match = /^<a id="([^"]+)"><\/a>$/.exec(lines[i]);
+        if (match && match[1].toLowerCase() === anchor) {
+            return i + 1;
+        }
+    }
     const name = item.label.split(/[:.]/).pop();
     for (let i = 0; i < lines.length; i++) {
         const m = /^#{1,6}\s+(.*)$/.exec(lines[i]);
@@ -129,28 +136,37 @@ async function openDoc(context, relPath, item) {
 // ---------------------------------------------------------------- 搜索与插入
 
 function toPickItem(item) {
-    const icon = item.kind === "event" ? "$(symbol-event)" : "$(symbol-method)";
+    const icons = { event: "$(symbol-event)", function: "$(symbol-method)", property: "$(symbol-property)", enum: "$(symbol-enum-member)" };
+    const icon = item.visibility === "hidden" ? "$(lock)" : icons[item.kind] || "$(symbol-method)";
+    const visibility = { hidden: "隐藏接口，调用需验证", linked: "非侧栏 · 正文链接可达", navigation: "非侧栏 · 顶部导航可达", unknown: "官网入口状态未核实" };
+    const description = [visibility[item.visibility], item.editorHidden ? "编辑器面板隐藏，使用需验证" : "", item.desc].filter(Boolean).join(" · ");
+    const buttons = [];
+    if (item.insertable !== false) {
+        buttons.push({ iconPath: new vscode.ThemeIcon("insert"), tooltip: "插入到光标处" });
+    }
+    buttons.push({ iconPath: new vscode.ThemeIcon("link-external"), tooltip: "在浏览器中打开官方文档" });
     return {
         label: `${icon} ${item.label}`,
-        description: item.desc || "",
+        description,
         detail: item.params && item.params.length ? item.params.join("，") : undefined,
         item: item,
-        buttons: [
-            { iconPath: new vscode.ThemeIcon("insert"), tooltip: "插入到光标处" },
-            { iconPath: new vscode.ThemeIcon("link-external"), tooltip: "在浏览器中打开官方文档" },
-        ],
+        buttons,
     };
 }
 
 
 function insertCall(item) {
+    if (item.insertable === false) {
+        vscode.window.showWarningMessage("此枚举在组件源码的局部作用域，仅供查阅。");
+        return;
+    }
     const editor = vscode.window.activeTextEditor;
     if (!editor) {
         vscode.window.showWarningMessage("没有可插入的编辑器");
         return;
     }
     let snippet;
-    if (item.kind === "event") {
+    if (item.kind !== "function") {
         snippet = item.insert;
     } else {
         const args = (item.paramNames || []).map((p, i) => "${" + (i + 1) + ":" + p + "}").join(", ");

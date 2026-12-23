@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/world.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/world.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="世界模块管理接口-world"></a>
 # 世界模块管理接口 `World`
 
 **具体函数名及描述如下:**
@@ -80,6 +82,7 @@
 | 72 | [GetGameMode(...)](#getgamemode) | 获取游戏模式 |
 | 73 | [SetLightByPos(...)](#setlightbypos) | 设置方块光照 |
 
+<a id="stopparticleonpos"></a>
 ## StopParticleOnPos
 
 - 参数及类型：
@@ -101,6 +104,7 @@
     local result = World:StopParticleOnPos(pos.x +createoffset.x, pos.y +createoffset.y,pos.z +createoffset.z, 1001, worldId)
 ```
 
+<a id="setparticletransform"></a>
 ## SetParticleTransform
 
 - 参数及类型：
@@ -116,7 +120,7 @@
 - 具体使用案例如下：
 
 ```lua
-    -- 设置效果缩放2倍 
+    -- 设置效果缩放2倍
 
     local pos = {x = x, y = y, z = z} -- 创建的位置
 
@@ -125,6 +129,7 @@
     local result = World:SetParticleTransform({x=pos.x +createoffset.x, y=pos.y +createoffset.y,z=pos.z +createoffset.z}, 1001, {x= 0,y= 0,z=0}, nil, {x = 2, y = 2, z = 2}, worldId)
 ```
 
+<a id="playparticle"></a>
 ## PlayParticle
 
 - 参数及类型：
@@ -146,6 +151,7 @@
     local result = World:PlayParticle({x = x, y = y, z = z}, 1001, 2, offset, nil, nil, worldId)
 ```
 
+<a id="getlightbypos"></a>
 ## GetLightByPos
 
 - 参数及类型：
@@ -164,6 +170,7 @@
     print("获取光照强度 ", light)
 ```
 
+<a id="spawncreature"></a>
 ## SpawnCreature
 
 - 参数及类型：
@@ -183,6 +190,7 @@
         local creatures = World:SpawnCreature(x + 5, y + 1, z, 3400, 1, true, worldId)
 ```
 
+<a id="despawnactor"></a>
 ## DespawnActor
 
 - 参数及类型：
@@ -196,6 +204,7 @@
         local result = World:DespawnActor(creatureId)
 ```
 
+<a id="getplayertotal"></a>
 ## GetPlayerTotal
 
 - 参数及类型：
@@ -209,6 +218,7 @@
     local total = World:GetPlayerTotal()
 ```
 
+<a id="getallplayers"></a>
 ## GetAllPlayers
 
 - 参数及类型：
@@ -222,6 +232,7 @@
     local players = World:GetAllPlayers()
 ```
 
+<a id="getspawnpoint"></a>
 ## GetSpawnPoint
 
 - 参数及类型：
@@ -239,6 +250,7 @@
     local x, y, z = World:GetSpawnPoint(worldId)
 ```
 
+<a id="findcanspawnmobposlist"></a>
 ## FindCanSpawnMobPosList
 
 - 参数及类型：
@@ -267,6 +279,7 @@
     end
 ```
 
+<a id="findnearestplayerbypos"></a>
 ## FindNearestPlayerByPos
 
 - 参数及类型：
@@ -283,6 +296,7 @@
     local nearestPlayerId = World:FindNearestPlayerByPos(x, y, z, worldId)
 ```
 
+<a id="playsoundeffectonpos"></a>
 ## PlaySoundEffectOnPos
 
 - 参数及类型：
@@ -301,6 +315,7 @@
     local result = World:PlaySoundEffectOnPos({x = x, y = y, z = z}, 10946, 100, 1, false, worldId)
 ```
 
+<a id="stopsoundeffectonpos"></a>
 ## StopSoundEffectOnPos
 
 - 参数及类型：
@@ -316,6 +331,7 @@
     local result = World:StopSoundEffectOnPos({x = x, y = y, z = z}, 10946, worldId)
 ```
 
+<a id="pausesoundeffectonpos"></a>
 ## PauseSoundEffectOnPos
 
 - 参数及类型：
@@ -332,6 +348,7 @@
     local result = World:PauseSoundEffectOnPos({x = x, y = y, z = z}, 10946, true, worldId)
 ```
 
+<a id="isdaytime"></a>
 ## IsDaytime
 
 - 参数及类型： 无
@@ -344,6 +361,7 @@
     local isDaytime = World:IsDaytime()
 ```
 
+<a id="sethours"></a>
 ## SetHours
 
 - 参数及类型：
@@ -357,6 +375,7 @@
     local result = World:SetHours(2)
 ```
 
+<a id="gethours"></a>
 ## GetHours
 
 - 参数及类型： 无
@@ -369,6 +388,7 @@
     local hours = World:GetHours()
 ```
 
+<a id="getday"></a>
 ## GetDay
 
 - 参数及类型： 无
@@ -381,6 +401,7 @@
     local day = World:GetDay()
 ```
 
+<a id="setgravity"></a>
 ## SetGravity
 
 - 参数及类型：
@@ -394,6 +415,7 @@
     local result = World:SetGravity(12, worldId)
 ```
 
+<a id="addgravity"></a>
 ## AddGravity
 
 - 参数及类型：
@@ -407,6 +429,7 @@
         local result = World:AddGravity(1, worldId)
 ```
 
+<a id="getgravity"></a>
 ## GetGravity
 
 - 参数及类型：
@@ -420,6 +443,7 @@
     local gravity = World:GetGravity(worldId)
 ```
 
+<a id="ischunkloaded"></a>
 ## IsChunkLoaded
 
 - 参数及类型：
@@ -437,6 +461,7 @@
     local result = World:IsChunkLoaded(x, z, worldId)
 ```
 
+<a id="canmobspawnonposxz"></a>
 ## CanMobSpawnOnPosXZ
 
 - 参数及类型：
@@ -459,6 +484,7 @@
     end
 ```
 
+<a id="gethostworldid"></a>
 ## GetHostWorldId
 
 - 参数及类型： 无
@@ -473,6 +499,7 @@
     print("获取主机世界id ", worldId)
 ```
 
+<a id="spawnprojectile"></a>
 ## SpawnProjectile
 
 - 参数及类型：
@@ -497,6 +524,7 @@
         local projectile = World:SpawnProjectile((playerId or Player:GetHostUin()), 12051, x, y, z, x + 20, y + 5, z, 10, worldId)
 ```
 
+<a id="spawnprojectilebydir"></a>
 ## SpawnProjectileByDir
 
 - 参数及类型：
@@ -515,6 +543,7 @@
         local projectileByDir = World:SpawnProjectileByDir((playerId or Player:GetHostUin()), 12051, x, y, z, 20, 5, 20, 10, worldId)
 ```
 
+<a id="getbiometype"></a>
 ## GetBiomeType
 
 - 参数及类型：
@@ -541,6 +570,7 @@
     end
 ```
 
+<a id="getbiomegroup"></a>
 ## GetBiomeGroup
 
 - 参数及类型：
@@ -555,6 +585,7 @@
     local group = World:GetBiomeGroup(x, z, WorldId)
 ```
 
+<a id="findecosystem"></a>
 ## FindEcosystem
 
 - 参数及类型：
@@ -568,15 +599,20 @@
 - 具体使用案例如下：
 
 ```lua
-    local x,y,z = World:FindEcosystem(centerX, centerY, centerZ, BiomeType.GrassLand, 50, worldId)
+    local biomeType =  World:GetBiomeType(centerX, centerZ, worldId)  -- 获取地形
 
-    if x and y and z then
+    -- biomeType =  BiomeType.GrassLand
 
-        print("找到草原", x, y, z)
+    local x,y,z = World:FindEcosystem(centerX, centerY, centerZ, biomeType , 50, worldId)
+
+    if x and z then
+
+        print("找到地形 ", x, z)
 
     end
 ```
 
+<a id="pixelmapaddmarker"></a>
 ## PixelMapAddMarker
 
 - 参数及类型：
@@ -620,7 +656,7 @@
 
         -- zoomMax = 100,  --最大scale倍率
 
-        -- isTrace = false,  --是否追踪 
+        -- isTrace = false,  --是否追踪
 
         -- isRadarTrace = false,  --雷达上是否追踪
 
@@ -637,6 +673,7 @@
     local result = World:PixelMapAddMarker(targetPlayerId, "markId_123", params, worldId)
 ```
 
+<a id="pixelmaprefreshmarker"></a>
 ## PixelMapRefreshMarker
 
 - 参数及类型：
@@ -678,11 +715,11 @@
 
         -- zoomMax = 100, 最大scale倍率
 
-        -- isTrace = false, 是否追踪 
+        -- isTrace = false, 是否追踪
 
         -- isRadarTrace = false, 雷达上是否追踪
 
-        -- appearInBlockFog = true, 
+        -- appearInBlockFog = true,
 
         -- isCanUI = false, 是否能点击
 
@@ -695,6 +732,7 @@
     local result = World:PixelMapRefreshMarker(targetPlayerId, "markId_123", params, worldId)
 ```
 
+<a id="pixelmapdelmarker"></a>
 ## PixelMapDelMarker
 
 - 参数及类型：
@@ -714,6 +752,7 @@
     local result = World:PixelMapDelMarker(targetPlayerId, "markId_123", worldId)
 ```
 
+<a id="pixelmapaddtexture"></a>
 ## PixelMapAddTexture
 
 - 参数及类型：
@@ -778,6 +817,7 @@
     local result = World:PixelMapAddTexture(targetPlayerId, "textureId_1", params, worldId)
 ```
 
+<a id="pixelmaprefreshtexture"></a>
 ## PixelMapRefreshTexture
 
 - 参数及类型：
@@ -840,6 +880,7 @@
     local result = World:PixelMapRefreshTexture(targetPlayerId, "textureId_1", params, worldId)
 ```
 
+<a id="pixelmapdeltexture"></a>
 ## PixelMapDelTexture
 
 - 参数及类型：
@@ -859,6 +900,7 @@
     local result = World:PixelMapDelTexture(targetPlayerId, "textureId_1", worldId)
 ```
 
+<a id="setskyboxcoloranim"></a>
 ## SetSkyBoxColorAnim
 
 - 参数及类型：
@@ -881,6 +923,7 @@
     local result = World:SetSkyBoxColorAnim(targetPlayerId, SkyboxColor.Moon, [=[0xffe082]=], Easing.Linear, 1, worldId)
 ```
 
+<a id="settimevanishingspeed"></a>
 ## SetTimeVanishingSpeed
 
 - 参数及类型：
@@ -894,6 +937,7 @@
     local result = World:SetTimeVanishingSpeed(20)
 ```
 
+<a id="setskyboxtemplate"></a>
 ## SetSkyBoxTemplate
 
 - 参数及类型：
@@ -912,6 +956,7 @@
     local result = World:SetSkyBoxTemplate(7, worldId)
 ```
 
+<a id="setskyboxmaps"></a>
 ## SetSkyBoxMaps
 
 - 参数及类型：
@@ -929,6 +974,7 @@
     local result = World:SetSkyBoxMaps(SkyboxMap.Sky, [=[0_30011]=], worldId)
 ```
 
+<a id="setskyboxcolor"></a>
 ## SetSkyBoxColor
 
 - 参数及类型：
@@ -953,6 +999,7 @@
     local result = World:SetSkyBoxColor(time, colorType, color, worldId)
 ```
 
+<a id="setskyboxattr"></a>
 ## SetSkyBoxAttr
 
 - 参数及类型：
@@ -977,6 +1024,7 @@
     local result = World:SetSkyBoxAttr(time, attr, value, worldId)
 ```
 
+<a id="setskyboxattrwithnotime"></a>
 ## SetSkyBoxAttrWithNoTime
 
 - 参数及类型：
@@ -992,6 +1040,7 @@
         local result = World:SetSkyBoxAttrWithNoTime(SkyboxAttrNoTime.Metallic, 50, worldId)
 ```
 
+<a id="setskyboxfilter"></a>
 ## SetSkyBoxFilter
 
 - 参数及类型：
@@ -1012,6 +1061,7 @@
     local result = World:SetSkyBoxFilter(targetPlayerId, SkyboxFilter.Contrast, 50, worldId)
 ```
 
+<a id="setskyboxswitch"></a>
 ## SetSkyBoxSwitch
 
 - 参数及类型：
@@ -1036,6 +1086,7 @@
     local result = World:SetSkyBoxSwitch(time, switch, visible, worldId)
 ```
 
+<a id="setskyboxmapsanim"></a>
 ## SetSkyBoxMapsAnim
 
 - 参数及类型：
@@ -1058,6 +1109,7 @@
     local result = World:SetSkyBoxMapsAnim(targetPlayerId, SkyboxMap.Sky, [=[0_30005]=], Easing.BackOut, 1, worldId)
 ```
 
+<a id="setskyboxfilteranim"></a>
 ## SetSkyBoxFilterAnim
 
 - 参数及类型：
@@ -1080,6 +1132,7 @@
     local result = World:SetSkyBoxFilterAnim(targetPlayerId, SkyboxFilter.Color, [=[0xffee58]=], Easing.Linear, 1, worldId)
 ```
 
+<a id="getlocaldate"></a>
 ## GetLocalDate
 
 - 参数及类型：
@@ -1093,6 +1146,7 @@
     local date = World:GetLocalDate(EventDate.Day)
 ```
 
+<a id="getlocaldatestring"></a>
 ## GetLocalDateString
 
 - 参数及类型： 无
@@ -1105,6 +1159,7 @@
     local dateString = World:GetLocalDateString()
 ```
 
+<a id="getserverdate"></a>
 ## GetServerDate
 
 - 参数及类型：
@@ -1118,6 +1173,7 @@
     local date = World:GetServerDate()
 ```
 
+<a id="getdatefromtime"></a>
 ## GetDateFromTime
 
 - 参数及类型：
@@ -1132,6 +1188,7 @@
     local date = World:GetDateFromTime(os.time(), EventDate.Day)
 ```
 
+<a id="getdirraydetection"></a>
 ## GetDirRayDetection
 
 - 参数及类型：
@@ -1158,6 +1215,7 @@
     local id,pos = World:GetDirRayDetection({x=x, y=y, z=z}, {x= ray.x, y= ray.y, z= ray.z}, 10, RayDetectType.Block, worldId)
 ```
 
+<a id="getraylength"></a>
 ## GetRayLength
 
 - 参数及类型：
@@ -1174,6 +1232,7 @@
     local length = World:GetRayLength(x, y, z, x, y + 20, z, 100, WorldId)
 ```
 
+<a id="getrayblock"></a>
 ## GetRayBlock
 
 - 参数及类型：
@@ -1190,6 +1249,7 @@
     local block = World:GetRayBlock(x, y, z, FaceDir.NegY, 100, WorldId)
 ```
 
+<a id="calcdirectionbyyawdirection"></a>
 ## CalcDirectionByYawDirection
 
 - 参数及类型：
@@ -1203,6 +1263,7 @@
     local direction = World:CalcDirectionByYawDirection(Player:GetHostUin(), 100, 100, 100)
 ```
 
+<a id="calcdirectionbyyawangle"></a>
 ## CalcDirectionByYawAngle
 
 - 参数及类型：
@@ -1218,6 +1279,7 @@
     local direction = World:CalcDirectionByYawAngle(Player:GetHostUin(), 30, 45)
 ```
 
+<a id="calcdirectionbycoord"></a>
 ## CalcDirectionByCoord
 
 - 参数及类型：
@@ -1232,6 +1294,7 @@
     local direction = World:CalcDirectionByCoord(10 ,20, 30)
 ```
 
+<a id="calcdirectionbyangle"></a>
 ## CalcDirectionByAngle
 
 - 参数及类型：
@@ -1245,6 +1308,7 @@
     local direction = World:CalcDirectionByAngle(45, 45)
 ```
 
+<a id="randomparticleeffectid"></a>
 ## RandomParticleEffectID
 
 - 参数及类型： 无
@@ -1257,6 +1321,7 @@
     local id = World:RandomParticleEffectID()
 ```
 
+<a id="randomsoundid"></a>
 ## RandomSoundID
 
 - 参数及类型： 无
@@ -1269,6 +1334,7 @@
     local id = World:RandomSoundID()
 ```
 
+<a id="calcdistance"></a>
 ## CalcDistance
 
 - 参数及类型：
@@ -1283,6 +1349,7 @@
     local distance = World:CalcDistance({x = 0, y = 0, z = 0}, {x = 10, y = 0, z = 0})
 ```
 
+<a id="setgroupweather"></a>
 ## SetGroupWeather
 
 - 参数及类型：
@@ -1300,6 +1367,7 @@
     local result = World:SetGroupWeather(WeatherGroup.Common, GroupWeatherType.Shine, worldId)
 ```
 
+<a id="randomweatherid"></a>
 ## RandomWeatherID
 
 - 参数及类型： 无
@@ -1312,6 +1380,7 @@
     local id = World:RandomWeatherID()
 ```
 
+<a id="getgroupweather"></a>
 ## GetGroupWeather
 
 - 参数及类型：
@@ -1328,6 +1397,7 @@
     local weather = World:GetGroupWeather(WeatherGroup.Common, worldId)
 ```
 
+<a id="setspawnpoint"></a>
 ## SetSpawnPoint
 
 - 参数及类型：
@@ -1341,6 +1411,7 @@
     local result = World:SetSpawnPoint(x, y, z)
 ```
 
+<a id="calcdirectionbypos2pos"></a>
 ## CalcDirectionByPos2Pos
 
 - 参数及类型：
@@ -1355,6 +1426,7 @@
         local result = World:CalcDirectionByPos2Pos({x = x, y = y, z = z}, {x = x + 10, y = y, z = z})
 ```
 
+<a id="setworldcreatemobrule"></a>
 ## SetWorldCreateMobRule
 
 - 参数及类型：
@@ -1407,6 +1479,7 @@
     local result = World:SetWorldCreateMobRule(cfgs, worldId)
 ```
 
+<a id="getworldcreatemobrule"></a>
 ## GetWorldCreateMobRule
 
 - 参数及类型：
@@ -1423,6 +1496,7 @@
     local forestRules = World:GetWorldCreateMobRule(BiomeType.Forest, worldId)
 ```
 
+<a id="setmobspawndensity"></a>
 ## SetMobSpawnDensity
 
 - 参数及类型：
@@ -1439,6 +1513,7 @@
     local result = World:SetMobSpawnDensity(MobType.Passive, 100, worldId) -- 设置动物密度
 ```
 
+<a id="setplantgrowrate"></a>
 ## SetPlantGrowRate
 
 - 参数及类型：
@@ -1455,6 +1530,7 @@
     local result = World:SetPlantGrowRate(0.5, worldId) -- 设置生长速度为原来的0.5倍
 ```
 
+<a id="setinnerviewenable"></a>
 ## SetInnerViewEnable
 
 - 参数及类型：
@@ -1477,6 +1553,7 @@
     end
 ```
 
+<a id="setmidjoin"></a>
 ## SetMidJoin
 
 - 参数及类型：
@@ -1496,6 +1573,7 @@
     end
 ```
 
+<a id="getgamemode"></a>
 ## GetGameMode
 
 - 参数及类型： 无
@@ -1518,6 +1596,7 @@
     end
 ```
 
+<a id="setlightbypos"></a>
 ## SetLightByPos
 
 - 参数及类型：

@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/gameobject.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/gameobject.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="对象模块管理接口-gameobject"></a>
 # 对象模块管理接口 `GameObject`
 
 **具体函数名及描述如下:**
@@ -14,6 +16,7 @@
 | 6 | [Destroy(...)](#destroy) | 删除对象 |
 | 7 | [GetObjectPrefab(...)](#getobjectprefab) | 获取对象预制ID |
 
+<a id="findobject"></a>
 ## FindObject
 
 - 参数及类型：
@@ -41,6 +44,7 @@
     end
 ```
 
+<a id="finduiobject"></a>
 ## FindUIObject
 
 - 参数及类型：
@@ -56,6 +60,7 @@
         local result = GameObject:FindUIObject(uiObjectId)
 ```
 
+<a id="findblockobject"></a>
 ## FindBlockObject
 
 - 参数及类型：
@@ -70,7 +75,7 @@
 
     --获取方块类型对象(场景中至少有个方块才能获取到)
 
-    local blockObj = GameObject:FindBlockObject("r0_7495946400275515402_23048") 
+    local blockObj = GameObject:FindBlockObject("r0_7495946400275515402_23048")
 
     if blockObj then
 
@@ -79,6 +84,7 @@
     end
 ```
 
+<a id="createprefabinst"></a>
 ## CreatePrefabInst
 
 - 参数及类型：
@@ -113,6 +119,7 @@
         end
 ```
 
+<a id="createprefab"></a>
 ## CreatePrefab
 
 - 参数及类型：
@@ -165,6 +172,7 @@
         end
 ```
 
+<a id="destroy"></a>
 ## Destroy
 
 - 参数及类型：
@@ -178,6 +186,7 @@
             local result = GameObject:Destroy(objid)
 ```
 
+<a id="getobjectprefab"></a>
 ## GetObjectPrefab
 
 - 参数及类型：

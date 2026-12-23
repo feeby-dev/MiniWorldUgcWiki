@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/mod.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/mod.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="资源模块管理接口-mod"></a>
 # 资源模块管理接口 `Mod`
 
 **具体函数名及描述如下:**
@@ -8,6 +10,7 @@
 |---|---|---|
 | 1 | [GetCfgIdByAssetId(...)](#getcfgidbyassetid) | 通过资源id获取defid |
 
+<a id="getcfgidbyassetid"></a>
 ## GetCfgIdByAssetId
 
 - 参数及类型：

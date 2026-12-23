@@ -1,7 +1,10 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/introduction/cmpMutualCitations.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/introduction/cmpMutualCitations.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="组件互相操作"></a>
 # 组件互相操作
 
+<a id="组件的相互操作"></a>
 ## 组件的相互操作
 
 > **示例**
@@ -74,17 +77,18 @@
 >             -- 调用组件A的函数
 >             local result = cmpA:Add(1, 2)
 >             print("result", result)
->         
+>
 >             --获取cmpA组件的age属性
 >             local age = cmpA.age
-> 			--设置cmpA的age属性值为123 ，官方和开发者的操作都是一样的	
+> 			--设置cmpA的age属性值为123 ，官方和开发者的操作都是一样的
 >             cmpA.age = 123
 >         end
->     end 
+>     end
 >
 >     return Script -- 返回组件定义的表
 > ```
 
+<a id="组件使用简单示例"></a>
 ## 组件使用简单示例
 
 ![组件简单示例](http://ws-mdownload.mini1.cn/party/20261022182323.gif)

@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/global.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/global.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="内置枚举库"></a>
 # 内置枚举库
 
 可在代码里直接调用无需新建对象，调用形式如下：
@@ -11,6 +13,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 
 **Lua原生数据及其他全局数据的用法描述如下**
 
+<a id="lua-type"></a>
 ## lua_type
 
 | 数据名称 | 用法描述 |
@@ -22,6 +25,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | table | Lua的一种数据结构，可用来创建不同的数据类型，如：数组、字典等 |
 | function | 由 C 或 Lua 编写的函数 |
 
+<a id="游戏模式"></a>
 ## 游戏模式
 
 | 名称 | 用法描述 |
@@ -35,6 +39,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | WorldType.Freemode | 冒险模式之自由模式 |
 | WorldType.Record | 录像模式 |
 
+<a id="生物类型"></a>
 ## 生物类型
 
 | 名称 | 用法描述 |
@@ -46,6 +51,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | MobType.Fly | 飞行生物 |
 | MobType.Trixenie | 三栖生物 |
 
+<a id="游戏地形"></a>
 ## 游戏地形
 
 | 名称 | 用法描述 |
@@ -53,6 +59,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | TerrainType.Flat | 平坦地形 |
 | TerrainType.Normal | 随机地形 |
 
+<a id="自定义视角编辑状态"></a>
 ## 自定义视角编辑状态
 
 | 名称 | 用法描述 |
@@ -61,6 +68,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | CameraEditState.Edit | 编辑 |
 | CameraEditState.Test | 测试 |
 
+<a id="装备部位类型"></a>
 ## 装备部位类型
 
 | 名称 | 用法描述 |
@@ -76,6 +84,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | EquipSlotType.Custom3 | 自定义装备位3 |
 | EquipSlotType.MaxSlots | 最大装备栏(用于判断有效性) |
 
+<a id="游戏战斗结果"></a>
 ## 游戏战斗结果
 
 | 名称 | 用法描述 |
@@ -85,6 +94,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | TeamResults.Lose | 失败 |
 | TeamResults.Dogfall | 平局 |
 
+<a id="玩家背包类型"></a>
 ## 玩家背包类型
 
 | 名称 | 用法描述 |
@@ -94,6 +104,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | BackpackType.Equip | 装备栏 |
 | BackpackType.Extend | 扩展背包 |
 
+<a id="背包起始索引"></a>
 ## 背包起始索引
 
 | 名称 | 用法描述 |
@@ -103,6 +114,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | BackpackBeginIndex.Equip | 装备栏 |
 | BackpackBeginIndex.ExtBackpack | 扩展背包 |
 
+<a id="朝向"></a>
 ## 朝向
 
 | 名称 | 用法描述 |
@@ -115,6 +127,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | FaceDir.NegY | y反方向, 下 |
 | FaceDir.PosY | y正方向, 上 |
 
+<a id="朝向类型"></a>
 ## 朝向类型
 
 | 名称 | 用法描述 |
@@ -122,6 +135,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | FaceType.Yaw | 面朝方向 |
 | FaceType.Pitch | 面仰角 |
 
+<a id="生物属性枚举"></a>
 ## 生物属性枚举
 
 | 名称 | 用法描述 |
@@ -163,6 +177,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | CreatureAttr.EnablePickup | 可拾取道具 |
 | CreatureAttr.EnableDeathdropitem | 死亡掉落 |
 
+<a id="生物-玩家"></a>
 ## 生物/玩家
 
 | 名称 | 用法描述 |
@@ -189,6 +204,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | RoleAttr.ViewDis | 视野距离 |
 | RoleAttr.Atk | 攻击力 |
 
+<a id="道具设置枚举"></a>
 ## 道具设置枚举
 
 | 名称 | 用法描述 |
@@ -196,6 +212,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | ItemAbility.Throw | 道具不可丢弃 |
 | ItemAbility.Drop | 道具不可掉落 |
 
+<a id="生物行为枚举"></a>
 ## 生物行为枚举
 
 | 名称 | 用法描述 |
@@ -212,6 +229,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | CreatureMotion.Beattracted | 被吸引 |
 | CreatureMotion.Copulation | 交配 |
 
+<a id="玩家行为枚举"></a>
 ## 玩家行为枚举
 
 | 名称 | 用法描述 |
@@ -225,6 +243,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | PlayerMotion.FallGround | 落地 |
 | PlayerMotion.Swim | 游泳 |
 
+<a id="角色行为枚举"></a>
 ## 角色行为枚举
 
 | 名称 | 用法描述 |
@@ -237,6 +256,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | RoleMotion.FallGround | 落地 |
 | RoleMotion.Swim | 游泳 |
 
+<a id="伤害类型枚举"></a>
 ## 伤害类型枚举
 
 | 名称 | 用法描述 |
@@ -261,6 +281,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | HurtType.Ice | 冰元素伤害 attack_flash |
 | HurtType.Fixed | 固定伤害 attack_fixed |
 
+<a id="队伍属性枚举"></a>
 ## 队伍属性枚举
 
 | 名称 | 用法描述 |
@@ -268,6 +289,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | TeamAttr.PlayerNum | 玩家数量 |
 | TeamAttr.Score | 分数 |
 
+<a id="方块属性枚举"></a>
 ## 方块属性枚举
 
 | 名称 | 用法描述 |
@@ -279,6 +301,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | BlockAttr.BurningProbability | 燃烧几率 |
 | BlockAttr.Lightness | 亮度 |
 
+<a id="方块权限"></a>
 ## 方块权限
 
 | 名称 | 用法描述 |
@@ -289,6 +312,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | BlockLimits.EnableDropItem | 可掉落道具 |
 | BlockLimits.BepushedDropItem | 被推动掉落 |
 
+<a id="方块状态"></a>
 ## 方块状态
 
 | 名称 | 用法描述 |
@@ -296,6 +320,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | BlockStatus.Active | 活跃(被激活) |
 | BlockStatus.Inactive | 不活跃(未被激活) |
 
+<a id="天气状态枚举-局部天气"></a>
 ## 天气状态枚举,局部天气
 
 | 名称 | 用法描述 |
@@ -313,6 +338,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | GroupWeatherType.Aurora | 极光天 |
 | GroupWeatherType.VoidFog | 虚空浓雾 |
 
+<a id="地形组枚举值"></a>
 ## 地形组枚举值
 
 | 名称 | 用法描述 |
@@ -328,6 +354,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | WeatherGroup.Plain | 平坦组 |
 | WeatherGroup.AirIsland | 空岛组 |
 
+<a id="视口方向"></a>
 ## 视口方向
 
 | 名称 | 用法描述 |
@@ -339,6 +366,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | ViewPortType.Top | 俯视角 |
 | ViewPortType.Custom | 自定义视角 |
 
+<a id="变量类型"></a>
 ## 变量类型
 
 | 名称 | 用法描述 |
@@ -395,12 +423,14 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | VarType.EntityType | 实体类型 |
 | VarType.EntityTypeGroup | 实体类型组 |
 
+<a id="强制打开工作台枚举"></a>
 ## 强制打开工作台枚举
 
 | 名称 | 用法描述 |
 |---|---|
 | WorkeStage.Craft | 工具箱 |
 
+<a id="图文信息枚举"></a>
 ## 图文信息枚举
 
 | 名称 | 用法描述 |
@@ -419,6 +449,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | GraphicsType.Brush | 笔刷 |
 | GraphicsType.Bubble | 气泡 |
 
+<a id="排序方式"></a>
 ## 排序方式
 
 | 名称 | 用法描述 |
@@ -426,6 +457,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | SortType.Up | 升序, |
 | SortType.Down | 降序, |
 
+<a id="移动方式"></a>
 ## 移动方式
 
 | 名称 | 用法描述 |
@@ -435,6 +467,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | MoveType.Swimming | 游泳, |
 | MoveType.Auto | 自动调整 |
 
+<a id="显示板视频播放模式"></a>
 ## 显示板视频播放模式
 
 | 名称 | 用法描述 |
@@ -442,6 +475,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | ViedoPlayMode.Repeat | 循环播放 |
 | ViedoPlayMode.Once | 单次播放 |
 
+<a id="时间值枚举"></a>
 ## 时间值枚举
 
 | 名称 | 用法描述 |
@@ -455,6 +489,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | EventDate.Timestamp | 时间戳 |
 | EventDate.Dayofweek | 星期几 |
 
+<a id="道具属性"></a>
 ## 道具属性
 
 | 名称 | 用法描述 |
@@ -473,6 +508,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | ItemAttr.Quality | 品质 |
 | ItemAttr.ItemType | 道具类型 |
 
+<a id="掉落物掉落方式"></a>
 ## 掉落物掉落方式
 
 | 名称 | 用法描述 |
@@ -484,6 +520,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | DropMode.SpawnItem | 触发器创建 |
 | DropMode.ChangePlayMode | 掉落物对象转玩法创建 |
 
+<a id="动作播放方式"></a>
 ## 动作播放方式
 
 | 名称 | 用法描述 |
@@ -493,6 +530,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | AnimMode.OnceStop | 播放一次完毕，停在末尾 |
 | AnimMode.Default | 表格默认值播放 |
 
+<a id="线性变换"></a>
 ## 线性变换
 
 | 名称 | 用法描述 |
@@ -518,6 +556,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | Easing.BounceOut | 弹跳曲线1渐出 |
 | Easing.BounceInOut | 弹跳曲线1进出 |
 
+<a id="天空盒贴图"></a>
 ## 天空盒贴图
 
 | 名称 | 用法描述 |
@@ -526,6 +565,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | SkyboxMap.Sun | 太阳贴图 |
 | SkyboxMap.Moon | 月亮贴图 |
 
+<a id="天空盒颜色"></a>
 ## 天空盒颜色
 
 | 名称 | 用法描述 |
@@ -543,6 +583,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | SkyboxColor.DirectionalLight | 太阳光颜色 |
 | SkyboxColor.AmbientLight | 环境光颜色 |
 
+<a id="天空盒参数"></a>
 ## 天空盒参数
 
 | 名称 | 用法描述 |
@@ -562,6 +603,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | SkyboxAttr.DirectionalLightIntensity | 太阳光强度 |
 | SkyboxAttr.AmbientLightIntensity | 环境光强度 |
 
+<a id="天空盒参数-1"></a>
 ## 天空盒参数
 
 | 名称 | 用法描述 |
@@ -569,6 +611,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | SkyboxAttrNoTime.Metallic | 整体金属度 |
 | SkyboxAttrNoTime.Roughness | 整体粗糙度 |
 
+<a id="天空盒环境粒子参数"></a>
 ## 天空盒环境粒子参数
 
 | 名称 | 用法描述 |
@@ -578,6 +621,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | SkyboxParticle.Speed | 速度 |
 | SkyboxParticle.Randomness | 运动不规则度 |
 
+<a id="天空盒滤镜参数"></a>
 ## 天空盒滤镜参数
 
 | 名称 | 用法描述 |
@@ -594,12 +638,14 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | SkyboxFilter.Template | 滤镜模板 |
 | SkyboxFilter.Bloomthreshold | Bloom阀值 |
 
+<a id="天空盒开关"></a>
 ## 天空盒开关
 
 | 名称 | 用法描述 |
 |---|---|
 | SkyboxSwitch.Fogenable | 雾开关 |
 
+<a id="摄像机属性"></a>
 ## 摄像机属性
 
 | 名称 | 用法描述 |
@@ -610,6 +656,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | CameraModel.RelativeRotate | 相对人物旋转 |
 | CameraModel.RoleTranslucent | 角色半透 |
 
+<a id="摄像机旋转模式"></a>
 ## 摄像机旋转模式
 
 | 名称 | 用法描述 |
@@ -619,6 +666,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | CameraRotate.OnlyPitch | 仅上下 |
 | CameraRotate.NoTurn | 无法转动 |
 
+<a id="绝对阵营"></a>
 ## 绝对阵营
 
 | 名称 | 用法描述 |
@@ -636,6 +684,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | AbsoluteCampType.Enemy | 中立敌对 |
 | AbsoluteCampType.Passive | 中立被动 |
 
+<a id="相对阵营"></a>
 ## 相对阵营
 
 | 名称 | 用法描述 |
@@ -645,6 +694,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | RelativeCampType.Neutral | 中立 |
 | RelativeCampType.Any | 任意 |
 
+<a id="游戏内弹窗界面类型"></a>
 ## 游戏内弹窗界面类型
 
 | 名称 | 用法描述 |
@@ -663,8 +713,10 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | InnerPopUpview.AnimView | 动作列表界面 |
 | InnerPopUpview.MiniMap | 小地图界面 |
 | InnerPopUpview.MiniShop | 官方商城界面 |
-| InnerPopUpview.AdventureHandBook | ,冒险手册界面 |
+| InnerPopUpview.AdventureHandBook | 冒险手册界面 |
+| InnerPopUpview.RankView | 排行榜界面 |
 
+<a id="货币类型"></a>
 ## 货币类型
 
 | 名称 | 用法描述 |
@@ -673,6 +725,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | MiniCurrency.MiniCoin | 迷你币 |
 | MiniCurrency.MiniPoint | 迷你点 |
 
+<a id="开发者商店页面类型"></a>
 ## 开发者商店页面类型
 
 | 名称 | 用法描述 |
@@ -685,6 +738,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | MiniShopPage.WareHouse | 打开仓库 |
 | MiniShopPage.CustomCoin | 打开自定义货币界面 |
 
+<a id="像素单位"></a>
 ## 像素单位
 
 | 名称 | 用法描述 |
@@ -692,6 +746,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | PixelUnits.Percentage | 百分比 |
 | PixelUnits.Value | 绝对值 |
 
+<a id="水平偏移"></a>
 ## 水平偏移
 
 | 名称 | 用法描述 |
@@ -700,6 +755,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | HorizontalOffset.Centered | 居中 |
 | HorizontalOffset.Right | 居右 |
 
+<a id="垂直偏移"></a>
 ## 垂直偏移
 
 | 名称 | 用法描述 |
@@ -708,6 +764,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | VerticalOffset.Centered | 居中 |
 | VerticalOffset.Bottom | 居下 |
 
+<a id="元件类型"></a>
 ## 元件类型
 
 | 名称 | 用法描述 |
@@ -719,6 +776,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | ElementType.Loader3D | 3d装载器 |
 | ElementType.SlidingContainer | 滑动容器 |
 
+<a id="插件类型"></a>
 ## 插件类型
 
 | 名称 | 用法描述 |
@@ -734,6 +792,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | CustomModType.UI | UI |
 | CustomModType.Rule | 世界规则 |
 
+<a id="天气类型"></a>
 ## 天气类型
 
 | 名称 | 用法描述 |
@@ -747,6 +806,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | WeatherType.Volcano | 火山 |
 | WeatherType.Custom | 自定义 |
 
+<a id="按键枚举"></a>
 ## 按键枚举
 
 | 名称 | 用法描述 |
@@ -797,7 +857,9 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | KeyCode.Down | 按键Down |
 | KeyCode.Left | 按键Left |
 | KeyCode.Right | 按键Right |
+| KeyCode.Screen | 屏幕 |
 
+<a id="进度图案"></a>
 ## 进度图案
 
 | 名称 | 用法描述 |
@@ -805,6 +867,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | ProgressImg.Background | 进度背景 |
 | ProgressImg.Progress | 进度值 |
 
+<a id="射线检测返回类型"></a>
 ## 射线检测返回类型
 
 | 名称 | 用法描述 |
@@ -815,6 +878,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | RayDetectType.ActorType | 生物类型 |
 | RayDetectType.LiquidBlock | 液体方块类型 |
 
+<a id="获取玩家内部控件高度"></a>
 ## 获取玩家内部控件高度
 
 | 名称 | 用法描述 |
@@ -824,6 +888,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | PlayerBodyUIHight.EffEct | 头部动效 |
 | PlayerBodyUIHight.HpBar | 血条 |
 
+<a id="ui滑动方向"></a>
 ## UI滑动方向
 
 | 名称 | 用法描述 |
@@ -832,6 +897,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | UIScollDir.Vertical | 垂直滑动 |
 | UIScollDir.Both | 自由滑动 |
 
+<a id="角度朝向"></a>
 ## 角度朝向
 
 | 名称 | 用法描述 |
@@ -839,6 +905,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | TurnFaceDir.Yaw | 水平朝向 |
 | TurnFaceDir.Pitch | 垂直朝向 |
 
+<a id="进度值类型"></a>
 ## 进度值类型
 
 | 名称 | 用法描述 |
@@ -848,6 +915,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | ProgressVal.Current | 当前值 |
 | ProgressVal.CurAndMax | 当前值和最大值 |
 
+<a id="天空盒时间"></a>
 ## 天空盒时间
 
 | 名称 | 用法描述 |
@@ -863,6 +931,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | SkyboxTime.Time20 | 天空盒20点 |
 | SkyboxTime.TimeAll | 所有时间段 |
 
+<a id="枪械状态"></a>
 ## 枪械状态
 
 | 名称 | 用法描述 |
@@ -870,6 +939,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | GunState.Entry | 进入 |
 | GunState.Exit | 离开 |
 
+<a id="枪械触发事件类型"></a>
 ## 枪械触发事件类型
 
 | 名称 | 用法描述 |
@@ -886,6 +956,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | GunAction.ReloadEmpty | 腰射空仓换弹 |
 | GunAction.Inspect | 检视 |
 
+<a id="枪械禁用状态类型"></a>
 ## 枪械禁用状态类型
 
 | 名称 | 用法描述 |
@@ -901,6 +972,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | GunActionBan.ReloadEmpty | 腰射空仓换弹 |
 | GunActionBan.Inspect | 检视 |
 
+<a id="枪械状态-1"></a>
 ## 枪械状态
 
 | 名称 | 用法描述 |
@@ -910,6 +982,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | GunActionState.Reload | 腰射空仓换弹 |
 | GunActionState.Inspect | 检视 |
 
+<a id="动作总开关"></a>
 ## 动作总开关
 
 | 名称 | 用法描述 |
@@ -932,13 +1005,16 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | Ability.Attack | 普通攻击 |
 | Ability.CanBePickup | 可被举起 |
 | Ability.CanUseItemWhenBePickup | 被举起时可否使用道具 |
+| Ability.CanUseItemWhenHandhold | 牵手时可否使用道具 |
 | Ability.EnableBeattacked | 可受伤 |
 | Ability.EnableBekilled | 可被杀死 |
 | Ability.EnableDeathdropitem | 杀死有掉落物 |
 | Ability.EnableSwitchShortcut | 可切换快捷栏 |
 | Ability.EnableRotatingCamera | 可旋转摄像机 |
 | Ability.EnableInputRotate | 玩家输入旋转(玩家生效) |
+| Ability.EnableHandhold | 牵手权限，由 Lua 牵手服务处理 |
 
+<a id="输出日志等级"></a>
 ## 输出日志等级
 
 | 名称 | 用法描述 |
@@ -947,6 +1023,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | LogLevel.Warn | 警告输出 |
 | LogLevel.Error | 错误输出 |
 
+<a id="错误码"></a>
 ## 错误码
 
 | 名称 | 用法描述 |
@@ -960,6 +1037,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | ErrorCode.KV_OP_NO_VAL | 获取key不存在 |
 | ErrorCode.KV_OP_INVALID_VAL | 获取key类型不匹配 |
 
+<a id="举起动作类型"></a>
 ## 举起动作类型
 
 | 名称 | 用法描述 |
@@ -968,7 +1046,10 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | PickupActionType.Drop | 放下 |
 | PickupActionType.Throw | 投掷 |
 | PickupActionType.Unbind | 解绑 |
+| PickupActionType.Handhold | 牵手 |
+| PickupActionType.LeaveHandhold | 断开牵手 |
 
+<a id="区域填充类型"></a>
 ## 区域填充类型
 
 | 名称 | 用法描述 |
@@ -976,6 +1057,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | AreaFillType.Delete | 删除 |
 | AreaFillType.Destroy | 摧毁 |
 
+<a id="玩家内置ui类型"></a>
 ## 玩家内置UI类型
 
 | 名称 | 用法描述 |
@@ -984,6 +1066,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | PlayerNameType.Title | 称号 |
 | PlayerNameType.EffEct | 头部特效 |
 
+<a id="开火类型"></a>
 ## 开火类型
 
 | 名称 | 用法描述 |
@@ -992,6 +1075,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | GunFireType.SemiAuto | 半自动 |
 | GunFireType.Manual | 手动 |
 
+<a id="伤害类型"></a>
 ## 伤害类型
 
 | 名称 | 用法描述 |
@@ -1001,6 +1085,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | GunDamageType.Poison | 毒素伤害 |
 | GunDamageType.Ice | 冰冻伤害 |
 
+<a id="散布形状"></a>
 ## 散布形状
 
 | 名称 | 用法描述 |
@@ -1009,6 +1094,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | GunSpreadType.Circle | 圆 |
 | GunSpreadType.NoRightDown | 无右下 |
 
+<a id="枪械属性"></a>
 ## 枪械属性
 
 | 名称 | 用法描述 |
@@ -1077,6 +1163,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | GunAttr.RangeBonus | 射程倍率 |
 | GunAttr.BulletId | 子弹ID（仅获取预制属性） |
 
+<a id="怪物刷新地形枚举"></a>
 ## 怪物刷新地形枚举
 
 | 名称 | 用法描述 |
@@ -1188,6 +1275,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | BiomeType.MushroomVillage | 蘑菇村（内层 patch） |
 | BiomeType.Void | 星尘之境虚空（纯空壳：不建块/不刷植被/动物/矿） |
 
+<a id="itemid"></a>
 ## ItemId
 
 | 名称 | 用法描述 |
@@ -1196,6 +1284,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | GridAttr.Durable | 耐久度 |
 | GridAttr.Toughness | 韧性 |
 
+<a id="视野距离"></a>
 ## 视野距离
 
 | 名称 | 用法描述 |
@@ -1206,6 +1295,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | VDistanceRange.Further | 更远 |
 | VDistanceRange.Farthest | 最远 |
 
+<a id="皮肤数据类型"></a>
 ## 皮肤数据类型
 
 | 名称 | 用法描述 |
@@ -1215,6 +1305,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | MiniShopData.Mount | 所有坐骑 |
 | MiniShopData.AllMountLevel | 所有解锁等级的坐骑 |
 
+<a id="标签匹配方式"></a>
 ## 标签匹配方式
 
 | 名称 | 用法描述 |
@@ -1257,6 +1348,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | AvtPart.EquipCustom3 | 装备扩展3 |
 | AvtPart.Max | 最大值 |
 
+<a id="元件属性"></a>
 ## 元件属性
 
 | 名称 | 用法描述 |
@@ -1279,6 +1371,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | ElementAttr.ProgressCurrentValue | 进度条当前值 |
 | ElementAttr.ProgressCurrentAndMaxValue | 进度条当前值和最大值 |
 
+<a id="界面属性"></a>
 ## 界面属性
 
 | 名称 | 用法描述 |
@@ -1286,6 +1379,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | UIAttr.Name | 名称 |
 | UIAttr.Visibility | 显示/隐藏状态 |
 
+<a id="游戏设置类型"></a>
 ## 游戏设置类型
 
 | 名称 | 用法描述 |
@@ -1295,6 +1389,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | GameSetting.AutoJump | 自动跳跃 |
 | GameSetting.FixedMap | 固定小地图 |
 
+<a id="小地图图标类型"></a>
 ## 小地图图标类型
 
 | 名称 | 用法描述 |
@@ -1302,6 +1397,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | MiniMapMarkType.DevMark | 使用接口创建的图标 |
 | MiniMapMarkType.Player | 玩家图标 |
 
+<a id="自定义ui信标映射类型"></a>
 ## 自定义UI信标映射类型
 
 | 名称 | 用法描述 |
@@ -1309,6 +1405,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | BeaconMapType.Position | 位置 |
 | BeaconMapType.Object | 对象 |
 
+<a id="自定义ui信标限制类型"></a>
 ## 自定义UI信标限制类型
 
 | 名称 | 用法描述 |
@@ -1317,6 +1414,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | BeaconClampType.Circle | 圆形限制 |
 | BeaconClampType.Rectangle | 矩形限制 |
 
+<a id="区域复制类型"></a>
 ## 区域复制类型
 
 | 名称 | 用法描述 |
@@ -1326,13 +1424,17 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | AreaCloneType.IncludeAirAndMove | 移动(含空气) |
 | AreaCloneType.ExcludeAirAndMove | 移动(不含空气) |
 
+<a id="角色举起类型"></a>
 ## 角色举起类型
 
 | 名称 | 用法描述 |
 |---|---|
 | RolePickupType.Carrying | 举起者 |
 | RolePickupType.Carried | 被举起者 |
+| RolePickupType.HandholdPrevious | 牵手领队 |
+| RolePickupType.HandholdFollowers | 牵手队员 |
 
+<a id="显示板图片属性"></a>
 ## 显示板图片属性
 
 | 名称 | 用法描述 |
@@ -1341,6 +1443,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | DisplayBoardImgAttr.ProgressImg | 进度板图片 |
 | DisplayBoardImgAttr.ProgressBackground | 进度板背景图片 |
 
+<a id="显示板数值属性"></a>
 ## 显示板数值属性
 
 | 名称 | 用法描述 |
@@ -1358,6 +1461,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | DisplayBoardNumAttr.VisibleLen | 可见距离 |
 | DisplayBoardNumAttr.ResponseDistance | 响应距离 |
 
+<a id="显示板颜色属性"></a>
 ## 显示板颜色属性
 
 | 名称 | 用法描述 |
@@ -1368,6 +1472,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | DisplayBoardColorAttr.Progress | 进度条颜色 |
 | DisplayBoardColorAttr.ProgressBackground | 进度条背景颜色 |
 
+<a id="显示板内容类型"></a>
 ## 显示板内容类型
 
 | 名称 | 用法描述 |
@@ -1377,6 +1482,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | DisplayBoardContentType.Progress | 进度条显示板 |
 | DisplayBoardContentType.Interface | 自定义UI显示板 |
 
+<a id="显示板文字自动大小"></a>
 ## 显示板文字自动大小
 
 | 名称 | 用法描述 |
@@ -1384,6 +1490,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | DisplayBoardAutoSize.ScaleText | 根据显示板尺寸缩放文字 |
 | DisplayBoardAutoSize.None | 不自动缩放文字 |
 
+<a id="ui图片填充方式"></a>
 ## UI图片填充方式
 
 | 名称 | 用法描述 |
@@ -1393,6 +1500,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | ImageFillType.Stretch | 拉伸填充 |
 | ImageFillType.Tile | 平铺填充 |
 
+<a id="显示板进度条类型"></a>
 ## 显示板进度条类型
 
 | 名称 | 用法描述 |
@@ -1400,6 +1508,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | UIProgressType.Bar | 条形进度条 |
 | UIProgressType.Ring | 环形进度条 |
 
+<a id="ui进度条方向"></a>
 ## UI进度条方向
 
 | 名称 | 用法描述 |
@@ -1409,6 +1518,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | UIBarProgressDirection.TopToBottom | 从上到下 |
 | UIBarProgressDirection.BottomToTop | 从下到上 |
 
+<a id="ui环形进度条方向"></a>
 ## UI环形进度条方向
 
 | 名称 | 用法描述 |
@@ -1416,6 +1526,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | UIRowProgressDirection.Clockwise | 顺时针 |
 | UIRowProgressDirection.CounterClockwise | 逆时针 |
 
+<a id="对象类型"></a>
 ## 对象类型
 
 | 名称 | 用法描述 |
@@ -1431,6 +1542,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | ObjType.Pos | 位置 |
 | ObjType.DropItem | 掉落物 |
 
+<a id="组件属性访问权限"></a>
 ## 组件属性访问权限
 
 | 名称 | 用法描述 |
@@ -1439,6 +1551,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | CmpProPermission.Private | 私有 |
 | CmpProPermission.Read | 只读 |
 
+<a id="组件属性预制面板显示控制"></a>
 ## 组件属性预制面板显示控制
 
 | 名称 | 用法描述 |
@@ -1446,6 +1559,7 @@ local worldType = WorldType.OWTYPE_GAMEMAKER
 | CmpUIPermission.Hide | 隐藏 |
 | CmpUIPermission.Show | 显示 |
 
+<a id="设备类型"></a>
 ## 设备类型
 
 | 名称 | 用法描述 |

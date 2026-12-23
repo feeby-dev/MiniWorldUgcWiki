@@ -1,7 +1,10 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/data_files/triggeract.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/data_files/triggeract.html>（抓取于 2026-12-23）
+> 可见性：🔒 隐藏页面：未发现从官网公开入口可达的链接，接口可用性需自行验证
 
+<a id="动作表数据"></a>
 # 动作表数据
 
+<a id="人物动作"></a>
 ### 人物动作
 
 | ID | 名字 | ID | 名字 | ID | 名字 | ID | 名字 |
@@ -10,6 +13,7 @@
 | 5 | 伸懒腰 | 6 | 胜利（高兴） | 7 | 感谢 | 8 | 休闲动作 |
 | 9 | 倒地 | 10 | pose1 |   |   |   |   |
 
+<a id="通用动作"></a>
 ### 通用动作
 
 | ID | 名字 | ID | 名字 | ID | 名字 | ID | 名字 |

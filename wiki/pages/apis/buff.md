@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/buff.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/buff.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="状态模块管理接口-buff"></a>
 # 状态模块管理接口 `Buff`
 
 **具体函数名及描述如下:**
@@ -19,6 +21,7 @@
 | 11 | [GetBuffDefDesc(...)](#getbuffdefdesc) | 获取效果描述 |
 | 12 | [ReplaceBuff(...)](#replacebuff) | 替换效果 |
 
+<a id="addbuff"></a>
 ## AddBuff
 
 - 参数及类型：
@@ -34,6 +37,7 @@
     local result = Buff:AddBuff(playerId, 4001, 20)
 ```
 
+<a id="removebuff"></a>
 ## RemoveBuff
 
 - 参数及类型：
@@ -48,6 +52,7 @@
     local isRemoveSuccess = Buff:RemoveBuff(playerId, "r5_7483041204932402166_23045")
 ```
 
+<a id="clearallbuff"></a>
 ## ClearAllBuff
 
 - 参数及类型：
@@ -61,6 +66,7 @@
     local isSuccess = Buff:ClearAllBuff(playerId)
 ```
 
+<a id="clearallbadbuff"></a>
 ## ClearAllBadBuff
 
 - 参数及类型：
@@ -74,6 +80,7 @@
     local isSuccess = Buff:ClearAllBadBuff(playerId)
 ```
 
+<a id="clearallgoodbuff"></a>
 ## ClearAllGoodBuff
 
 - 参数及类型：
@@ -87,6 +94,7 @@
     local isSuccess = Buff:ClearAllGoodBuff(playerId)
 ```
 
+<a id="hasbuff"></a>
 ## HasBuff
 
 - 参数及类型：
@@ -101,6 +109,7 @@
     local isHasBuff = Buff:HasBuff(playerId, 4001)
 ```
 
+<a id="getbufflist"></a>
 ## GetBuffList
 
 - 参数及类型：
@@ -115,6 +124,7 @@
     local num, arr = Buff:GetBuffList(playerId)
 ```
 
+<a id="getbuffnumbybuffid"></a>
 ## GetBuffNumByBuffid
 
 - 参数及类型：
@@ -129,6 +139,7 @@
     local num = Buff:GetBuffNumByBuffid(playerId, 4001)
 ```
 
+<a id="getbufflefttime"></a>
 ## GetBuffLeftTime
 
 - 参数及类型：
@@ -143,6 +154,7 @@
     local time = Buff:GetBuffLeftTime(playerId, 4001)
 ```
 
+<a id="getbuffdefname"></a>
 ## GetBuffDefName
 
 - 参数及类型：
@@ -156,6 +168,7 @@
     local name = Buff:GetBuffDefName(4001)
 ```
 
+<a id="getbuffdefdesc"></a>
 ## GetBuffDefDesc
 
 - 参数及类型：
@@ -169,6 +182,7 @@
     local desc = Buff:GetBuffDefDesc(4001)
 ```
 
+<a id="replacebuff"></a>
 ## ReplaceBuff
 
 - 参数及类型：

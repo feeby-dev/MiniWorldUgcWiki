@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/displayboard.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/displayboard.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="显示板模块管理接口-displayboard"></a>
 # 显示板模块管理接口 `DisplayBoard`
 
 **具体函数名及描述如下:**
@@ -26,6 +28,7 @@
 | 18 | [GetType(...)](#gettype) | 获取显示板类型 |
 | 19 | [GetInterface(...)](#getinterface) | 获取显示板界面 |
 
+<a id="settext"></a>
 ## SetText
 
 - 参数及类型：
@@ -41,6 +44,7 @@
     local result = DisplayBoard:SetText(playerId, displayboardid, "显示板设置的新文本")
 ```
 
+<a id="gettext"></a>
 ## GetText
 
 - 参数及类型：
@@ -55,6 +59,7 @@
     local result = DisplayBoard:GetText(playerId, displayboardid)
 ```
 
+<a id="setimage"></a>
 ## SetImage
 
 - 参数及类型：
@@ -71,6 +76,7 @@
     local setResult = DisplayBoard:SetImage(playerId, displayboardid, DisplayBoardImgAttr.Image, "0_10104")
 ```
 
+<a id="getimage"></a>
 ## GetImage
 
 - 参数及类型：
@@ -86,6 +92,7 @@
     local result = DisplayBoard:GetImage(playerId, displayboardid, DisplayBoardImgAttr.Image)
 ```
 
+<a id="setnumberattr"></a>
 ## SetNumberAttr
 
 - 参数及类型：
@@ -106,6 +113,7 @@
     local barCurrentResult = DisplayBoard:SetNumberAttr(playerId, displayboardid, DisplayBoardNumAttr.ProgressCurVal, 20)
 ```
 
+<a id="getnumberattr"></a>
 ## GetNumberAttr
 
 - 参数及类型：
@@ -121,6 +129,7 @@
     local result = DisplayBoard:GetNumberAttr(playerId, displayboardid, DisplayBoardNumAttr.ProgressCurVal)
 ```
 
+<a id="setcolor"></a>
 ## SetColor
 
 - 参数及类型：
@@ -141,6 +150,7 @@
     local textResult = DisplayBoard:SetColor(playerId, displayboardid, DisplayBoardColorAttr.Text, 0xFF0000)
 ```
 
+<a id="getcolor"></a>
 ## GetColor
 
 - 参数及类型：
@@ -156,6 +166,7 @@
     local result = DisplayBoard:GetColor(playerId, displayboardid, DisplayBoardColorAttr.Text)
 ```
 
+<a id="smoothchangeattr"></a>
 ## SmoothChangeAttr
 
 - 参数及类型：
@@ -188,6 +199,7 @@
         playerId, displayboardid, DisplayBoardNumAttr.Light, 2, 3, 2)
 ```
 
+<a id="gentxtboardcfg"></a>
 ## GenTxtBoardCfg
 
 - 参数及类型：
@@ -205,6 +217,7 @@
     local cfg = DisplayBoard:GenTxtBoardCfg("DisplayBoardAutoTestText", false, 24, 0xE6F2FF, true)
 ```
 
+<a id="genimgboardcfg"></a>
 ## GenImgBoardCfg
 
 - 参数及类型：
@@ -219,6 +232,7 @@
     local cfg = DisplayBoard:GenImgBoardCfg("0_10103", 1)
 ```
 
+<a id="genprogressboardcfg"></a>
 ## GenProgressBoardCfg
 
 - 参数及类型：
@@ -240,6 +254,7 @@
     local ringCfg = DisplayBoard:GenProgressBoardCfg(0, 100, 50, 0x00FF00, 0x202020, 1, 2)
 ```
 
+<a id="gencustomuiboardcfg"></a>
 ## GenCustomUIBoardCfg
 
 - 参数及类型：
@@ -253,6 +268,7 @@
     local cfg = DisplayBoard:GenCustomUIBoardCfg("DisplayBoardAutoTestUI")
 ```
 
+<a id="setvisible"></a>
 ## SetVisible
 
 - 参数及类型：
@@ -268,6 +284,7 @@
     local result = DisplayBoard:SetVisible(playerId, displayboardid, false)
 ```
 
+<a id="createbypos"></a>
 ## CreateByPos
 
 - 参数及类型：
@@ -293,6 +310,7 @@
         {x = 1, y = 1, z = 1})
 ```
 
+<a id="replacebycfg"></a>
 ## ReplaceByCfg
 
 - 参数及类型：
@@ -305,11 +323,10 @@
 - 具体使用案例如下：
 
 ```lua
-    local result = DisplayBoard:ReplaceByCfg(
-
-        playerId, targetobjid, DisplayBoard:GenTxtBoardCfg("DisplayBoardReplacedText", false, 24, 0xFFFFFF, false))
+    local result = DisplayBoard:ReplaceByCfg(playerId, targetobjid, DisplayBoard:GenTxtBoardCfg("DisplayBoardReplacedText", false, 24, 0xFFFFFF, false))
 ```
 
+<a id="isvisible"></a>
 ## IsVisible
 
 - 参数及类型：
@@ -324,6 +341,7 @@
     local result = DisplayBoard:IsVisible(playerId, displayboardid)
 ```
 
+<a id="gettype"></a>
 ## GetType
 
 - 参数及类型：
@@ -338,6 +356,7 @@
     local result = DisplayBoard:GetType(playerId, displayboardid)
 ```
 
+<a id="getinterface"></a>
 ## GetInterface
 
 - 参数及类型：

@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/actor.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/actor.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="角色模块管理接口-actor"></a>
 # 角色模块管理接口 `Actor`
 
 **具体函数名及描述如下:**
@@ -82,6 +84,7 @@
 | 74 | [ClearTags(...)](#cleartags) | 清空所有标签 |
 | 75 | [PlayAnimByObj(...)](#playanimbyobj) | 对象播放对象动作 |
 
+<a id="getitemid"></a>
 ## GetItemId
 
 - 参数及类型：
@@ -95,6 +98,7 @@
     local itemId = Actor:GetItemId(objId)
 ```
 
+<a id="getdropitemnum"></a>
 ## GetDropItemNum
 
 - 参数及类型：
@@ -108,6 +112,7 @@
     local num = Actor:GetDropItemNum(objId)
 ```
 
+<a id="setteam"></a>
 ## SetTeam
 
 - 参数及类型：
@@ -127,6 +132,7 @@
     local result = Actor:SetTeam(playerId, team)
 ```
 
+<a id="getteam"></a>
 ## GetTeam
 
 - 参数及类型：
@@ -140,6 +146,7 @@
     local curteam = Actor:GetTeam(playerId)
 ```
 
+<a id="addhp"></a>
 ## AddHp
 
 - 参数及类型：
@@ -156,6 +163,7 @@
     local result = Actor:AddHp(playerId, 1)
 ```
 
+<a id="getmaxhp"></a>
 ## GetMaxHP
 
 - 参数及类型：
@@ -177,6 +185,7 @@
     end
 ```
 
+<a id="shownickname"></a>
 ## ShowNickName
 
 - 参数及类型：
@@ -193,6 +202,7 @@
     local result = Actor:ShowNickName(playerId, visible)
 ```
 
+<a id="setnickname"></a>
 ## SetNickName
 
 - 参数及类型：
@@ -209,6 +219,7 @@
     local result = Actor:SetNickName(playerId, nickname)
 ```
 
+<a id="getnickname"></a>
 ## GetNickName
 
 - 参数及类型：
@@ -224,6 +235,7 @@
     local name = Actor:GetNickName(playerId)
 ```
 
+<a id="getobjworldid"></a>
 ## GetObjWorldId
 
 - 参数及类型：
@@ -237,6 +249,7 @@
     local worldId = Actor:GetObjWorldId(playerId)
 ```
 
+<a id="isplayer"></a>
 ## IsPlayer
 
 - 参数及类型：
@@ -250,6 +263,7 @@
     local isPlayer = Actor:IsPlayer(objId)
 ```
 
+<a id="playsoundeffectbyid"></a>
 ## PlaySoundEffectById
 
 - 参数及类型：
@@ -269,6 +283,7 @@
     local result = Actor:PlaySoundEffectById(playerId, 10379, 100, 1, false)
 ```
 
+<a id="stopsoundeffectbyid"></a>
 ## StopSoundEffectById
 
 - 参数及类型：
@@ -285,6 +300,7 @@
     local result3 = Actor:StopSoundEffectById(playerId, 10379)
 ```
 
+<a id="pausesoundeffectbyid"></a>
 ## PauseSoundEffectById
 
 - 参数及类型：
@@ -302,6 +318,7 @@
     local result2 = Actor:PauseSoundEffectById(playerId, 10379, true)
 ```
 
+<a id="rotatefacetoactor"></a>
 ## RotateFaceToActor
 
 - 参数及类型：
@@ -316,6 +333,7 @@
     local result = Actor:RotateFaceToActor(objId, playerId)
 ```
 
+<a id="getmotion"></a>
 ## GetMotion
 
 - 参数及类型：
@@ -331,6 +349,7 @@
     local mx, my, mz = Actor:GetMotion(objId)
 ```
 
+<a id="setbehurttarget"></a>
 ## SetBeHurtTarget
 
 - 参数及类型：
@@ -345,6 +364,7 @@
     local result = Actor:SetBeHurtTarget(objId, playerId)
 ```
 
+<a id="getactorfacade"></a>
 ## GetActorFacade
 
 - 参数及类型：
@@ -367,6 +387,7 @@
     local facade2 = Actor:GetActorFacade(playerId, includeequip)
 ```
 
+<a id="comparemainmodel"></a>
 ## CompareMainModel
 
 - 参数及类型：
@@ -383,6 +404,7 @@
     local differentResult = Actor:CompareMainModel("skin_259", "skin_260")
 ```
 
+<a id="playbodyparticlebyid"></a>
 ## PlayBodyParticleById
 
 - 参数及类型：
@@ -405,6 +427,7 @@
     local result = Actor:PlayBodyParticleById(objId, particleId, 3, {x = 0, y = 2, z = 0}, {x = 0, y = 45, z = 0}, {x = 2, y = 2, z = 2})
 ```
 
+<a id="stopbodyeffectbyid"></a>
 ## StopBodyEffectById
 
 - 参数及类型：
@@ -419,6 +442,7 @@
     local result = Actor:StopBodyEffectById(objId, particleId)
 ```
 
+<a id="setbodyparticletransform"></a>
 ## SetBodyParticleTransform
 
 - 参数及类型：
@@ -440,6 +464,7 @@
     local result = Actor:SetBodyParticleTransform(objId, particleId, {x = 0, y = 3, z = 0}, {x = 0, y = 90, z = 0}, {x = 1.5, y = 1.5, z = 1.5})
 ```
 
+<a id="jump"></a>
 ## Jump
 
 - 参数及类型：
@@ -453,6 +478,7 @@
     local result = Actor:Jump(objId)
 ```
 
+<a id="getridingactorobjid"></a>
 ## GetRidingActorObjId
 
 - 参数及类型：
@@ -466,6 +492,7 @@
     local ridingObjId = Actor:GetRidingActorObjId(playerId)
 ```
 
+<a id="getfacedirection"></a>
 ## GetFaceDirection
 
 - 参数及类型：
@@ -479,6 +506,7 @@
     local dir = Actor:GetFaceDirection(objId) -- 返回的是方向向量
 ```
 
+<a id="trymovetoactor"></a>
 ## TryMoveToActor
 
 - 参数及类型：
@@ -496,6 +524,7 @@
     local result = Actor:TryMoveToActor(objId, playerId, 5)
 ```
 
+<a id="setfacedirection"></a>
 ## SetFaceDirection
 
 - 参数及类型：
@@ -514,6 +543,7 @@
         local result = Actor:SetFaceDirection(objId, x ,y,z)
 ```
 
+<a id="killself"></a>
 ## KillSelf
 
 - 参数及类型：
@@ -527,6 +557,7 @@
     local result = Actor:KillSelf(objId)
 ```
 
+<a id="setattr"></a>
 ## SetAttr
 
 - 参数及类型：
@@ -544,6 +575,7 @@
             local result = Actor:SetAttr(objId, attr, value)
 ```
 
+<a id="increasesattr"></a>
 ## IncreasesAttr
 
 - 参数及类型：
@@ -559,6 +591,7 @@
     local result = Actor:IncreasesAttr(playerId, RoleAttr.WalkSpeed, 1)
 ```
 
+<a id="getattr"></a>
 ## GetAttr
 
 - 参数及类型：
@@ -575,6 +608,7 @@
             local attrValue = Actor:GetAttr(objId, attr)
 ```
 
+<a id="setactorpermissions"></a>
 ## SetActorPermissions
 
 - 参数及类型：
@@ -594,6 +628,7 @@
         local result = Actor:SetActorPermissions(objId, enableenum, enablevalue)
 ```
 
+<a id="getactorpermissions"></a>
 ## GetActorPermissions
 
 - 参数及类型：
@@ -610,6 +645,7 @@
         local state = Actor:GetActorPermissions(objId, enableenum)
 ```
 
+<a id="setfaceyaw"></a>
 ## SetFaceYaw
 
 - 参数及类型：
@@ -626,6 +662,7 @@
     local result = Actor:SetFaceYaw(objId, setYaw)
 ```
 
+<a id="getfaceyaw"></a>
 ## GetFaceYaw
 
 - 参数及类型：
@@ -639,6 +676,7 @@
     local yaw = Actor:GetFaceYaw(objId)
 ```
 
+<a id="setfacepitch"></a>
 ## SetFacePitch
 
 - 参数及类型：
@@ -655,6 +693,7 @@
     local result = Actor:SetFacePitch(objId, setPitch)
 ```
 
+<a id="getfacepitch"></a>
 ## GetFacePitch
 
 - 参数及类型：
@@ -668,6 +707,7 @@
     local pitch = Actor:GetFacePitch(objId)
 ```
 
+<a id="setposition"></a>
 ## SetPosition
 
 - 参数及类型：
@@ -688,6 +728,7 @@
         local result = Actor:SetPosition(objId, x, y, z)
 ```
 
+<a id="getposition"></a>
 ## GetPosition
 
 - 参数及类型：
@@ -703,6 +744,7 @@
         local x1, y1, z1 = Actor:GetPosition(objId)
 ```
 
+<a id="changecustommodel"></a>
 ## ChangeCustomModel
 
 - 参数及类型：
@@ -719,6 +761,7 @@
     local result = Actor:ChangeCustomModel(objId, "mob_3419")
 ```
 
+<a id="recoverinitialmodel"></a>
 ## RecoverinitialModel
 
 - 参数及类型：
@@ -732,6 +775,7 @@
     local result = Actor:RecoverinitialModel(playerId)
 ```
 
+<a id="actorhurt"></a>
 ## ActorHurt
 
 - 参数及类型：
@@ -752,6 +796,7 @@
     local result = Actor:ActorHurt(playerId, objId, 10, HurtType.Melee)
 ```
 
+<a id="setimmunetype"></a>
 ## SetImmuneType
 
 - 参数及类型：
@@ -773,6 +818,7 @@
     Actor:SetImmuneType(objId, HurtType.All, true)
 ```
 
+<a id="changactormovetype"></a>
 ## ChangActorMoveType
 
 - 参数及类型：
@@ -789,6 +835,7 @@
     local result = Actor:ChangActorMoveType(objId, moveType)
 ```
 
+<a id="getactormovementmode"></a>
 ## GetActorMovementMode
 
 - 参数及类型：
@@ -802,6 +849,7 @@
     local retmovetype = Actor:GetActorMovementMode(objId)
 ```
 
+<a id="getboundszie"></a>
 ## GetBoundSzie
 
 - 参数及类型：
@@ -815,6 +863,7 @@
     local size = Actor:GetBoundSzie(objId)
 ```
 
+<a id="randomfacadeid"></a>
 ## RandomFacadeID
 
 - 参数及类型： 无
@@ -827,6 +876,7 @@
     local facadeID = Actor:RandomFacadeID()
 ```
 
+<a id="getobjtype"></a>
 ## GetObjType
 
 - 参数及类型：
@@ -840,6 +890,7 @@
     local objType = Actor:GetObjType(objId)
 ```
 
+<a id="trymovetopos"></a>
 ## TryMoveToPos
 
 - 参数及类型：
@@ -858,6 +909,7 @@
     local result = Actor:TryMoveToPos(objId, x + 10, y + 1, z, false, false)
 ```
 
+<a id="appendspeed"></a>
 ## AppendSpeed
 
 - 参数及类型：
@@ -876,6 +928,7 @@
     local result = Actor:AppendSpeed(objId, 20, 10, 0)
 ```
 
+<a id="findnearestblock"></a>
 ## FindNearestBlock
 
 - 参数及类型：
@@ -909,6 +962,7 @@
     local block = Actor:FindNearestBlock(playerId, blockType, 50)
 ```
 
+<a id="geteyeheight"></a>
 ## GetEyeHeight
 
 - 参数及类型：
@@ -922,6 +976,7 @@
     local height = Actor:GetEyeHeight(objId)
 ```
 
+<a id="clearactorwithid"></a>
 ## ClearActorWithId
 
 - 参数及类型：
@@ -939,6 +994,7 @@
     local result = Actor:ClearActorWithId(3400, false, worldId)
 ```
 
+<a id="isexist"></a>
 ## IsExist
 
 - 参数及类型：
@@ -952,6 +1008,7 @@
         local isExist = Actor:IsExist(objId)
 ```
 
+<a id="playanim"></a>
 ## PlayAnim
 
 - 参数及类型：
@@ -968,6 +1025,7 @@
     local result = Actor:PlayAnim(objId, 100101, 1, AnimMode.Default)
 ```
 
+<a id="playhandanim"></a>
 ## PlayHandAnim
 
 - 参数及类型：
@@ -984,6 +1042,7 @@
     local result = Actor:PlayHandAnim(objId, 100100, 1, AnimMode.Once)
 ```
 
+<a id="mountactor"></a>
 ## MountActor
 
 - 参数及类型：
@@ -1000,6 +1059,7 @@
     local result = Actor:MountActor(playerId, objId, true, true)
 ```
 
+<a id="dismountactor"></a>
 ## DisMountActor
 
 - 参数及类型：
@@ -1013,6 +1073,7 @@
     local result2 = Actor:DisMountActor(playerId)
 ```
 
+<a id="pickupactor"></a>
 ## PickupActor
 
 - 参数及类型： objidA:number:对象objidA,objidB:number:对象objidB
@@ -1049,6 +1110,7 @@
     local result = Actor:PickupActor(playerId, objId, 100502, 100113, offset, rotate)
 ```
 
+<a id="trypickupactorforward"></a>
 ## TryPickupActorForward
 
 - 参数及类型：
@@ -1063,6 +1125,7 @@
     local result = Actor:TryPickupActorForward(playerId, 30)
 ```
 
+<a id="dropactor"></a>
 ## DropActor
 
 - 参数及类型：
@@ -1080,6 +1143,7 @@
     local result2 = Actor:DropActor(playerId, {x = 1, y = 2, z = 0}, true, 500, true)
 ```
 
+<a id="escapepickup"></a>
 ## EscapePickup
 
 - 参数及类型：
@@ -1093,6 +1157,7 @@
     local result = Actor:EscapePickup(objId)
 ```
 
+<a id="setbtreevarvalue"></a>
 ## SetBtreeVarValue
 
 - 参数及类型：
@@ -1116,6 +1181,7 @@
     local result = Actor:SetBtreeVarValue(objId,varid, treevalue)
 ```
 
+<a id="getbtreevarvalue"></a>
 ## GetBtreeVarValue
 
 - 参数及类型：
@@ -1132,6 +1198,7 @@
     local value = Actor:GetBtreeVarValue(objId, varid)
 ```
 
+<a id="getdropiteminstanceid"></a>
 ## GetDropItemInstanceId
 
 - 参数及类型：
@@ -1145,6 +1212,7 @@
         local result = Actor:GetDropItemInstanceId(objId)
 ```
 
+<a id="setablepick"></a>
 ## SetAblePick
 
 - 参数及类型：
@@ -1159,6 +1227,7 @@
         local result = Actor:SetAblePick(objId, false)
 ```
 
+<a id="getentityfacade"></a>
 ## GetEntityFacade
 
 - 参数及类型：
@@ -1174,6 +1243,7 @@
     local result = Actor:GetEntityFacade("s_7509852525127419914_23098")
 ```
 
+<a id="pickupitem"></a>
 ## PickupItem
 
 - 参数及类型：
@@ -1195,6 +1265,7 @@
     end
 ```
 
+<a id="getpickupobjid"></a>
 ## GetPickupObjID
 
 - 参数及类型：
@@ -1209,6 +1280,7 @@
         local result = Actor:GetPickupObjID(playerId, RolePickupType.Carrying)
 ```
 
+<a id="hastags"></a>
 ## HasTags
 
 - 参数及类型：
@@ -1231,6 +1303,7 @@
     local result6 = Actor:HasTags(playerId, { "G.H" }, MatchMode.Any, false)
 ```
 
+<a id="gettags"></a>
 ## GetTags
 
 - 参数及类型：
@@ -1250,6 +1323,7 @@
     end
 ```
 
+<a id="addtags"></a>
 ## AddTags
 
 - 参数及类型：
@@ -1273,6 +1347,7 @@
     end
 ```
 
+<a id="removetags"></a>
 ## RemoveTags
 
 - 参数及类型：
@@ -1288,6 +1363,7 @@
         local result = Actor:RemoveTags(playerId, tag, 1)
 ```
 
+<a id="cleartags"></a>
 ## ClearTags
 
 - 参数及类型：
@@ -1301,6 +1377,7 @@
     local result = Actor:ClearTags(playerId)
 ```
 
+<a id="playanimbyobj"></a>
 ## PlayAnimByObj
 
 - 参数及类型：

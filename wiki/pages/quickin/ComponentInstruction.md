@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/quickin/ComponentInstruction.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/quickin/ComponentInstruction.html>（抓取于 2026-12-23）
+> 可见性：🔒 隐藏页面：未发现从官网公开入口可达的链接，接口可用性需自行验证
 
+<a id="组件介绍"></a>
 # 组件介绍
 
 相信通过前文：[MOD工作原理](ModInstruction.md) 的介绍，你已经了解了MOD的工作原理，那么落到工具上，我们是怎么具体展开制作的呢。
@@ -10,6 +12,7 @@
 
 ---
 
+<a id="_1-世界编辑"></a>
 ## 1. 世界编辑
 
 ![](https://minioss.mini1.cn/images/5d00f3c877c81757421971358038f119.png)
@@ -24,6 +27,7 @@
 
 ---
 
+<a id="_2-对象编辑"></a>
 ## 2. 对象编辑
 
 ![](https://minioss.mini1.cn/images/d803518ae08aefc02fcef02aa26371fa.png)
@@ -37,18 +41,21 @@
 
 编辑好的对象，可以通过以下方法放置到场景里：
 
+<a id="a-通过快捷栏放置"></a>
 ### A. 通过快捷栏放置
 
 ![](https://minioss.mini1.cn/images/4fcf9fa282cf74331257ca78a9542ff8.png)
 
 **方块、生物和部分玩法类型对象**是可以直接通过快捷栏放置在场景中的，只需要将对应的对象放入快捷栏，准心对准地面右键放置即可完成。
 
+<a id="b-通过-选择-模式放置"></a>
 ### B. 通过“选择”模式放置
 
 ![](https://minioss.mini1.cn/images/d06c8ca5c96ea1d4238463fca3bf0f86.png)
 
 切换到选择模式后，可以通过右上角加号，放置**生物、实体类型的对象**。选中需要放置的对象，点击场景就可以完成放置，还可以继续点击对象，进行大小位置的调整深入编辑。
 
+<a id="c-通过逻辑放置"></a>
 ### C. 通过逻辑放置
 
 ![](https://minioss.mini1.cn/images/95cac1e17983d7056354a104d5f186ed.png)
@@ -57,6 +64,7 @@
 
 ---
 
+<a id="_3-界面编辑"></a>
 ## 3. 界面编辑
 
 ![](https://minioss.mini1.cn/images/3bf7cad7297728aba659db2b2df61a67.png)
@@ -65,6 +73,7 @@
 
 ---
 
+<a id="_4-资源管理"></a>
 ## 4. 资源管理
 
 ![](https://minioss.mini1.cn/images/d0f8351883b0c863d6ed20f7f3a2ad6d.png)
@@ -78,6 +87,7 @@
 
 ---
 
+<a id="_5-组件编辑"></a>
 ## 5. 组件编辑
 
 ![](https://minioss.mini1.cn/images/aca338113b9a826cf69e0fc2d42f907d.png)
@@ -123,7 +133,7 @@ function Script:OnStart()
 end
 
 function Script:OnObjectDie(event)
-    GameObject:CreatePrefab(ObjType.DropItem, self.varItem, event.x,event.y+1,event.z, self.varNum)  
+    GameObject:CreatePrefab(ObjType.DropItem, self.varItem, event.x,event.y+1,event.z, self.varNum)
 end
 
 return Script

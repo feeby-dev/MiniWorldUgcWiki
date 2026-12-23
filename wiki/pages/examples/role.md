@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/examples/role.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/examples/role.html>（抓取于 2026-12-23）
+> 可见性：🔒 隐藏页面：未发现从官网公开入口可达的链接，接口可用性需自行验证
 
+<a id="角色组件脚本"></a>
 # 角色组件脚本
 
 ```lua
@@ -56,7 +58,7 @@ function Script:OnStart()
         hpCmp.hp = self.varNum or 100 -- 使用组件上的属性设置血量
     end
     ]]
-    
+
     --[[
     -- 启动定时器， 每3秒执行1次
     self.task = self:DoPeriodicTask(self.OnPeriodicTask, 3)

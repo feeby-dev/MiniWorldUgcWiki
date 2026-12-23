@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/API.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/API.html>（抓取于 2026-12-23）
+> 可见性：官网顶部导航可达（未列入侧栏）
 
+<a id="迷你世界api接口"></a>
 # 迷你世界API接口
 
 - [事件系统 Event](triggerevent.md)

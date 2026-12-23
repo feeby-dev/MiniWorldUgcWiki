@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/area.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/area.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="区域模块管理接口-area"></a>
 # 区域模块管理接口 `Area`
 
 **具体函数名及描述如下:**
@@ -36,6 +38,7 @@
 | 28 | [CheckRangeCanPlace(...)](#checkrangecanplace) | 检查指定范围内是否可以放置方块 |
 | 29 | [GetRelativeActors(...)](#getrelativeactors) | 获取区域中指定玩家关系的角色 |
 
+<a id="createareaprefab"></a>
 ## CreateAreaPrefab
 
 - 参数及类型：
@@ -64,6 +67,7 @@
     local startPos, endPos = Area:GetAreaRectRange(area:GetId())
 ```
 
+<a id="getareauuidbyobjid"></a>
 ## GetAreaUuidByObjId
 
 - 参数及类型：
@@ -79,6 +83,7 @@
     local result = Area:GetAreaUuidByObjId(areaId)
 ```
 
+<a id="createarearectbyrange"></a>
 ## CreateAreaRectByRange
 
 - 参数及类型：
@@ -101,6 +106,7 @@
     local areaId = Area:CreateAreaRectByRange(startPos, endPos, false, worldId)
 ```
 
+<a id="destroyarea"></a>
 ## DestroyArea
 
 - 参数及类型：
@@ -118,6 +124,7 @@
     local result = Area:DestroyArea(area:GetId())
 ```
 
+<a id="getareacenter"></a>
 ## GetAreaCenter
 
 - 参数及类型：
@@ -135,6 +142,7 @@
     local centerPos = Area:GetAreaCenter(area:GetId())
 ```
 
+<a id="getarearectlength"></a>
 ## GetAreaRectLength
 
 - 参数及类型：
@@ -154,6 +162,7 @@
     local lengthX, lengthY, lengthZ = Area:GetAreaRectLength(area:GetId())
 ```
 
+<a id="getarearectrange"></a>
 ## GetAreaRectRange
 
 - 参数及类型：
@@ -171,6 +180,7 @@
     local startPos, endPos = Area:GetAreaRectRange(area:GetId())
 ```
 
+<a id="getrandompos"></a>
 ## GetRandomPos
 
 - 参数及类型：
@@ -188,6 +198,7 @@
     local pos = Area:GetRandomPos(area:GetId())
 ```
 
+<a id="objinarea"></a>
 ## ObjInArea
 
 - 参数及类型：
@@ -204,6 +215,7 @@
     local result = Area:ObjInArea(area:GetId(), playerId)
 ```
 
+<a id="blockinarea"></a>
 ## BlockInArea
 
 - 参数及类型：
@@ -220,6 +232,7 @@
     local isInArea = Area:BlockInArea(area:GetId(), 200)
 ```
 
+<a id="posinarea"></a>
 ## PosInArea
 
 - 参数及类型：
@@ -239,6 +252,7 @@
     local result = Area:PosInArea(area:GetId(), {x = x, y = y, z = z}, worldId)
 ```
 
+<a id="getareaplayers"></a>
 ## GetAreaPlayers
 
 - 参数及类型：
@@ -254,6 +268,7 @@
     local players = Area:GetAreaPlayers(area:GetId())
 ```
 
+<a id="getareacreatures"></a>
 ## GetAreaCreatures
 
 - 参数及类型：
@@ -271,6 +286,7 @@
     local creatures = Area:GetAreaCreatures(area:GetId())
 ```
 
+<a id="clearallblock"></a>
 ## ClearAllBlock
 
 - 参数及类型：
@@ -291,6 +307,7 @@
     local result = Area:ClearAllBlock(area:GetId(), 201)
 ```
 
+<a id="cloneareablock"></a>
 ## CloneAreaBlock
 
 - 参数及类型：
@@ -307,6 +324,7 @@
     local isSuccess = Area:CloneAreaBlock(cAreaId, {x = x + 10, y = y, z = z - 10})
 ```
 
+<a id="replaceareablock"></a>
 ## ReplaceAreaBlock
 
 - 参数及类型：
@@ -326,6 +344,7 @@
     local result = Area:ReplaceAreaBlock(area:GetId(), 200, 203)
 ```
 
+<a id="getallobjsinarearange"></a>
 ## GetAllObjsInAreaRange
 
 - 参数及类型：
@@ -348,6 +367,7 @@
     local objects = Area:GetAllObjsInAreaRange(posBeg, posEnd, ObjType.Player, worldId)
 ```
 
+<a id="getallplayersinarearange"></a>
 ## GetAllPlayersInAreaRange
 
 - 参数及类型：
@@ -367,6 +387,7 @@
     local players = Area:GetAllPlayersInAreaRange(posBeg, posEnd, worldId)
 ```
 
+<a id="getallcreaturesinarearange"></a>
 ## GetAllCreaturesInAreaRange
 
 - 参数及类型：
@@ -386,6 +407,7 @@
     local creatures = Area:GetAllCreaturesInAreaRange(posBeg, posEnd, worldId)
 ```
 
+<a id="fillblockarearange"></a>
 ## FillBlockAreaRange
 
 - 参数及类型：
@@ -408,6 +430,7 @@
     local result = Area:FillBlockAreaRange(startPos, endPos, 105, nil, nil, nil, nil, worldId)
 ```
 
+<a id="clearallblockarearange"></a>
 ## ClearAllBlockAreaRange
 
 - 参数及类型：
@@ -429,6 +452,7 @@
     local result = Area:ClearAllBlockAreaRange(posBeg, posEnd, 205, nil, worldId)
 ```
 
+<a id="destroyallblock"></a>
 ## DestroyAllBlock
 
 - 参数及类型：
@@ -448,6 +472,7 @@
     local result = Area:DestroyAllBlock(cAreaId, 105)
 ```
 
+<a id="clonearearange"></a>
 ## CloneAreaRange
 
 - 参数及类型：
@@ -471,6 +496,7 @@
     local isSuccess = Area:CloneAreaRange(stPos, ePos, {x = x + 10, y = y, z = z - 10}, nil, worldId)
 ```
 
+<a id="replacearearangeblock"></a>
 ## ReplaceAreaRangeBlock
 
 - 参数及类型：
@@ -500,6 +526,7 @@
     local result = Area:ReplaceAreaRangeBlock(posBeg, posEnd, 202, 205, nil, nil, worldId)
 ```
 
+<a id="getrandomairpos"></a>
 ## GetRandomAirPos
 
 - 参数及类型：
@@ -521,6 +548,7 @@
     local pos = Area:GetRandomAirPos(posBeg, posEnd, worldId)
 ```
 
+<a id="getareablocktypes"></a>
 ## GetAreaBlockTypes
 
 - 参数及类型：
@@ -536,6 +564,7 @@
     local blockTypes = Area:GetAreaBlockTypes(area:GetId())
 ```
 
+<a id="getblocknum"></a>
 ## GetBlockNum
 
 - 参数及类型：
@@ -554,6 +583,7 @@
     local blockNum = Area:GetBlockNum(area:GetId(), 202)
 ```
 
+<a id="checkrangecanplace"></a>
 ## CheckRangeCanPlace
 
 - 参数及类型：
@@ -576,6 +606,7 @@
     local result = Area:CheckRangeCanPlace(startPos, endPos, 105, worldId)
 ```
 
+<a id="getrelativeactors"></a>
 ## GetRelativeActors
 
 - 参数及类型：

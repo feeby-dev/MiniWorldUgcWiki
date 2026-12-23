@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/planet.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/planet.html>（抓取于 2026-12-23）
+> 可见性：🔒 隐藏页面：未发现从官网公开入口可达的链接，接口可用性需自行验证
 
+<a id="planet管理接口-planet"></a>
 # Planet管理接口 `Planet`
 
 **具体函数名及描述如下:**
@@ -11,6 +13,7 @@
 | 3 | [PreloadPlanet(...)](#preloadplanet) | 预加载星球区块 |
 | 4 | [TeleportToPlanet(...)](#teleporttoplanet) | 传送到星球 |
 
+<a id="releasepreloadedplanet"></a>
 ## ReleasePreloadedPlanet
 
 - 参数及类型：
@@ -25,6 +28,7 @@
     local result = Planet:ReleasePreloadedPlanet(mapId, PRELOAD_POS)
 ```
 
+<a id="createplanet"></a>
 ## CreatePlanet
 
 - 参数及类型：
@@ -41,6 +45,7 @@
     local result, mapId = Planet:CreatePlanet(PLANET_CFG_ID)
 ```
 
+<a id="preloadplanet"></a>
 ## PreloadPlanet
 
 - 参数及类型：
@@ -57,6 +62,7 @@
     local result, mapId = Planet:PreloadPlanet(PLANET_CFG_ID, PRELOAD_POS)
 ```
 
+<a id="teleporttoplanet"></a>
 ## TeleportToPlanet
 
 - 参数及类型：

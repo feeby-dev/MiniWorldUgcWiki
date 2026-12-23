@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/introduction/globalfunc.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/introduction/globalfunc.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="全局函数"></a>
 # 全局函数
 
 **具体函数名及描述如下:**
@@ -15,6 +17,7 @@
 | 7 | [Instance(...)](#instance) | 创建类实例 |
 | 8 | [GetInst()](#getInst) | 获取类单例 |
 
+<a id="json-decode"></a>
 ## json.decode
 
 - 参数及类型：
@@ -27,6 +30,7 @@
    local tab = json.decode('{"a":1,"b":2}')
 ```
 
+<a id="json-encode"></a>
 ## json.encode
 
 - 参数及类型：
@@ -39,6 +43,7 @@
    local jsonstr = json.encode({a=1,b=2})
 ```
 
+<a id="getworld"></a>
 ## GetWorld
 
 - 参数及类型：
@@ -51,6 +56,7 @@
    local world = GetWorld()
 ```
 
+<a id="print"></a>
 ## print
 
 - 参数及类型：
@@ -63,6 +69,7 @@
    print("hello ",1,true)
 ```
 
+<a id="printerror"></a>
 ## printError
 
 - 参数及类型：
@@ -75,6 +82,7 @@
    printError("hello ",1,true)
 ```
 
+<a id="class"></a>
 ## Class
 
 - 参数及类型：
@@ -90,6 +98,7 @@
    local classdef = Class("Abc", {}, true)
 ```
 
+<a id="instance"></a>
 ## Instance
 
 - 参数及类型：
@@ -105,6 +114,7 @@
    end
 ```
 
+<a id="getinst"></a>
 ## GetInst
 
 - 参数及类型：

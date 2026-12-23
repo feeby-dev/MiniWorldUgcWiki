@@ -1,5 +1,7 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/data.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/apis/data.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="普通变量数据管理接口-data"></a>
 # 普通变量数据管理接口 `Data`
 
 **具体函数名及描述如下:**
@@ -10,6 +12,7 @@
 | 2 | [GetValue(...)](#getvalue) | 获取变量值 |
 | 3 | [IncreasesValue(...)](#increasesvalue) | 数值变量增加值 |
 
+<a id="setvalue"></a>
 ## SetValue
 
 - 参数及类型：
@@ -27,6 +30,7 @@
     local result2 = Data:SetValue(playerVarId, playerid, 120)
 ```
 
+<a id="getvalue"></a>
 ## GetValue
 
 - 参数及类型：
@@ -43,6 +47,7 @@
     local valuePlayer = Data:GetValue(playerVarId, playerid)
 ```
 
+<a id="increasesvalue"></a>
 ## IncreasesValue
 
 - 参数及类型：

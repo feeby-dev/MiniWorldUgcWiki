@@ -9,7 +9,8 @@
 只取页面正文 .vp-doc 一块。函数的识别规则：标题后紧跟一个以“参数及类型”开头的列表；
 事件的识别规则：标题后紧跟一个含“事件名”的列表。官网改版导致识别数量骤降时，先查这两条。
 """
-import json, re, sys, posixpath, urllib.parse
+import html, json, re, sys, posixpath, urllib.parse
+from collections import Counter
 from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString, Tag
 
@@ -17,6 +18,9 @@ SRC = Path(sys.argv[1])
 OUT = Path(sys.argv[2])
 PAGES = json.load(open(SRC / "pages.json", encoding="utf-8"))
 CRAWL_DATE = json.load(open(SRC / "crawl_meta.json", encoding="utf-8"))["date"]
+HASHMAP = json.load(open(SRC / "hashmap.json", encoding="utf-8"))
+if set(PAGES) != set(HASHMAP):
+    sys.exit("下载页面与官网清单不一致，请重新抓取")
 SITE = "https://dev-wiki.mini1.cn"
 ZW = "\u200b\ufeff"     # 零宽空格与BOM，VitePress会在标题末尾插入
 
@@ -37,6 +41,47 @@ def url_to_rel(url_path):
 
 # 小写键 -> 实际路径，用于修正站内大小写不一的链接
 LOWER = {url_to_rel(v).lower(): url_to_rel(v) for v in PAGES.values()}
+
+# 只从用户可见的导航和正文链接判断入口；抓取时猜出的 URL 不算公开入口。
+SOUPS = {key: BeautifulSoup((SRC / "raw" / (key[:-3] + ".html")).read_text(encoding="utf-8"), "html.parser")
+         for key in PAGES}
+BY_PATH = {urllib.parse.unquote(path).lower(): key for key, path in PAGES.items()}
+VISIBILITY = {key: "hidden" for key in PAGES}
+LINKED_FROM = {}
+
+
+def linked_keys(soup, selector, path):
+    for a in soup.select(selector):
+        # 标题自身的锚点、显式隐藏的链接不属于入口。
+        if a.get("href", "").startswith("#") or a.find_parent(attrs={"hidden": True}) or a.has_attr("hidden"):
+            continue
+        url = urllib.parse.urlsplit(urllib.parse.urljoin(SITE + path, a["href"]))
+        if url.hostname != urllib.parse.urlsplit(SITE).hostname:
+            continue
+        key = BY_PATH.get(urllib.parse.unquote(url.path).lower())
+        if key:
+            yield key
+
+
+for key in linked_keys(SOUPS["index.md"], ".VPNav a[href]", PAGES["index.md"]):
+    VISIBILITY[key] = "navigation"
+for key in linked_keys(SOUPS["index.md"], ".VPSidebar a[href]", PAGES["index.md"]):
+    VISIBILITY[key] = "sidebar"
+VISIBILITY["index.md"] = "sidebar"
+queue = [key for key in PAGES if VISIBILITY[key] != "hidden"]
+for key in queue:
+    for target in linked_keys(SOUPS[key], ".vp-doc a[href]", PAGES[key]):
+        if VISIBILITY[target] == "hidden":
+            VISIBILITY[target] = "linked"
+            LINKED_FROM[target] = key
+            queue.append(target)
+
+VISIBILITY_TEXT = {
+    "sidebar": "官网侧栏可达",
+    "navigation": "官网顶部导航可达（未列入侧栏）",
+    "linked": "官网正文链接可达（未列入侧栏）",
+    "hidden": "🔒 隐藏页面：未发现从官网公开入口可达的链接，接口可用性需自行验证",
+}
 
 
 class Conv:
@@ -129,7 +174,7 @@ class Conv:
                     lang = c[9:]
         pre = node.find("pre") or node
         lines = [clean(l.get_text()) for l in pre.select("span.line")] or clean(pre.get_text()).split("\n")
-        body = "\n".join(lines).rstrip()
+        body = "\n".join(line.rstrip() for line in lines).rstrip()
         fence = "````" if "```" in body else "```"
         return f"{fence}{lang}\n{body}\n{fence}"
 
@@ -169,7 +214,9 @@ class Conv:
             return ""
         if re.fullmatch(r"h[1-6]", name):
             t = re.sub(r"\s+", " ", "".join(self.inline(c) for c in node.children)).strip()
-            return "#" * int(name[1]) + " " + t
+            # 保留 VitePress 的真实锚点，尤其是新版组件的带前缀方法名和重复标题。
+            anchor = f'<a id="{html.escape(node["id"], quote=True)}"></a>\n' if node.get("id") else ""
+            return anchor + "#" * int(name[1]) + " " + t
         if name == "p":
             return re.sub(r"[ \t]+", " ", "".join(self.inline(c) for c in node.children)).strip()
         if name in ("ul", "ol"):
@@ -222,10 +269,11 @@ class Conv:
 
 # ---------------------------------------------------------------- 页面转换
 def load_doc(key):
-    html = open(SRC / "raw" / (key[:-3] + ".html"), encoding="utf-8").read()
-    soup = BeautifulSoup(html, "html.parser")
+    soup = SOUPS[key]
     title = clean(soup.title.get_text()) if soup.title else key
     doc = soup.select_one(".vp-doc")
+    if doc is None:
+        raise ValueError(f"{key} 缺少文档正文")
     h1 = doc.find(["h1", "h2", "h3"])
     # 页面<title>有时只是站名，优先用正文一级标题
     if h1 is not None:
@@ -236,18 +284,73 @@ def load_doc(key):
 
 
 apis, events, page_meta = [], [], []
+components, properties, component_enums = [], [], []
+common_members = []
+
+
+def heading_text(h):
+    return re.sub(r"\s+", " ", clean(h.get_text(" ", strip=True))).strip()
+
+
+def table_rows(table):
+    return [[clean(td.get_text(" ", strip=True)) for td in tr.find_all("td")]
+            for tr in table.find_all("tr") if tr.find("td")]
+
+
+def component_sections(doc, meta):
+    """新版组件文档：h2 是组件，h3 是属性或方法，h4 是枚举。"""
+    expected = {}
+    for table in doc.find_all("table"):
+        heads = [th.get_text(strip=True) for th in table.find_all("th")]
+        if heads == ["组件", "标识", "专用函数数", "公开属性数"]:
+            expected.update({row[1]: (int(row[2]), int(row[3])) for row in table_rows(table)})
+    for h in doc.select("h2[id^=component-]"):
+        code = h.find("code")
+        if not code:
+            if h.get("id") == "component-common":
+                for row in table_rows(h.find_next_sibling("table")):
+                    common_members.append(dict(meta, module="Component", name=row[0], desc=row[1],
+                                               anchor=h["id"]))
+            continue
+        module = code.get_text(strip=True)
+        base = dict(meta, module=module, moduleTitle=heading_text(h))
+        components.append(dict(base, name=module, anchor=h["id"]))
+        for n in h.find_next_siblings():
+            if n.name in ("h1", "h2"):
+                break
+            nxt = n.find_next_sibling()
+            if n.name == "h3" and heading_text(n) == "公开属性" and nxt and nxt.name == "table":
+                for name, typ, access, default, desc in table_rows(nxt):
+                    prop = dict(base, name=name, type=typ, access=access, default=default,
+                                desc=desc, anchor=n["id"])
+                    if "面板隐藏" in desc or "面板中隐藏" in desc:
+                        prop["editorHidden"] = True
+                    properties.append(prop)
+            elif n.name == "h4":
+                local = bool(nxt and nxt.name == "p" and "局部作用域" in nxt.get_text())
+                table = nxt.find_next_sibling() if local else nxt
+                if table and table.name == "table":
+                    component_enums.append(dict(base, name=heading_text(n), anchor=n["id"], local=local,
+                                                members=[{"name": row[0], "desc": row[1]} for row in table_rows(table)]))
+    return expected
 
 for key, url in sorted(PAGES.items(), key=lambda kv: url_to_rel(kv[1])):
     rel = url_to_rel(url)
     doc, title = load_doc(key)
+    visibility = VISIBILITY[key]
+    meta = {"page": "pages/" + rel, "pageTitle": title, "visibility": visibility}
+    expected = component_sections(doc, meta) if rel.startswith("cmpapis/") else {}
     conv = Conv(rel)
     md = conv.blocks(doc)
     md = re.sub(r"\n{3,}", "\n\n", md).strip()
-    header = f"> 来源：<{SITE}{urllib.parse.quote(url)}>（抓取于 {CRAWL_DATE}）\n\n"
+    header = f"> 来源：<{SITE}{urllib.parse.quote(url)}>（抓取于 {CRAWL_DATE}）\n> 可见性：{VISIBILITY_TEXT[visibility]}\n\n"
     dst = OUT / "pages" / rel
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(header + md + "\n", encoding="utf-8")
-    page_meta.append({"key": key, "url": SITE + url, "file": "pages/" + rel, "title": title})
+    page = {"key": key, "url": SITE + url, "file": "pages/" + rel, "title": title, "visibility": visibility}
+    if key in LINKED_FROM:
+        page["linkedFrom"] = "pages/" + url_to_rel(PAGES[LINKED_FROM[key]])
+    page_meta.append(page)
 
     # ---- 函数：标题后紧跟“参数及类型”列表 ----
     h1 = doc.find(["h1", "h2", "h3"])
@@ -266,7 +369,8 @@ for key, url in sorted(PAGES.items(), key=lambda kv: url_to_rel(kv[1])):
                 tds = tr.find_all("td")
                 if a and a.get("href", "").startswith("#") and len(tds) >= 3:
                     summary[urllib.parse.unquote(a["href"][1:])] = clean(tds[2].get_text(" ", strip=True))
-    for h in doc.find_all(["h2", "h3"]):
+    found = Counter()
+    for h in doc.find_all(["h2", "h3", "h4"]):
         nxt = h.find_next_sibling()
         if nxt is None or nxt.name != "ul":
             continue
@@ -274,25 +378,34 @@ for key, url in sorted(PAGES.items(), key=lambda kv: url_to_rel(kv[1])):
         hid = h.get("id", "")
         name = re.sub(r"\s+", " ", clean(h.get_text(" ", strip=True))).strip()
         if "参数及类型" in txt:
+            owner, module_title = module, title
+            if expected:
+                section = h.find_previous("h2")
+                code = section.find("code") if section else None
+                if not code:
+                    raise ValueError(f"{rel}#{hid} 无法识别所属组件")
+                owner, module_title = code.get_text(strip=True), heading_text(section)
+                found[owner] += 1
             fields = {"params": [], "returns": [], "note": ""}
             for li in nxt.find_all("li", recursive=False):
-                head = clean(li.find(string=True, recursive=False) or "").strip()
+                head = clean(li.get_text(" ", strip=True)).strip()
                 subs = li.find("ul")
                 items = [re.sub(r"\s+", " ", clean(x.get_text(" ", strip=True))).replace(" :", ":") for x in subs.find_all("li", recursive=False)] if subs else []
                 if head.startswith("参数及类型"):
                     fields["params"] = items or [re.sub(r"^参数及类型[:：]\s*", "", clean(li.get_text(" ", strip=True)))]
                 elif head.startswith("返回值及类型"):
                     fields["returns"] = items or [re.sub(r"^返回值及类型[:：]\s*", "", clean(li.get_text(" ", strip=True)))]
-                elif head.startswith("该方法的其他说明"):
-                    fields["note"] = re.sub(r"^该方法的其他说明[:：]\s*", "", clean(li.get_text(" ", strip=True)))
+                elif head.startswith(("该方法的其他说明", "返回说明", "该方法的主要作用")):
+                    note = re.sub(r"^该方法的其他说明[:：]\s*", "", head)
+                    fields["note"] += ("\n" if fields["note"] else "") + note
             ex = nxt.find_next_sibling()
             example = conv.code(ex) if ex is not None and any(c.startswith("language-") for c in ex.get("class") or []) else ""
             apis.append({
-                "page": "pages/" + rel, "pageTitle": title, "module": module, "name": name, "anchor": hid,
+                **meta, "module": owner, "moduleTitle": module_title, "name": name, "anchor": hid,
                 "desc": summary.get(hid, ""), **fields, "example": example,
             })
         elif "事件名" in txt:
-            ev = {"page": "pages/" + rel, "anchor": hid, "id": name}
+            ev = {**meta, "anchor": hid, "id": name}
             for li in nxt.find_all("li", recursive=False):
                 t = clean(li.get_text(" ", strip=True))
                 if t.startswith("事件描述"):
@@ -309,10 +422,55 @@ for key, url in sorted(PAGES.items(), key=lambda kv: url_to_rel(kv[1])):
             g = h.find_previous("h2")
             ev["group"] = re.sub(r"\s+", " ", clean(g.get_text(" ", strip=True))).strip() if g else ""
             events.append(ev)
+    if expected:
+        prop_counts = Counter(p["module"] for p in properties if p["page"] == meta["page"])
+        actual = {c["module"]: (found[c["module"]], prop_counts[c["module"]])
+                  for c in components if c["page"] == meta["page"]}
+        if expected != actual:
+            raise ValueError(f"{rel} 组件汇总表与解析数量不一致：{expected} != {actual}")
 
-json.dump({"crawlDate": CRAWL_DATE, "pages": page_meta, "functions": apis, "events": events},
+
+def merge_components(records, key_fields):
+    """同一组件在多个对象页重复出现时，以最易访问的来源为主，保留其他来源的锚点。"""
+    rank = {"sidebar": 0, "navigation": 1, "linked": 2, "hidden": 3}
+    merged = {}
+    for record in sorted(records, key=lambda r: rank[r["visibility"]]):
+        key = tuple(record[k] for k in key_fields)
+        source = {k: record[k] for k in ("page", "anchor", "visibility")}
+        if key in merged:
+            merged[key]["sources"].append(source)
+            # 不静默丢弃同名方法的不同签名或对象特有的属性声明。
+            fields = ("params", "returns", "type", "access", "default", "members")
+            if any(record.get(field) != merged[key].get(field) for field in fields):
+                print(f"注意：{key} 在 {record['page']} 的声明与主来源不同，请核对原文", flush=True)
+                merged[key].setdefault("variants", []).append(record)
+        else:
+            merged[key] = dict(record, sources=[source])
+    return list(merged.values())
+
+
+components = merge_components(components, ("module",))
+properties = merge_components(properties, ("module", "name"))
+component_enums = merge_components(component_enums, ("module", "name"))
+common_members = merge_components(common_members, ("name",))
+component_apis = [f for f in apis if f["page"].startswith("pages/cmpapis/")]
+apis = [f for f in apis if not f["page"].startswith("pages/cmpapis/")] + merge_components(component_apis, ("module", "name"))
+# 通用成员表的重复方法优先保留已有的完整签名。表中没有给出的参数/返回类型保持未知。
+common_names = {f["name"] for f in apis if f["page"].endswith("/componentapi.md")}
+for member in common_members:
+    m = re.fullmatch(r"([A-Za-z_]\w*)\((.*?)\)", member["name"])
+    if m and m.group(1) not in common_names:
+        params = [p.strip() + ": any" for p in m.group(2).split(",") if p.strip()]
+        apis.append(dict(member, name=m.group(1), params=params, returns=[], note="",
+                         example="", moduleTitle="通用组件接口", common=True))
+    elif not m:
+        properties.append(dict(member, type="Component", access="只读", default="未声明",
+                               moduleTitle="通用组件接口", common=True))
+
+json.dump({"crawlDate": CRAWL_DATE, "pages": page_meta, "functions": apis, "events": events,
+           "components": components, "properties": properties, "componentEnums": component_enums,
+           "componentCommon": common_members},
           open(OUT / "wiki_index.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("页面", len(page_meta), "函数", len(apis), "事件", len(events))
-from collections import Counter
 print(Counter(a["page"] for a in apis).most_common())
 print(Counter(e["page"] for e in events))

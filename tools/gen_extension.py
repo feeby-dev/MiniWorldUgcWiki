@@ -26,8 +26,8 @@ from collections import OrderedDict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WIKI = ROOT / "wiki"
-EXT = ROOT / "extension"
+WIKI = Path(sys.argv[sys.argv.index("--wiki") + 1]) if "--wiki" in sys.argv else ROOT / "wiki"
+EXT = Path(sys.argv[sys.argv.index("--extension") + 1]) if "--extension" in sys.argv else ROOT / "extension"
 EVENT_VALUES = Path(__file__).resolve().parent / "event_values.json"
 COMPONENTDEF = Path(sys.argv[sys.argv.index("--componentdef") + 1]) if "--componentdef" in sys.argv else None
 LIB = EXT / "library-strict"     # 严格版：类型与必填参数完全照搬 Wiki
@@ -37,14 +37,23 @@ SITE = "https://dev-wiki.mini1.cn/ugc-wiki/"
 
 IDX = json.load(open(WIKI / "wiki_index.json", encoding="utf-8"))
 FUNCS, EVENTS, PAGES = IDX["functions"], IDX["events"], IDX["pages"]
+COMPONENTS = IDX.get("components", [])
+PROPERTIES = IDX.get("properties", [])
+COMPONENT_ENUMS = IDX.get("componentEnums", [])
 URL_OF = {p["file"]: p["url"] for p in PAGES}
+PAGE_VISIBILITY = {p["file"]: p.get("visibility", "unknown") for p in PAGES}
 CRAWL_DATE = IDX["crawlDate"]
 
 LUA_KEYWORDS = {"and", "break", "do", "else", "elseif", "end", "false", "for", "function", "goto", "if",
                 "in", "local", "nil", "not", "or", "repeat", "return", "then", "true", "until", "while"}
 BUILTIN_TYPES = {"nil", "boolean", "number", "integer", "string", "table", "function", "userdata", "thread", "any"}
 TYPE_ALIAS = {"bool": "boolean", "int": "integer", "float": "number", "double": "number", "object": "table",
-              "array": "table", "func": "function", "Any": "any", "component": "Component", "Component": "Component"}
+              "array": "table", "func": "function", "Any": "any", "component": "Component", "Component": "Component",
+              "GameObject": "MiniObject", "Mini.Number": "number", "Mini.String": "string", "Mini.Bool": "boolean",
+              "Mini.Vec3": "table", "Mini.Color": "number|string", "Mini.MobType": "number|string",
+              "Mini.Block": "number|string", "Mini.Item": "number|string", "Mini.Effect": "number|string",
+              "Mini.Picture": "string", "Mini.Buff": "number|string", "Mini.Sound": "number|string",
+              "Mini.Model": "string"}
 NO_VALUE = re.compile(r"^(无|未声明|返回说明[:：]\s*无|ret\s*[:：]\s*无)")
 MINI_TYPES = set()          # 由“组件属性”页声明的 Mini.* 类型
 
@@ -57,8 +66,8 @@ def lua_type(tokens):
     out = []
     for t in tokens:
         t = TYPE_ALIAS.get(t, t)
-        if t in BUILTIN_TYPES or t in MINI_TYPES or t == "Component":
-            out.append(t)
+        if all(part in BUILTIN_TYPES or part in MINI_TYPES or part in ("Component", "MiniObject") for part in t.split("|")):
+            out.extend(t.split("|"))
         else:
             out.append("any")
     out = list(dict.fromkeys(out))
@@ -126,7 +135,7 @@ def parse_item(text, index, is_return=False):
 
 def doc_lines(f):
     """函数的说明文字：一句话描述、补充说明、官网链接、示例"""
-    lines = []
+    lines = visibility_lines(f)
     if f["desc"]:
         lines.append(f["desc"])
     if f["note"] and f["note"] != f["desc"]:
@@ -143,9 +152,20 @@ def doc_lines(f):
     return lines
 
 
+def visibility_lines(entry):
+    status = entry.get("visibility", PAGE_VISIBILITY.get(entry["page"], "unknown"))
+    if status == "hidden":
+        return ["🔒 隐藏接口：官网未发现公开入口，实际调用需自行验证。", ""]
+    if status in ("linked", "navigation"):
+        return ["官网非侧栏入口：" + ("正文链接可达。" if status == "linked" else "顶部导航可达。"), ""]
+    if status == "unknown":
+        return ["官网入口状态未核实。", ""]
+    return []
+
+
 def emit_doc(out, lines):
     for l in lines:
-        out.append(("--- " + l).rstrip())
+        out.extend(("--- " + line).rstrip() for line in l.split("\n"))
 
 
 def emit_function(out, owner, f, sep=":"):
@@ -189,6 +209,16 @@ def group(pred):
     return g
 
 
+def emit_field(out, p):
+    if not ident(p["name"]):
+        return
+    typ = "Cmp.Transform|nil" if p.get("common") and p["name"] == "transform" else lua_type([p["type"]])
+    editor_hidden = "⚠ 官网注明编辑器面板隐藏，使用需验证。 " if p.get("editorHidden") else ""
+    desc = " ".join(visibility_lines(p)) + editor_hidden + f"[{p['access']}] {p['type']}；声明默认值：{p['default']}。{p['desc']}"
+    url = URL_OF[p["page"]] + "#" + p["anchor"]
+    out.append(f"---@field {p['name']} {typ} {desc} [官方文档]({url})".replace("\n", " "))
+
+
 # ---------------------------------------------------------------- 准备
 if EXT.exists():
     for sub in ("library", "library-strict", "data", "docs", "dist"):
@@ -214,11 +244,18 @@ write("mini_types.lua", out)
 stats["Mini 类型"] = len(MINI_TYPES)
 
 # ---------------------------------------------------------------- 组件基类与对象
-cmp_ids = sorted({f["module"] for f in FUNCS if f["page"].startswith("pages/cmpapis/") and f["module"]})
-out = ["---组件基类。脚本组件里的 self 就是它，可调用以下通用函数", "---@class Component", "local Component = {}", ""]
+cmp_ids = sorted({c["module"] for c in COMPONENTS} |
+                 {f["module"] for f in FUNCS if f["page"].startswith("pages/cmpapis/") and f["module"] and not f.get("common")})
+out = ["---组件基类。脚本组件里的 self 就是它，可调用以下通用函数", "---@class Component"]
+for prop in PROPERTIES:
+    if prop.get("common"):
+        emit_field(out, prop)
+out += ["local Component = {}", ""]
 n = 0
-for f in group(lambda f: f["page"].endswith("introduction/componentapi.md")).get("pages/introduction/componentapi.md", []):
-    if f["name"] == "GetComponent":
+for f in FUNCS:
+    if not (f["page"].endswith("introduction/componentapi.md") or f.get("common")):
+        continue
+    if f["name"] in ("GetComponent", "AddComponent"):
         # 按组件名推断返回类型：self:GetComponent("Move") 得到 Cmp.Move
         for cid in cmp_ids:
             out.append(f'---@overload fun(self: Component, name: "{cid}"): Cmp.{cid}')
@@ -228,7 +265,12 @@ write("component.lua", out)
 stats["组件通用函数 Component"] = n
 
 out = ["---游戏对象（玩家、生物、方块、界面等）", "---@class MiniObject", "local MiniObject = {}", ""]
-n = sum(1 for f in group(lambda f: f["page"].endswith("introduction/obj.md")).get("pages/introduction/obj.md", []) if emit_function(out, "MiniObject", f))
+n = 0
+for f in group(lambda f: f["page"].endswith("introduction/obj.md")).get("pages/introduction/obj.md", []):
+    if f["name"] in ("GetComponent", "AddComponent"):
+        for cid in cmp_ids:
+            out.append(f'---@overload fun(self: MiniObject, name: "{cid}"): Cmp.{cid}')
+    n += bool(emit_function(out, "MiniObject", f))
 write("object.lua", out)
 stats["对象 MiniObject"] = n
 
@@ -246,19 +288,34 @@ write("global_functions.lua", out)
 stats["全局函数"] = n
 
 # ---------------------------------------------------------------- 函数库模块与组件接口
-for page, fs in group(lambda f: f["module"] and (f["page"].startswith("pages/apis/") or f["page"].startswith("pages/cmpapis/"))).items():
+for page, fs in group(lambda f: f["module"] and f["page"].startswith("pages/apis/")).items():
     mod = fs[0]["module"]
     title = fs[0]["pageTitle"]
-    if page.startswith("pages/cmpapis/"):
-        cls, var = f"Cmp.{mod}", "M"
-        out = [f"---{title}，通过 self:GetComponent(\"{mod}\") 获取", f"---@class {cls}: Component", "local M = {}", ""]
-        fname = f"cmp_{mod}.lua"
-    else:
-        cls, var = mod, mod
-        out = [f"---{title}", f"---", f"---[官方文档]({URL_OF[page]})", f"---@class {cls}", f"{mod} = {{}}", ""]
-        fname = f"api_{mod}.lua"
+    cls, var = mod, mod
+    out = [f"---{title}"]
+    emit_doc(out, visibility_lines(fs[0]))
+    out += [f"---[官方文档]({URL_OF[page]})", f"---@class {cls}", f"{mod} = {{}}", ""]
+    fname = f"api_{mod}.lua"
     n = sum(1 for f in fs if emit_function(out, var, f))
     write(fname, out)
+    stats[cls] = n
+
+for mod in cmp_ids:
+    fs = [f for f in FUNCS if f["page"].startswith("pages/cmpapis/") and f["module"] == mod and not f.get("common")]
+    props = [p for p in PROPERTIES if p["module"] == mod and not p.get("common")]
+    component = next((c for c in COMPONENTS if c["module"] == mod), fs[0] if fs else None)
+    title = component.get("moduleTitle", component["pageTitle"])
+    cls = f"Cmp.{mod}"
+    out = [f"---{title}，通过 self:GetComponent(\"{mod}\") 获取"]
+    emit_doc(out, visibility_lines(component))
+    for source in component.get("sources", [component]):
+        out.append(f"--- [官方文档]({URL_OF[source['page']]}#{source['anchor']})")
+    out.append(f"---@class {cls}: Component")
+    for prop in props:
+        emit_field(out, prop)
+    out += ["local M = {}", ""]
+    n = sum(1 for f in fs if emit_function(out, "M", f))
+    write(f"cmp_{mod}.lua", out)
     stats[cls] = n
 
 # ---------------------------------------------------------------- 事件
@@ -283,12 +340,18 @@ for e in EVENTS:
         continue
     tbl, key = m.groups()
     params = [p for p in e.get("params", []) if p and not NO_VALUE.match(p)]
-    lines = [e.get("desc", ""), ""]
+    lines = visibility_lines(e) + [e.get("desc", ""), ""]
     if params:
         lines += ["**回调参数** `event`：", ""] + [f"- {p}" for p in params] + [""]
     lines.append(f"[官方文档]({URL_OF.get(e['page'], SITE)}#{e['anchor']})")
+    if full not in values:
+        lines += ["", "事件常量的真实取值未核实。"]
     emit_doc(ev_out[tbl], lines)
-    ev_out[tbl].append(f'{tbl}.{key} = "{values.get(full, "")}"')
+    if full in values:
+        ev_out[tbl].append(f'{tbl}.{key} = {json.dumps(values[full], ensure_ascii=False)}')
+    else:
+        ev_out[tbl].append("---@type string")
+        ev_out[tbl].append(f"{tbl}.{key} = nil")
     ev_out[tbl].append("")
     n_ev += 1
     fields = []
@@ -328,6 +391,30 @@ for name, e in enums.items():
 write("enums.lua", out)
 stats["枚举"] = len(enums)
 
+# 组件枚举的局部作用域不应变成 Lua 全局变量。文档中有完整限定名的枚举
+# 才提供路径补全；文档未给出实际常量值，因此只声明字段类型。
+out = []
+roots = set()
+for enum in COMPONENT_ENUMS:
+    if enum["local"]:
+        continue
+    parts = enum["name"].split(".")
+    if len(parts) != 2 or not all(ident(p) for p in parts):
+        continue
+    root, name = parts
+    if root not in roots:
+        out += [f"---组件文档中的枚举命名空间，实际访问方式需验证", f"{root} = {{}}", ""]
+        roots.add(root)
+    emit_doc(out, visibility_lines(enum) + [f"官方文档枚举 {enum['name']}，真实取值及访问方式需验证。",
+                                           f"[官方文档]({URL_OF[enum['page']]}#{enum['anchor']})"])
+    out.append(f"---@class CmpEnum.{enum['name']}")
+    for member in enum["members"]:
+        field = member["name"].split(".")[-1]
+        if ident(field):
+            out.append(f"---@field {field} any {member['desc']}")
+    out += [f"{root}.{name} = {{}}", ""]
+write("component_enums.lua", out)
+
 
 # ---------------------------------------------------------------- 宽松版与补充定义
 #
@@ -362,7 +449,9 @@ for f in FUNCS:
     if f["page"].startswith("pages/quickin/"):
         continue
     mod = f["module"]
-    if f["page"].startswith("pages/cmpapis/"):
+    if f.get("common"):
+        owner, sep = "self", ":"
+    elif f["page"].startswith("pages/cmpapis/"):
         owner, sep = f"Cmp.{mod}", ":"
     elif mod:
         owner, sep = mod, ":"
@@ -377,13 +466,28 @@ for f in FUNCS:
         "desc": f["desc"] or f["note"], "params": [f"{p[0]}: {p[1]}" for p in params],
         "insert": name, "paramNames": [p[0] for p in params],
         "doc": f["page"][len("pages/"):], "anchor": f["anchor"], "url": URL_OF.get(f["page"], SITE) + "#" + f["anchor"],
+        "visibility": f.get("visibility", PAGE_VISIBILITY[f["page"]]),
         "callPrefix": "self:" if owner == "self" else (f"{owner}:" if mod and not f["page"].startswith("pages/cmpapis/") else ""),
     })
 for e in EVENTS:
     if e.get("event"):
         items.append({"kind": "event", "label": e["event"], "desc": e.get("desc", ""), "params": e.get("params", []),
                       "insert": e["event"], "paramNames": [], "callPrefix": "",
+                      "visibility": e.get("visibility", PAGE_VISIBILITY[e["page"]]),
                       "doc": e["page"][len("pages/"):], "anchor": e["anchor"], "url": URL_OF.get(e["page"], SITE) + "#" + e["anchor"]})
+for p in PROPERTIES:
+    items.append({"kind": "property", "label": f"Cmp.{p['module']}.{p['name']}", "desc": p["desc"],
+                  "params": [p["type"], p["access"], "声明默认值：" + p["default"]],
+                  "insert": p["name"], "visibility": p["visibility"], "editorHidden": p.get("editorHidden", False),
+                  "doc": p["page"][len("pages/"):], "anchor": p["anchor"],
+                  "url": URL_OF[p["page"]] + "#" + p["anchor"]})
+for enum in COMPONENT_ENUMS:
+    for member in enum["members"]:
+        items.append({"kind": "enum", "label": member["name"], "desc": member["desc"],
+                      "params": ["源码局部作用域，仅供查阅" if enum["local"] else "真实取值及访问方式需验证"],
+                      "insert": member["name"], "insertable": not enum["local"], "visibility": enum["visibility"],
+                      "doc": enum["page"][len("pages/"):], "anchor": enum["anchor"],
+                      "url": URL_OF[enum["page"]] + "#" + enum["anchor"]})
 (EXT / "data").mkdir(parents=True, exist_ok=True)
 json.dump({"crawlDate": CRAWL_DATE, "items": items}, open(EXT / "data" / "api.json", "w", encoding="utf-8"), ensure_ascii=False)
 

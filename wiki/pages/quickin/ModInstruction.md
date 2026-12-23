@@ -1,7 +1,10 @@
-> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/quickin/ModInstruction.html>（抓取于 2026-11-04）
+> 来源：<https://dev-wiki.mini1.cn/ugc-wiki/quickin/ModInstruction.html>（抓取于 2026-12-23）
+> 可见性：官网侧栏可达
 
+<a id="mod、组件介绍"></a>
 # MOD、组件介绍
 
+<a id="_1-什么是mod"></a>
 ## 1. 什么是MOD
 
 MOD（模组）就像是给游戏准备的 “超级补丁”。想象一下，你有一个自己很喜欢的玩具（游戏），但是玩了一段时间后，觉得它还可以有一些新玩法或者新样子。MOD（模组）就是能帮你实现这个想法的东西。
@@ -18,6 +21,7 @@ MOD（模组）就像是给游戏准备的 “超级补丁”。想象一下，�
 
 ---
 
+<a id="_2-编辑器搭建一个-舞台"></a>
 ## 2. 编辑器搭建一个“舞台”
 
 游戏世界是一个舞台，可以把编辑器想象成一个搭建舞台（游戏世界）的工具。
@@ -36,6 +40,7 @@ MOD（模组）就像是给游戏准备的 “超级补丁”。想象一下，�
 
 ---
 
+<a id="_3-组件是演员的技能和装备"></a>
 ## 3. 组件是演员的技能和装备
 
 ![](https://minioss.mini1.cn/images/8226dfdd84ca21292e93549f76df03e5.PNG)
@@ -48,6 +53,7 @@ MOD（模组）就像是给游戏准备的 “超级补丁”。想象一下，�
 
 ---
 
+<a id="_4-触发器、lua是演员的表演指导"></a>
 ## 4. 触发器、Lua是演员的表演指导
 
 ![](https://minioss.mini1.cn/images/dd6ff93d86780d51edbdf03ca44ade1b.png)
@@ -58,6 +64,7 @@ MOD（模组）就像是给游戏准备的 “超级补丁”。想象一下，�
 
 ---
 
+<a id="_5-世界编辑"></a>
 ## 5. 世界编辑
 
 ![](https://minioss.mini1.cn/images/5d00f3c877c81757421971358038f119.png)
@@ -72,6 +79,7 @@ MOD（模组）就像是给游戏准备的 “超级补丁”。想象一下，�
 
 ---
 
+<a id="_6-组件编辑"></a>
 ## 6. 组件编辑
 
 ![](https://minioss.mini1.cn/images/aca338113b9a826cf69e0fc2d42f907d.png)
@@ -115,7 +123,7 @@ end
 
 function Script:OnObjectDie(event)
     -- 定义此生物死亡时的动作
-    GameObject:CreatePrefab(ObjType.DropItem, self.varItem, event.x,event.y+1,event.z, self.varNum)  
+    GameObject:CreatePrefab(ObjType.DropItem, self.varItem, event.x,event.y+1,event.z, self.varNum)
     -- 预制体类型：ObjType.DropItem 为掉落物，可以在wiki中查看其他类型
     -- 掉落物类型:self.varItem从属性面板读取创建的道具类型
     -- 事件中的位置： event.x,event.y+1,event.z, event.y+1让创建的高度必死亡的高一格
